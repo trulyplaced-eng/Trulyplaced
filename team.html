@@ -1485,6 +1485,13 @@ body{font-size:var(--fs-13);line-height:1.5}
 .jscore .ring.mid span{color:#b45309}.jscore .ring.lo span{color:#b91c1c}.jscore.none .ring span{color:var(--muted)}
 .jscore .eyb{font-size:var(--fs-16);font-weight:800;letter-spacing:.01em;color:#111}
 .jscore p{margin-top:8px;font-size:var(--fs-14);line-height:1.65;color:#4b5563}
+/* the AI fit and the keyword match side by side, each with its own label; the sentence under both */
+.jscore.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;align-items:start}
+.jscore.two .jsc{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.jscore.two .ring{width:96px;height:96px}.jscore.two .ring span{font-size:20px}.jscore.two .ring:not(.hi):not(.mid):not(.lo) span{color:var(--muted)}
+.jscore.two .eyb{margin-top:10px;font-size:var(--fs-13)}
+.jscore.two small{margin-top:2px;font-size:var(--fs-13);color:#4b5563}.jscore.two .lnk{border:0;background:none;padding:0;font:inherit;color:var(--blue,#1d4ed8);text-decoration:underline;cursor:pointer}
+.jscore.two .jsn{grid-column:1 / -1;margin:4px 0 0;text-align:center}
 .jbreak{margin-top:16px;border:1px solid var(--g-200);border-radius:var(--r-card);padding:0 16px;background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.06)}
 .jbreak summary{padding:16px 0;font-size:var(--fs-14);font-weight:600;color:#374151}
 .jbreak summary > span:first-child{display:inline-flex;align-items:center}
@@ -4923,14 +4930,22 @@ function scoreHTML(){
     (!a.jd_text ? (sent ? 'No job description was kept with this application, so there’s no match to show.' : 'Add the job description to see how well the resume matches it.')
       : sent ? 'No resume text was kept with this application, so there’s no match to show.' : 'Add a resume to see how well it matches this job.') + '</p></div></div>';
   var tier = m.pct >= 75 ? ['hi', 'Your resume aligns well with this job’s requirements. You’re in a strong position to apply.'] : m.pct >= 50 ? ['mid', 'Your resume partly matches this job’s requirements. Optimize it to bring in more of what the job asks for.'] : ['lo', 'Your resume shows little of what this job asks for yet. Look at the missing skills before applying.'];
-  return '<div class="jscore"><div class="ring ' + tier[0] + '" role="img" aria-label="Resume match ' + m.pct + '%">' + ringSVG(m.pct) + '<span>' + m.pct + '%</span></div>' +
-      '<div class="jsx"><b class="eyb">Resume match score</b><p>' + tier[1] + '</p></div></div>' +
-    '<details class="jbreak" id="apBreak"><summary><span>Score Breakdown<i class="qhelp" title="The job’s keywords the resume shows, counted as the editor’s Job match counts them">' + J.help + '</i></span>' +
-      (f && f.wait ? '<span class="bkw" role="status"><span class="spin"></span>Checking ' + first + '’s fit…</span>' : '') + '</summary><div class="bkd">' +
+  // Two scores side by side (owner, 2026-11-29): the AI fit, as the app shows it on its job cards (skills, seniority,
+  // location and work authorisation), and the keyword match an ATS would see. A strong fit with a lower keyword match
+  // is what Optimize is for; one number alone read as a poor fit.
+  var fitRing = f && f.score != null
+    ? '<div class="ring ' + ringTone(f.score) + '" role="img" aria-label="AI fit ' + f.score + '%">' + ringSVG(f.score) + '<span>' + f.score + '%</span></div><b class="eyb">AI fit</b><small>' + esc(FVERD[f.verdict] || 'Fit') + '</small>'
+    : '<div class="ring" role="img" aria-label="AI fit not known">' + ringSVG(0) + '<span>–</span></div><b class="eyb">AI fit</b>' +
+      (f && f.wait ? '<small role="status">Checking…</small>' : f && f.err ? '<small><button class="lnk" type="button" data-act="apfit" title="' + esc('Couldn’t check the fit: ' + f.err) + '">Check fit</button></small>' : '<small>Not checked</small>');
+  return '<div class="jscore two">' +
+      '<div class="jsc">' + fitRing + '</div>' +
+      '<div class="jsc"><div class="ring ' + tier[0] + '" role="img" aria-label="Keyword match ' + m.pct + '%">' + ringSVG(m.pct) + '<span>' + m.pct + '%</span></div><b class="eyb">Keyword match</b><small>' + m.hit.length + ' of ' + m.n + ' keywords · ATS</small></div>' +
+      '<p class="jsn">' + tier[1] + '</p></div>' +
+    '<details class="jbreak" id="apBreak"><summary><span>Score Breakdown<i class="qhelp" title="Why the AI fit is what it is, and the job’s keywords the resume shows (counted as the editor’s Job match counts them)">' + J.help + '</i></span></summary><div class="bkd">' +
       '<div><span class="bkl">On the resume · ' + m.hit.length + ' of the job’s ' + m.n + ' keywords</span><div class="kchips">' + m.hit.map(function(k){ return '<span class="kchip ok">' + esc(k) + '</span>'; }).join('') + '</div></div>' +
       (m.miss.length ? '<div><span class="bkl">Missing from the resume</span><div class="kchips">' + m.miss.map(function(k){ return '<span class="kchip miss">' + esc(k) + '</span>'; }).join('') + '</div></div>' : '') +
       (f && f.score != null ? '<div class="bkfit"><span class="bkl">' + first + '’s fit · ' + (FVERD[f.verdict] || 'Fit') + ', ' + f.score + '/100</span><ul class="fitl">' + f.reasons.map(function(r){ return '<li class="ok">' + esc(r) + '</li>'; }).join('') + f.concerns.map(function(r){ return '<li class="gap">' + esc(r) + '</li>'; }).join('') + '</ul></div>'
-        : f && f.err ? '<div><button class="btn sm" type="button" data-act="apfit" title="' + esc('Couldn’t check the fit: ' + f.err) + '">Check ' + first + '’s fit</button></div>' : '') +
+        : '') +
       '<p class="fine">The match counts this job’s keywords on the resume, the same way as the editor’s Job match. The fit is app.trulyplaced.com’s: skills, seniority, location and work authorisation.</p></div></details>';
 }
 function drawScore(){

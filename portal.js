@@ -72,7 +72,7 @@ function ago(ts){
   return fmtDate(ts);
 }
 function initials(name, email){
-  var p = String(name || '').trim().split(/\s+/).filter(Boolean);
+  var p = String(name || '').trim().split(/\s+/).filter(function(w){ return /^[\p{L}\p{N}]/u.test(w); });   // "Riley Thorne (Demo)" → RT, not R(
   if(p.length) return (p[0].charAt(0) + (p.length > 1 ? p[p.length - 1].charAt(0) : '')).toUpperCase();
   return String(email || '?').charAt(0).toUpperCase();
 }
