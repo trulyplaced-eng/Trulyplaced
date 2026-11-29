@@ -310,6 +310,7 @@ h1{font-weight:650}
 .tag{background:var(--g-100);color:var(--g-700);}
 /* a status: a quiet pill with a coloured dot (the app's StatusBadge) - the dot carries the meaning */
 .st{border:0;border-radius:999px;background:var(--g-100);color:var(--g-700)}
+.st.demo{background:#fef3c7;color:#92400e;font-weight:600;letter-spacing:.04em}.st.demo::before{background:#f59e0b}
 .st::before{opacity:1;background:var(--g-500)}
 .st.applied,.st.offer,.st.active,.st.done{background:#ecfdf5;color:#047857}
 .st.applied::before,.st.offer::before,.st.active::before,.st.done::before{background:#10b981}
@@ -545,7 +546,7 @@ h1{font-weight:650}
 .aptop #lkNext{flex:1;min-width:0}
 .aptop #lkNext .lknext{margin-top:0}
 .apgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:start}
-.apmain{display:grid;min-width:0}
+.apmain{display:grid;min-width:0;grid-template-columns:minmax(0,1fr);overflow-wrap:break-word}.apmain>*{min-width:0}   /* the column never grows past its side: a long link in a job's description stretched every card under the resume (2026-11-29) */
 .apmain > .card{margin:0}
 
 .jcard .ahead{display:flex;gap:16px;align-items:flex-start;margin:0;padding:0;border:0;background:none;box-shadow:none;position:static}
@@ -1452,7 +1453,7 @@ body{font-size:var(--fs-13);line-height:1.5}
 .rmenu small{grid-column:2;font-size:var(--fs-12);color:var(--muted)}
 .rmenu [aria-pressed=true]{color:var(--blue)}
 .rnote2{display:flex;gap:8px;align-items:flex-start;margin:0;font-size:var(--fs-12);color:var(--muted)}.rnote2 svg{width:14px;height:14px;flex:none;margin-top:1px;color:var(--blue)}
-.jdv{display:grid;gap:16px}
+.jdv{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}.jdv>*{min-width:0}
 .jds h4{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:var(--fs-16);font-weight:600;color:var(--ink)}
 .jds h4 svg{width:18px;height:18px;color:#4b5563}
 .jds p{margin:0 0 8px 24px;font-size:var(--fs-14);line-height:1.6;color:#4b5563}
@@ -1692,7 +1693,7 @@ body.sbmin .runpill span{display:none}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="modalRoot"></div>
 <input type="file" id="fileIn" hidden>
-<script src="/portal.js?v=2026-11-04.1"></script>
+<script src="/portal.js?v=2026-11-29.1"></script>
 <script src="/match.js?v=2026-10-30.1"></script>
 <script>
 (function(){
@@ -1956,11 +1957,17 @@ var CL = {q:'', f:'active', sort:'need'};
 var CL_F = [['active','Active'],['paused','Paused'],['done','Done'],['all','All'],['archived','Archived']];
 var ST_NAME = {paused:'Paused', done:'Done', archived:'Archived'};
 function digits(s){ return String(s || '').replace(/\D/g, '').slice(-10); }
+// Demo clients (clients.is_demo, sql/supabase-demo-client.sql): listed with a DEMO badge so they can be shown on a
+// sales call, but left out of every count, to-do list and picker here (realRows), as the database leaves them out of
+// its figures.
+function realRows(){ return LIST ? LIST.rows.filter(function(c){ return !c.is_demo; }) : []; }
+var DEMO_BADGE = '<span class="st demo" title="A sample client for demos: invented data, counted nowhere">DEMO</span>';
 function loadList(force){
   if(LIST && !force && Date.now() - LIST.at < 60000) return Promise.resolve(LIST);
   if(LISTP && Date.now() - LISTP.at < 3000) return LISTP.p;   // one already on its way (asked for while signing in)
   var p = Promise.all([
-    q(SB.from('clients').select('id,email,full_name,phone,plan_total,status,target_roles,created_at').order('created_at', {ascending:false}).limit(3000)),
+    q(SB.from('clients').select('id,email,full_name,phone,plan_total,status,target_roles,created_at,is_demo').order('created_at', {ascending:false}).limit(3000))
+      .catch(function(){ return q(SB.from('clients').select('id,email,full_name,phone,plan_total,status,target_roles,created_at').order('created_at', {ascending:false}).limit(3000)); }),   // before supabase-demo-client.sql has run
     q(SB.from('client_progress').select('*').limit(3000))
   ]).then(function(rs){
     var prog = {}; (rs[1] || []).forEach(function(p){ prog[p.client_id] = p; });
@@ -2008,8 +2015,8 @@ function vClients(){
 function drawClients(){
   var box = $('#cl'); if(!box || !LIST) return;
   var qq = CL.q.toLowerCase().trim(), P = LIST.prog;
-  var all = LIST.rows, act = all.filter(function(c){ return c.status === 'active'; }).length;
-  var todayAll = all.reduce(function(s, c){ return s + ((P[c.id] || {}).today || 0); }, 0);
+  var all = LIST.rows, real = realRows(), act = real.filter(function(c){ return c.status === 'active'; }).length;
+  var todayAll = real.reduce(function(s, c){ return s + ((P[c.id] || {}).today || 0); }, 0);
   $('#cSub').textContent = all.length ? act + ' active client' + (act === 1 ? '' : 's') + ' · ' + todayAll + ' application' + (todayAll === 1 ? '' : 's') + ' sent today' : '';
   var inF = function(c, f){ return f === 'all' ? c.status !== 'archived' : c.status === f; }, qd = digits(qq);   // archived clients only under Archived
   CL_F.forEach(function(f){ var n = all.filter(function(c){ return inF(c, f[0]); }).length, el = $('#cf [data-n="' + f[0] + '"]'); if(el) el.textContent = n; });
@@ -2029,7 +2036,7 @@ function drawClients(){
     var p = P[c.id] || {}, done = p.done || 0, tot = c.plan_total || 0, pct = tot ? Math.min(100, Math.round(done / tot * 100)) : 0;
     return '<a class="li crow" href="' + esc(cUrl(c.id)) + '" data-go>' +
       '<div class="cwho"><span class="av" style="background:' + TP.hue(c.id) + '">' + esc(TP.initials(c.full_name, c.email)) + '</span>' +
-        '<div class="main"><div class="t">' + esc(c.full_name || c.email) + '</div><div class="m">' + esc([c.target_roles, c.email].filter(Boolean).join(' · ')) + '</div></div></div>' +
+        '<div class="main"><div class="t">' + esc(c.full_name || c.email) + (c.is_demo ? ' ' + DEMO_BADGE : '') + '</div><div class="m">' + esc([c.target_roles, c.email].filter(Boolean).join(' · ')) + '</div></div></div>' +
       '<div class="pgc"><div class="pgl"><b>' + done.toLocaleString() + (tot ? ' / ' + tot.toLocaleString() : '') + '</b><span>' + (tot ? pct + '%' : 'no plan set') + '</span></div><div class="prog' + (tot && done >= tot ? ' full' : '') + '"><i style="width:' + pct + '%"></i></div></div>' +
       '<div class="td num ctoday' + (c.status === 'active' && !p.today ? ' zero' : '') + '"><b>' + (p.today || 0) + '</b></div>' +
       '<div class="td num cdrafts"><b>' + (p.drafts || 0) + '</b></div>' +
@@ -2189,7 +2196,7 @@ function vMyDay(){
     $('#mdR').innerHTML = S ? rangeStats(tot) : '';
     if(LIST){
       var P = LIST.prog, left = function(c){ return c.plan_total ? c.plan_total - ((P[c.id] || {}).done || 0) : -1; };
-      var todo = LIST.rows.filter(function(c){ return c.status === 'active' && !(P[c.id] || {}).today; })
+      var todo = realRows().filter(function(c){ return c.status === 'active' && !(P[c.id] || {}).today; })
         .sort(function(a, b){ return left(b) - left(a) || String(a.full_name).localeCompare(String(b.full_name)); });
       $('#mdTodo').innerHTML = todo.length ? '<div class="list">' + todo.slice(0, 12).map(function(c){
         var p = P[c.id] || {};
@@ -2390,7 +2397,7 @@ function vOps(){
   var draw = function(D){
     if(R.page !== 'ops' || !$('#opS')) return;
     var emps = TEAMROWS.filter(function(t){ return t.role !== 'owner'; }), act = emps.filter(function(t){ return t.active; });
-    var clients = LIST ? LIST.rows.filter(function(c){ return c.status === 'active'; }) : [], tot = wkTotals(D.sum);
+    var clients = realRows().filter(function(c){ return c.status === 'active'; }), tot = wkTotals(D.sum);
     var assigned = {}; openAsg(D.asg).forEach(function(a){ assigned[a.client_id] = a.employee; });
     var un = clients.filter(function(c){ return !assigned[c.id]; });
     $('#opS').innerHTML = [[act.length, 'active employees'], [clients.length, 'active clients'], [un.length, 'without an employee', un.length ? 'warn' : ''], [tot.sent_today, 'sent today'], [tot.sent_week, 'sent this week'], [tot.sent_total.toLocaleString(), 'sent in total']]
@@ -2547,7 +2554,7 @@ function vOpsEmp(email){
         '<span>' + assignSel(r.client_id, empOf(r.client_id)) + '</span></div>';
     }).join('') : '<p class="fine" style="padding:16px 16px">No clients yet — assign one above.</p>';
     var add = $('#epAdd'), have = {}; mine.forEach(function(a){ have[a.client_id] = 1; });
-    if(add) add.innerHTML = '<option value="">Assign a client…</option>' + (LIST ? LIST.rows : []).filter(function(c){ return !have[c.id] && c.status !== 'archived'; })
+    if(add) add.innerHTML = '<option value="">Assign a client…</option>' + realRows().filter(function(c){ return !have[c.id] && c.status !== 'archived'; })
       .sort(function(a, b){ return (!!empOf(a.id) - !!empOf(b.id)) || String(a.full_name).localeCompare(String(b.full_name)); })
       .map(function(c){ var e = empOf(c.id); return '<option value="' + esc(c.id) + '">' + esc(c.full_name || c.email) + (e ? ' — now ' + esc(who(e)) : ' — nobody yet') + '</option>'; }).join('');
     var hist = D.asg.filter(function(a){ return a.employee === email; });
@@ -2594,7 +2601,7 @@ function ocDraw(){
     x.who[a.employee] = 1; if(!x.last || a.at > x.last) x.last = a.at;
   });
   var top = function(o){ return Object.keys(o).sort(function(a, b){ return o[b] - o[a]; }); };
-  var rows = (LIST ? LIST.rows : []).filter(function(c){
+  var rows = realRows().filter(function(c){
     var e = now[c.id] || '';
     return c.status !== 'archived' && (!qq || String(c.full_name + ' ' + c.email).toLowerCase().indexOf(qq) > -1) &&
       (!OPF.emp || (OPF.emp === '-' ? !e : e === OPF.emp || (by[c.id] && by[c.id].who[OPF.emp]))) && (!OPF.st || by[c.id]);
@@ -2745,7 +2752,7 @@ function drawBar(){
   var counts = {applications:(p.done || 0) + (p.drafts || 0) ? (p.done || 0) : '', resumes:C.resumes ? C.resumes.length : ''}, name = c.full_name || c.email;
   $('#cbar').innerHTML = '<div class="cbar"><div class="cb1"><div class="lab">Working on</div><div class="cbw">' +
       '<span class="av" style="background:' + TP.hue(c.id) + '">' + esc(TP.initials(c.full_name, c.email)) + '</span>' +
-      '<div class="who"><div class="nm" id="cbName" title="' + esc(name) + '">' + esc(name) + (c.status !== 'active' ? ' <span class="st ' + esc(c.status) + '">' + (ST_NAME[c.status] || esc(c.status)) + '</span>' : '') + '</div>' +
+      '<div class="who"><div class="nm" id="cbName" title="' + esc(name) + '">' + esc(name) + (c.is_demo ? ' ' + DEMO_BADGE : '') + (c.status !== 'active' ? ' <span class="st ' + esc(c.status) + '">' + (ST_NAME[c.status] || esc(c.status)) + '</span>' : '') + '</div>' +
         '<small title="' + esc(c.email) + '">' + esc(c.email) + '</small></div>' +
       '<button class="icb" type="button" data-act="switch" title="Switch client">' + J.swap + '<span class="sr">Switch client</span></button></div></div>' +
     '<nav class="nav ctabs" aria-label="' + esc(name) + '">' + TABS.map(function(t){
@@ -6910,7 +6917,7 @@ function wlDraw(){
   if(late) al.push(['warn', '<b>' + late + ' overdue</b> across the team — waiting more than 24 hours.', '<a class="btn sm" href="/team.html#queue" data-go data-wllate>See them</a>']);
   if(pool.clients) al.push(['warn', '<b>' + pool.clients + ' active client' + (pool.clients === 1 ? '' : 's') + '</b> with no employee' + (pool.open ? ' (' + pool.open + ' open)' : '') + ' — only the owners reach them.', '<button class="btn sm" type="button" data-wl="move" data-e="">Assign</button>']);
   if(LIST){
-    var P = LIST.prog, stale = LIST.rows.filter(function(c){ var p = P[c.id] || {}; return c.status === 'active' && (!c.plan_total || (p.done || 0) < c.plan_total) && (!p.last_applied_at || Date.now() - new Date(p.last_applied_at) > 3 * 864e5); });
+    var P = LIST.prog, stale = realRows().filter(function(c){ var p = P[c.id] || {}; return c.status === 'active' && (!c.plan_total || (p.done || 0) < c.plan_total) && (!p.last_applied_at || Date.now() - new Date(p.last_applied_at) > 3 * 864e5); });
     if(stale.length) al.push(['warn', '<b>' + stale.length + ' active client' + (stale.length === 1 ? '' : 's') + '</b> with nothing sent in 3 days: ' + stale.slice(0, 4).map(function(c){ return '<a href="' + esc(cUrl(c.id, 'applications')) + '" data-go>' + esc(c.full_name || c.email) + '</a>'; }).join(', ') + (stale.length > 4 ? ' and ' + (stale.length - 4) + ' more' : '') + '.', '']);
   }
   $('#wlA').innerHTML = al.length ? '<div class="wlalerts">' + al.map(function(a){ return '<div class="note ' + a[0] + ' wlal"><div class="grow">' + a[1] + '</div>' + a[2] + '</div>'; }).join('') + '</div>' : '';
@@ -6996,7 +7003,7 @@ function wlCover(em){
 // move several clients (from someone, or from nobody) to another employee, with a note they see at the top of each client
 function wlMove(from){
   var nm = from ? who(from) : 'No employee', P = LIST ? LIST.prog : {};
-  var mine = (LIST ? LIST.rows : []).filter(function(c){ return c.status !== 'archived' && (WL.asg[c.id] || null) === from && (from || c.status === 'active'); })
+  var mine = realRows().filter(function(c){ return c.status !== 'archived' && (WL.asg[c.id] || null) === from && (from || c.status === 'active'); })
     .sort(function(a, b){ return ((P[b.id] || {}).drafts || 0) - ((P[a.id] || {}).drafts || 0) || String(a.full_name).localeCompare(String(b.full_name)); });
   if(!mine.length){ TP.toast(from ? nm + ' has no clients to move' : 'Every client has an employee'); return; }
   var m = TP.modal('<h2>' + (from ? 'Move ' + esc(nm.split(' ')[0]) + '’s work' : 'Assign clients') + '</h2><p>' + (from ? 'The clients you tick go to the person you pick, with everything on them — drafts, resumes, history. What ' + esc(nm.split(' ')[0]) + ' already sent still counts as theirs.' : 'The clients you tick go to the person you pick.') + '</p>' +
@@ -7063,10 +7070,10 @@ function hoAway(){
 }
 // hand over: whole clients of mine, or single open applications; to a colleague or "an owner picks"
 function hoGive(pre){
-  var mine = (LIST ? LIST.rows : []).filter(function(c){ return c.status !== 'archived'; }), apps = (QROWS || []).filter(function(x){ return x.assigned_to === ME.email; });
+  var mine = realRows().filter(function(c){ return c.status !== 'archived'; }), apps = (QROWS || []).filter(function(x){ return x.assigned_to === ME.email; });
   var load = (!LIST ? loadList() : Promise.resolve()).then(function(){ return QROWS ? null : qLoad(); });
   return load.then(function(){
-    mine = (LIST ? LIST.rows : []).filter(function(c){ return c.status !== 'archived'; }); apps = (QROWS || []).filter(function(x){ return x.assigned_to === ME.email; });
+    mine = realRows().filter(function(c){ return c.status !== 'archived'; }); apps = (QROWS || []).filter(function(x){ return x.assigned_to === ME.email; });
     var m = TP.modal('<h2>Hand over work</h2><p>Pick whole clients, or single applications. It goes to an owner to approve; nothing moves until then.</p><form id="hgF" class="stack" style="margin-top:16px" novalidate>' +
         '<div class="field"><span class="lbl">Whole clients</span><div class="wmlist">' + (mine.length ? mine.map(function(c){ return '<label class="check wmc"><input type="checkbox" data-hc value="' + esc(c.id) + '"' + (pre.indexOf(c.id) > -1 ? ' checked' : '') + '><span class="grow"><b>' + esc(c.full_name || c.email) + '</b></span></label>'; }).join('') : '<p class="fine">No clients assigned to you.</p>') + '</div></div>' +
         '<div class="field"><span class="lbl">Or single applications</span><div class="wmlist">' + (apps.length ? apps.map(function(x){ return '<label class="check wmc"><input type="checkbox" data-ha value="' + esc(x.id) + '"><span class="grow"><b>' + esc(x.title || 'Role') + '</b> <span class="muted">' + esc((x.company || '') + ' · ' + (x.client_name || '')) + '</span></span></label>'; }).join('') : '<p class="fine">No open applications.</p>') + '</div></div>' +
@@ -7143,7 +7150,7 @@ function hoDecide(id, yes){
     return;
   }
   // approving: confirm who gets it; a take request also needs which of the colleague's clients
-  var theirs = r.kind === 'take' ? (LIST ? LIST.rows : []).filter(function(c){ return WL.asg[c.id] === r.from_email && c.status !== 'archived'; }) : [];
+  var theirs = r.kind === 'take' ? realRows().filter(function(c){ return WL.asg[c.id] === r.from_email && c.status !== 'archived'; }) : [];
   var exclude = r.kind === 'take' ? r.from_email : r.from_email, pickTo = r.kind !== 'take';
   var m = TP.modal('<h2>Approve</h2><form id="hyF" class="stack" style="margin-top:12px" novalidate>' +
       (r.kind === 'take' ? '<div class="field"><span class="lbl">Which of ' + esc(who(r.from_email)) + '’s clients go to ' + esc(who(r.to_email)) + '</span><div class="wmlist">' + theirs.map(function(c){ var p = (LIST.prog[c.id] || {}); return '<label class="check wmc"><input type="checkbox" value="' + esc(c.id) + '"><span class="grow"><b>' + esc(c.full_name || c.email) + '</b> <span class="muted">' + (p.drafts || 0) + ' drafts</span></span></label>'; }).join('') + '</div></div>' : '') +
@@ -7671,7 +7678,7 @@ function drawTasks(){
 function newTask(pre){
   pre = pre || {};
   var team = TEAMROWS.filter(function(x){ return x.active !== false; });
-  var clients = (LIST ? LIST.rows : []).filter(function(c){ return c.status !== 'archived'; }).sort(function(a, b){ return String(a.full_name).localeCompare(String(b.full_name)); });
+  var clients = realRows().filter(function(c){ return c.status !== 'archived'; }).sort(function(a, b){ return String(a.full_name).localeCompare(String(b.full_name)); });
   var leads = ME.owner && LD.rows ? LD.rows.filter(function(l){ return ldOpen(l) || l.id === pre.lead; }) : [];
   var m = TP.modal('<h2>New task</h2><form id="tkF" class="stack" style="margin-top:16px" novalidate>' +
       '<div class="field"><label for="tkT">What needs doing</label><input id="tkT" autocomplete="off" maxlength="300" value="' + esc(pre.title || '') + '" placeholder="e.g. Rewrite Priya’s resume for BI roles"></div>' +

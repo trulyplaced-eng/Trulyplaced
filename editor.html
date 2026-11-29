@@ -1679,9 +1679,68 @@ return api;
    repeats (up to 30, read by the X-ray's shared helpers), and how many
    of them a resume shows. build.py puts this in editor.html and also
    writes site-live/match.js from the same text, so they always agree.
+
+   Owner, 2026-11-29: an Amazon job scored 57% where ChatGPT said 86.
+   Four of its ten "missing" terms were not skills at all ("usd annually"
+   from the pay lines, "e.g", "Recruiting" from "contact your Recruiting
+   Partner") and three were on the resume in another form ("statistical",
+   "data preprocessing pipelines", "model"). So: the pay, legal, benefits
+   and how-to-apply lines are left out before the terms are picked, and a
+   term counts when the resume has the skill's other names (the skill
+   list already knows "statistical" is Statistics), the same word in
+   another form, or a phrase's words close together.
    ===================================================================== */
-function jobTerms(t) { const s = {}; t = String(t || ''); return skillsIn(t).concat(kwFrom(t)).filter((x) => { const k = String(x).toLowerCase(); if (s[k]) return false; s[k] = 1; return true; }).slice(0, 30); }
-function jobCover(text, terms) { const low = String(text || '').toLowerCase(), hit = terms.filter((k) => inText(k, low)); return { pct: terms.length ? Math.round(hit.length / terms.length * 100) : null, hit, miss: terms.filter((k) => !hit.includes(k)) }; }
+// Lines of a job description that say nothing about the work: pay, equal-opportunity and legal text, benefits, how to apply.
+const JD_NOISE = [
+  /\b\d{2,3}[,.]\d{3}(?:\.\d+)?\s*(?:-|–|to)\s*\$?\d{2,3}[,.]\d{3}/,
+  /\b(?:salary|compensation|pay range|base pay|pay transparency|total rewards|annually|per year|per hour|hourly rate)\b[^\n]*\d|\d[^\n]*\b(?:salary|annually|per year|per hour)\b/i,
+  /\b(?:equal (?:employment )?opportunity|eeo\b|affirmative action|without regard to|protected (?:veteran|class|status)|reasonable accommodation|accommodations? (?:during|in) the|e-verify|background check|drug[- ]free|privacy (?:notice|policy)|sexual orientation|gender identity|national origin|criminal histor)/i,
+  /\b(?:recruiting partner|your recruiter|talent acquisition team|apply (?:now|today|online)|application deadline|how to apply)\b/i,
+  /\b(?:medical, dental|dental and vision|vision insurance|paid time off|parental leave|life insurance|retirement plan|401\(?k\)?|benefits (?:package|include))\b/i,
+];
+// Bits of writing the term picker can take for words: "e.g.", "i.e.", "etc.", a currency, a posting's own headings and links.
+const JD_JUNK = /(?:^|\s)(?:e\.?g|i\.?e|etc|usd|eur|gbp|inr|annually|qualifications?|duties|listed|please|https?|www|offered|and\/or|information|non-internship)(?:\s|$)/i;
+function jdWork(t) { return String(t || '').split(/\n/).filter((l) => !JD_NOISE.some((r) => r.test(l))).join('\n'); }
+function jobTerms(t) {
+  const s = {}; t = jdWork(t);
+  return skillsIn(t).concat(kwFrom(t)).filter((x) => { const k = String(x).toLowerCase(); if (s[k] || JD_JUNK.test(k)) return false; s[k] = 1; return true; }).slice(0, 30);
+}
+// One word's root, so "statistics"/"statistical", "model"/"models" and "pipeline"/"pipelines" meet. Not "-ing": it would make
+// "accounting" "accounts" and "marketing" "market". Short words are kept whole: "AI", "SQL" and "AWS" match only themselves.
+function wordRoot(w) {
+  w = String(w || '').toLowerCase();
+  if (w.length < 5) return w;
+  const r = w.replace(/(?:ically|ical|ics|ations|ation|ies|es|ed|s|e)$/, '');
+  return r.length >= 4 ? r : w;
+}
+function rootsOf(text) { return (String(text || '').toLowerCase().match(/[a-z][a-z0-9+#]*/g) || []).map(wordRoot); }
+// A phrase's words in order, each within two words of the one before ("data preprocessing pipelines" has "data pipelines").
+function rootsHave(roots, term) {
+  const want = rootsOf(term); if (!want.length) return false;
+  for (let i = 0; i < roots.length; i++) {
+    if (roots[i] !== want[0]) continue;
+    let at = i, ok = true;
+    for (let j = 1; j < want.length && ok; j++) {
+      let found = -1;
+      for (let k = at + 1; k <= at + 3 && k < roots.length; k++) if (roots[k] === want[j]) { found = k; break; }
+      if (found < 0) ok = false; else at = found;
+    }
+    if (ok) return true;
+  }
+  return false;
+}
+function jobCover(text, terms) {
+  const low = String(text || '').toLowerCase(), roots = rootsOf(low);
+  // A one-word skill counts only by its own names ("Accounting" isn't "accounts"); phrases and the job's other words by root too.
+  const has = (k) => {
+    if (inText(k, low)) return true;
+    const sk = SKRX.find((s) => s.name === k);
+    if (sk && sk.rx.some((r) => r.test(low))) return true;
+    return (!sk || /\s/.test(k)) && rootsHave(roots, k);
+  };
+  const hit = terms.filter(has);
+  return { pct: terms.length ? Math.round(hit.length / terms.length * 100) : null, hit, miss: terms.filter((k) => !hit.includes(k)) };
+}
 
 /* ---- core.js ---- */
 /* =====================================================================
