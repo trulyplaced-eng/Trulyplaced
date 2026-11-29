@@ -723,8 +723,6 @@ h1{font-weight:650}
 .apact .btn.ok kbd{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.3);color:#fff}
 @media (max-width:1440px){ .apact kbd{display:none} }
 @media (max-width:900px){ .apact{display:none} }   /* a phone has its own bar at the bottom (.apbar) */
-html:has(#apBar){scroll-padding-bottom:88px}
-@media (min-width:901px){ body:has(#apBar) .toast{bottom:88px} }   /* scrolling to something keeps it clear of the bar */
 .fastmk{margin-top:12px;font-size:var(--fs-13);color:var(--body)}
 .khl{display:grid;gap:4px;margin-top:12px}.khl h3{font-size:var(--fs-13);color:var(--muted);margin:12px 0 4px;font-weight:600}.kh{display:flex;justify-content:space-between;gap:16px;padding:4px 0;border-bottom:1px solid var(--line);font-size:var(--fs-13)}.kh kbd{margin:0 2px 0 0}
 .qrow.kf{outline:2px solid var(--blue);outline-offset:-2px}
@@ -4340,8 +4338,8 @@ function fitSponsor(t){
   return /sponsor/i.test(t) ? true : null;
 }
 function fitList(t){ return String(t || '').split(/\s*[,;\n]\s*|\s+\/\s+|\s+or\s+/i).map(function(x){ return x.trim(); }).filter(Boolean); }
-function fitCandidate(c){
-  var row = c.row || {}, r = defaultResume(c), D = r && r.doc && Array.isArray(r.doc.sections) ? r.doc : null;
+function fitCandidate(c, own){   // own: {doc, text} of the resume to read (a job's own), else the client's main resume
+  var row = c.row || {}, r = own || defaultResume(c), D = r && r.doc && Array.isArray(r.doc.sections) ? r.doc : null;
   var secs = function(k){ return D ? D.sections.filter(function(s){ return s.k === k && !s.hidden; }) : []; };
   var items = function(k){ return [].concat.apply([], secs(k).map(function(s){ return s.items || []; })); };
   var roles = items('experience').map(function(it){ var d = fitDates(it.dates); return {title:it.title || '', company:it.sub || '', start:d[0], end:d[1], bullets:(it.bullets || []).map(function(b){ return b.t; }).filter(Boolean).slice(0, 4)}; });
@@ -4885,7 +4883,10 @@ function jobCard(){
       '<div class="aht"><h2 id="apH">' + esc(A.title || 'Role') + '</h2><div class="jco" id="apCo">' + esc(A.company || '') + '</div>' +
         '<div class="ahm">' + stagePill(A) + '<span>' + when + (by ? ' by ' + esc(who(by)) : '') + ' · for <b style="color:var(--client)">' + esc(C.row.full_name) + '</b></span>' + (draft ? '<span class="saved" id="apSaved"></span>' : '') + '</div>' +
         '<div class="jtags" id="apTags">' + tagsHTML(A) + '</div>' +
-        (draft ? '<div class="jlinks"><button type="button" data-act="editjob">' + J.edit + 'Edit job</button><a href="' + esc(TP.safeHref(A.job_url)) + '" target="_blank" rel="noopener">' + I.ext + 'Job posting</a></div>'
+        // a draft: also Copy answers and Next in queue, here rather than in a bar floating over the page (owner, 2026-11-29); C and N still work
+        (draft ? '<div class="jlinks"><button type="button" data-act="editjob">' + J.edit + 'Edit job</button><a href="' + esc(TP.safeHref(A.job_url)) + '" target="_blank" rel="noopener" title="Open the posting (O)">' + I.ext + 'Job posting</a>' +
+            '<button type="button" data-act="copyall" title="Copy every answer (C)">' + I.copy + 'Copy answers</button>' +
+            (qCtxNext(1) ? '<button type="button" data-act="qnext" title="' + esc('Next in your queue (N): ' + qCtxNext(1).t) + '">' + I.chev + 'Next in queue</button>' : '') + '</div>'
           : A.mistake_at ? (ME.owner ? '<div class="jlinks"><button type="button" data-act="unmistake">' + I.back + 'Put back (not a mistake)</button></div>' : '') + wdNote(A)
           : A.status === 'withdrawn' ? '<div class="jlinks"><button type="button" data-act="unwithdraw">' + I.back + 'Undo withdrawal</button></div>' + wdNote(A)
           : '<div class="jlinks"><label class="stsel" for="apSt">Status<select class="inp" id="apSt">' + TP.STATUS.filter(function(s){ return s[0] !== 'draft' && s[0] !== 'withdrawn'; }).map(function(s){ return '<option value="' + s[0] + '"' + (s[0] === A.status ? ' selected' : '') + '>' + s[1] + '</option>'; }).join('') + '</select></label></div>') + '</div></div>' +
@@ -4904,23 +4905,33 @@ function appMatch(a){
 // the fit for this job (app.trulyplaced.com's "Check my fit", resume-ai's task fit): the Jobs list's when it scored this job,
 // else asked for once a draft has its description and kept in this browser; a sent application shows one already known
 var AFIT = {}, FVERD = {strong:'Strong fit', good:'Good fit', stretch:'Stretch', poor:'Poor fit'};
-function appFitKey(a){ return appResumeText(a).length + '|' + String(a.jd_text || '').length + '|' + (C.row.updated_at || ''); }
+// The job fit follows this job's own resume (owner, 2026-11-29: skills added to it left the fit where it was). It was scored
+// from the client's main resume, and an earlier score was kept while the job description stayed the same.
+function txtHash(t){ var h = 5381; t = String(t || ''); for(var i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + '.' + t.length; }
+function appFitKey(a){ return txtHash(appResumeText(a)) + '|' + String(a.jd_text || '').length + '|' + (C.row.updated_at || ''); }
 function appFitOf(a){
   var k = appFitKey(a), mem = AFIT[a.id];
   if(mem && mem.k === k) return mem;
   var s = TP.lsGet('tp_fit_app_' + a.id, null); if(s && s.k === k) return (AFIT[a.id] = s);
-  var x = lkList(C.id).items.filter(function(y){ return y.app === a.id && fitDone(y); })[0];
-  if(x && String(x.fit.k).split('|').pop() === String(String(a.jd_text || '').length)) return (AFIT[a.id] = Object.assign({}, x.fit, {k:k}));
-  return null;
+  // the Jobs list's fit was scored from the main resume: it stands for this job only while the job has no resume of its own
+  if(!a.resume_text && !a.resume_doc){
+    var x = lkList(C.id).items.filter(function(y){ return y.app === a.id && fitDone(y); })[0];
+    if(x && String(x.fit.k).split('|').pop() === String(String(a.jd_text || '').length)) return (AFIT[a.id] = Object.assign({}, x.fit, {k:k}));
+  }
+  // an earlier fit, from before the resume changed: shown, marked out of date, until the new one comes back
+  var old = mem && mem.score != null ? mem : s && s.score != null ? s : null;
+  return old ? Object.assign({}, old, {stale:1}) : null;
 }
 function appFitRun(a){
-  if(!a || A !== a || a.status !== 'draft' || !String(a.jd_text || '').trim() || !appResumeText(a).trim() || !lkResume(C) || appFitOf(a)) return;
-  var k = appFitKey(a), c = C; AFIT[a.id] = {k:k, wait:1}; drawScore();
-  TP.fn('resume-ai', {task:'fit', candidate:fitCandidate(c), jobs:[{id:a.id, company:a.company || '', title:a.title || '', location:a.location || '', description:String(a.jd_text).slice(0, 3000)}]}, 90000).then(function(d){
+  var cur = a && appFitOf(a);
+  if(!a || A !== a || a.status !== 'draft' || !String(a.jd_text || '').trim() || !appResumeText(a).trim() || (cur && !cur.stale)) return;
+  var k = appFitKey(a), c = C, prev = cur && cur.score != null ? cur : null;
+  AFIT[a.id] = prev ? Object.assign({}, prev, {k:k, wait:1, stale:0, err:null}) : {k:k, wait:1}; drawScore();
+  TP.fn('resume-ai', {task:'fit', candidate:fitCandidate(c, {doc:a.resume_doc, text:appResumeText(a)}), jobs:[{id:a.id, company:a.company || '', title:a.title || '', location:a.location || '', description:String(a.jd_text).slice(0, 3000)}]}, 90000).then(function(d){
     var r = ((d && d.results) || [])[0];
     AFIT[a.id] = r ? {k:k, score:r.score, verdict:r.verdict, reasons:r.reasons || [], concerns:r.concerns || [], skills:r.skills || []} : {k:k, err:'Not scored this time'};
     if(r) TP.lsSet('tp_fit_app_' + a.id, AFIT[a.id]);
-  }, function(e){ AFIT[a.id] = {k:k, err:fitErr(e)}; }).then(function(){ if(A === a) drawScore(); });
+  }, function(e){ AFIT[a.id] = prev ? Object.assign({}, prev, {stale:1, wait:0, err:fitErr(e)}) : {k:k, err:fitErr(e)}; }).then(function(){ if(A === a) drawScore(); });
 }
 var appFitSoon = TP.debounce(function(){ appFitRun(A); }, 2500);   // once the description stops changing
 function scoreHTML(){
@@ -4934,19 +4945,19 @@ function scoreHTML(){
   // location and work authorisation), and the keyword match an ATS would see. A strong fit with a lower keyword match
   // is what Optimize is for; one number alone read as a poor fit.
   var fitRing = f && f.score != null
-    ? '<div class="ring ' + ringTone(f.score) + '" role="img" aria-label="AI fit ' + f.score + '%">' + ringSVG(f.score) + '<span>' + f.score + '%</span></div><b class="eyb">AI fit</b><small>' + esc(FVERD[f.verdict] || 'Fit') + '</small>'
-    : '<div class="ring" role="img" aria-label="AI fit not known">' + ringSVG(0) + '<span>–</span></div><b class="eyb">AI fit</b>' +
+    ? '<div class="ring ' + ringTone(f.score) + '" role="img" aria-label="Job fit ' + f.score + '%">' + ringSVG(f.score) + '<span>' + f.score + '%</span></div><b class="eyb">Job fit</b><small' + (f.wait ? ' role="status">Checking again…' : '>' + (f.stale && f.err ? '<button class="lnk" type="button" data-act="apfit" title="' + esc('Couldn’t check the fit: ' + f.err) + '">Check again</button>' : esc(FVERD[f.verdict] || 'Fit'))) + '</small>'
+    : '<div class="ring" role="img" aria-label="Job fit not known">' + ringSVG(0) + '<span>–</span></div><b class="eyb">Job fit</b>' +
       (f && f.wait ? '<small role="status">Checking…</small>' : f && f.err ? '<small><button class="lnk" type="button" data-act="apfit" title="' + esc('Couldn’t check the fit: ' + f.err) + '">Check fit</button></small>' : '<small>Not checked</small>');
   return '<div class="jscore two">' +
       '<div class="jsc">' + fitRing + '</div>' +
       '<div class="jsc"><div class="ring ' + tier[0] + '" role="img" aria-label="Keyword match ' + m.pct + '%">' + ringSVG(m.pct) + '<span>' + m.pct + '%</span></div><b class="eyb">Keyword match</b><small>' + m.hit.length + ' of ' + m.n + ' keywords · ATS</small></div>' +
       '<p class="jsn">' + tier[1] + '</p></div>' +
-    '<details class="jbreak" id="apBreak"><summary><span>Score Breakdown<i class="qhelp" title="Why the AI fit is what it is, and the job’s keywords the resume shows (counted as the editor’s Job match counts them)">' + J.help + '</i></span></summary><div class="bkd">' +
+    '<details class="jbreak" id="apBreak"><summary><span>Score Breakdown<i class="qhelp" title="Why the job fit is what it is, and the job’s keywords the resume shows (counted as the editor’s Job match counts them)">' + J.help + '</i></span></summary><div class="bkd">' +
       '<div><span class="bkl">On the resume · ' + m.hit.length + ' of the job’s ' + m.n + ' keywords</span><div class="kchips">' + m.hit.map(function(k){ return '<span class="kchip ok">' + esc(k) + '</span>'; }).join('') + '</div></div>' +
       (m.miss.length ? '<div><span class="bkl">Missing from the resume</span><div class="kchips">' + m.miss.map(function(k){ return '<span class="kchip miss">' + esc(k) + '</span>'; }).join('') + '</div></div>' : '') +
       (f && f.score != null ? '<div class="bkfit"><span class="bkl">' + first + '’s fit · ' + (FVERD[f.verdict] || 'Fit') + ', ' + f.score + '/100</span><ul class="fitl">' + f.reasons.map(function(r){ return '<li class="ok">' + esc(r) + '</li>'; }).join('') + f.concerns.map(function(r){ return '<li class="gap">' + esc(r) + '</li>'; }).join('') + '</ul></div>'
         : '') +
-      '<p class="fine">The match counts this job’s keywords on the resume, the same way as the editor’s Job match. The fit is app.trulyplaced.com’s: skills, seniority, location and work authorisation.</p></div></details>';
+      '<p class="fine">The match counts this job’s keywords on the resume, the same way as the editor’s Job match. The fit reads this job’s resume and the client’s Profile: skills, seniority, location and work authorisation, and checks again a moment after the resume changes.</p></div></details>';
 }
 function drawScore(){
   var el = $('#apScore'); if(!el || !A) return;
@@ -5140,7 +5151,7 @@ function resStep(){
   return '<span class="n' + (opt ? ' ok' : '') + '">' + (opt ? I.check : '2') + '</span><div class="bd"><b>Resume</b><small>' + (pend ? 'Suggestions wait in the editor.' : opt ? 'Tailored to this job.' : 'Not tailored to this job yet.') + '</small></div>';
 }
 function drawRes(){
-  if($('#resCard')) $('#resCard').innerHTML = resumeCard(); if($('#ckRes')) $('#ckRes').innerHTML = resStep(); drawScore(); jdMarks();
+  if($('#resCard')) $('#resCard').innerHTML = resumeCard(); if($('#ckRes')) $('#ckRes').innerHTML = resStep(); drawScore(); jdMarks(); appFitSoon();
   if(A && A.status === 'draft'){   // the resume's own action in the job's card and the phone's bar follows too (Tailor → Edit resume)
     var ja = $('.jcard [data-act=tailor]'); if(ja) ja.outerHTML = resumeBtn('act');
     var pb = $('.apbar [data-act=tailor]'); if(pb) pb.outerHTML = resumeBtn(true);
@@ -5259,7 +5270,7 @@ function drawDraft(){
   ['apT', 'apC'].forEach(function(k){ $('#' + k).addEventListener('change', dupCheck); });
   setupDrop($('#dShot'), 'shot', 'image/png,image/jpeg,image/webp');
   jdView();   // the job description's reading view, from the start
-  lkNext(); dupCheck(); apRecover(A); appFitRun(A); apBar();
+  lkNext(); dupCheck(); apRecover(A); appFitRun(A);
 }
 // opening a draft: changes typed before the page closed (a crash, a refresh), never saved, are offered back
 function apRecover(a){
@@ -5530,21 +5541,6 @@ function qCtxNext(step){
   return list[k + (step || 1)] || null;
 }
 function qGo(step){ var nx = qCtxNext(step); if(!nx) return false; var c2 = TP.ssGet('tp_qctx', null); if(c2){ c2.cur = nx.id; TP.ssSet('tp_qctx', c2); } go(cUrl(nx.cid, 'app=' + nx.id)); return true; }
-// a bar that stays in view at the bottom of the job's side: who it's for, and the four things done most
-function apBar(){
-  var main = $('.apgrid .apmain'); if(!main || !A || A.status !== 'draft' || $('#apBar')) return;
-  var row = C.row, p = C.prog || {}, f = row.facts || {}, left = row.plan_total ? Math.max(0, row.plan_total - (p.done || 0)) : null;
-  var bits = [left != null ? left + ' left on plan' : '', f.needs_sponsorship != null && f.needs_sponsorship !== '' ? 'Sponsorship: ' + (f.needs_sponsorship === true || f.needs_sponsorship === 'yes' ? 'needs it' : f.needs_sponsorship === false || f.needs_sponsorship === 'no' ? 'not needed' : String(f.needs_sponsorship)) : '',
-    f.willing_to_relocate != null && f.willing_to_relocate !== '' ? 'Relocate: ' + (f.willing_to_relocate === true || f.willing_to_relocate === 'yes' ? 'yes' : f.willing_to_relocate === false || f.willing_to_relocate === 'no' ? 'no' : String(f.willing_to_relocate)) : ''].filter(Boolean);
-  var nx = qCtxNext(1);
-  main.insertAdjacentHTML('beforeend', '<div class="apact" id="apBar" role="toolbar" aria-label="This application">' +
-    '<span class="av sm" style="background:' + TP.hue(C.id) + '">' + esc(TP.initials(row.full_name, row.email)) + '</span><div class="apbc"><b>' + esc(row.full_name || row.email) + '</b><span>' + esc(bits.join(' · ') || 'Applying for them') + '</span></div>' +
-    '<span class="grow"></span>' +
-    '<a class="btn sm" href="' + esc(TP.safeHref(A.job_url)) + '" target="_blank" rel="noopener" data-k="o" title="Open the posting (O)">' + I.ext + 'Posting<kbd>O</kbd></a>' +
-    '<button class="btn sm" type="button" data-act="copyall" title="Copy every answer (C)">' + I.copy + 'Answers<kbd>C</kbd></button>' +
-    '<button class="btn sm ok" type="button" data-act="gomark" title="Mark as applied (A)">' + I.check + 'Applied<kbd>A</kbd></button>' +
-    (nx ? '<a class="btn sm" href="' + esc(cUrl(nx.cid, 'app=' + nx.id)) + '" data-go data-qnext="' + esc(nx.id) + '" title="Next in your queue (N): ' + esc(nx.t) + '">Next<kbd>N</kbd></a>' : '') + '</div>');
-}
 // ? lists the shortcuts
 function keysHelp(){
   var k = function(keys, what){ return '<div class="kh"><span>' + keys.map(function(x){ return '<kbd>' + esc(x) + '</kbd>'; }).join(' ') + '</span><span>' + esc(what) + '</span></div>'; };
@@ -7834,6 +7830,7 @@ document.addEventListener('click', function(e){
     }
     case 'qaadd2': $('#apQA').insertAdjacentHTML('beforeend', qaRow({})); $$('#apQA [data-qa=q]').pop().focus(); return;
     case 'copyall': return copyAllAnswers();
+    case 'qnext': return qGo(1);
     case 'keys': return keysHelp();
     case 'qacopy': var row = b.closest('.qa'); return TP.copy($('[data-qa=a]', row).value, 'Answer');
     case 'qadel':
