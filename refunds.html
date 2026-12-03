@@ -25,6 +25,29 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Inter:wght@400;500;600&family=Poppins:wght@700&display=swap">
 <link rel="stylesheet" href="/site.css?v=13">
+<style id="rp-style">/* Refund policy (3 Dec 2026): team-service plan cards and blue-header tables, as in the company and policies letter. */
+.prose .rp-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0 30px}
+@media (max-width:760px){.prose .rp-plans{grid-template-columns:1fr}}
+.prose .rp-plan{display:flex;flex-direction:column;padding:22px 20px 18px;border:1px solid var(--blue-line);border-radius:var(--radius);background:var(--card)}
+.prose .rp-plan p{margin:0}
+.prose .rp-name{font:600 22px/1.2 "Geist",system-ui,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.prose .rp-n{margin-top:4px!important;font-size:14px;color:var(--blue)}
+.prose .rp-price{margin-top:14px!important;font-size:14px;color:var(--blue)}
+.prose .rp-price b{font:700 38px/1 "Geist",system-ui,sans-serif;letter-spacing:-.03em;margin-right:4px}
+.prose .rp-per{margin:6px 0 16px!important;font-size:13px;color:var(--blue)}
+.prose .rp-plan ul{list-style:none;padding:0;margin:0 0 16px;font-size:14px;line-height:1.45}
+.prose .rp-plan li{position:relative;padding-left:22px;margin:0 0 9px;color:var(--ink)}
+.prose .rp-plan li::before{content:"\2713";position:absolute;left:0;top:0;color:var(--blue);font-weight:700}
+.prose .rp-cancel{margin-top:auto!important;font-size:13px;color:var(--blue)}
+.prose .rp-best{background:var(--blue);border-color:var(--blue)}
+.prose .rp-tag{margin-bottom:8px!important;font:700 11px/1 "Inter",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.prose .rp-best .rp-name,.prose .rp-best .rp-n,.prose .rp-best .rp-price,.prose .rp-best .rp-per,.prose .rp-best li,.prose .rp-best li::before,.prose .rp-best .rp-cancel{color:#fff}
+.prose .rp-best li{font-weight:600}
+.prose .rp-blue table tr:first-child th,.prose .rp-blue table tr:first-child th:nth-child(2){background:var(--blue);color:#fff;font:600 14px/1.3 "Inter",system-ui,sans-serif;text-transform:none;letter-spacing:0}
+.prose .rp-hi{color:var(--blue)}
+html[data-theme="dark"] .prose .rp-blue table tr:first-child th,html[data-theme="dark"] .prose .rp-blue table tr:first-child th:nth-child(2){background:var(--blue);color:#fff}
+html[data-theme="dark"] .prose .rp-hi{color:#7FA0FF}
+</style>
 </head>
 <body class="doc-page">
 <header class="nav cobar" id="tpBar">
@@ -81,88 +104,145 @@
   <li>You were charged for a renewal after you had cancelled;</li>
   <li>A fault on our side meant Autopilot could not send any of your applications during that month.</li>
 </ul>
-<p>To ask for a refund, email us within 30 days of the charge. Refunds go to the original payment method, on the timeline in section 7 below.</p>
+<p>To ask for a refund, email us within 30 days of the charge. Refunds go to the original payment method, on the timeline in section 4 below.</p>
 
 <h2 id="team-service">The team-run service</h2>
-<p>Sections 1 to 6 below apply to the service in which our team applies for you.</p>
+<p>Sections 1 to 7 below apply to the service in which our team prepares and submits applications for you.</p>
 
-<h2 id="pricing">1. Pricing</h2>
-<p>All prices are quoted and charged in <strong>United States Dollars (USD)</strong>. Each plan is a one-time payment covering a fixed number of job applications submitted on your behalf.</p>
-<div class="tablewrap">
+<h2 id="pricing">1. Your plan options</h2>
+<p>Choose the plan that fits your search. Each one is a single payment in <strong>United States Dollars (USD)</strong> for a fixed number of applications, prepared and submitted for you by our team.</p>
+<div class="rp-plans">
+  <div class="rp-plan">
+    <p class="rp-name">Starter</p>
+    <p class="rp-n">250 applications</p>
+    <p class="rp-price"><b>$299</b> one-time</p>
+    <p class="rp-per">About $1.20 per application</p>
+    <ul>
+      <li>Hand-crafted, FAANG-style resume</li>
+      <li>Jobs posted in the last 1 to 4 days</li>
+      <li>Resume tailored per application</li>
+      <li>Applicant tracking portal</li>
+      <li>24/7 WhatsApp support</li>
+      <li>Autopilot app included</li>
+    </ul>
+    <p class="rp-cancel">Cancel anytime</p>
+  </div>
+  <div class="rp-plan">
+    <p class="rp-name">Growth</p>
+    <p class="rp-n">500 applications</p>
+    <p class="rp-price"><b>$449</b> one-time</p>
+    <p class="rp-per">About $0.90 per application</p>
+    <ul>
+      <li>Everything in Starter</li>
+      <li>Priority headhunting</li>
+      <li>Bi-weekly strategy check-ins</li>
+      <li>Resume refresh on feedback</li>
+      <li>Autopilot app included</li>
+    </ul>
+    <p class="rp-cancel">Cancel anytime</p>
+  </div>
+  <div class="rp-plan rp-best">
+    <p class="rp-tag">Best value</p>
+    <p class="rp-name">Super Saver</p>
+    <p class="rp-n">1,000 applications</p>
+    <p class="rp-price"><b>$699</b> one-time</p>
+    <p class="rp-per">About $0.70 per application</p>
+    <ul>
+      <li>Everything in Growth</li>
+      <li>Full resume switch on feedback</li>
+      <li>Dedicated 5-person application team</li>
+      <li>100+ bonus applications guarantee</li>
+      <li>Autopilot app included</li>
+    </ul>
+    <p class="rp-cancel">Cancel anytime</p>
+  </div>
+</div>
+
+<p><strong>Every plan includes the TrulyPlaced Autopilot app.</strong> Alongside your plan you get your own login to the Autopilot app at app.trulyplaced.com. It finds matching jobs every day and tailors your resume to each one, so you can send applications yourself whenever you like. This is how the two work together:</p>
+<div class="tablewrap rp-blue">
 <table>
-  <tr><th>Plan</th><th>Applications</th><th>Price (USD)</th><th>Typical duration</th></tr>
-  <tr><td>Starter</td><td>250</td><td>$299 one-time</td><td>approx. 2 weeks</td></tr>
-  <tr><td>Growth</td><td>500</td><td>$449 one-time</td><td>approx. 4 weeks</td></tr>
-  <tr><td>Super Saver</td><td>1,000</td><td>$699 one-time</td><td>approx. 7&ndash;8 weeks</td></tr>
+  <tr><th>Who sends the application</th><th>How it works</th><th>Does it count toward your plan?</th></tr>
+  <tr><td>Our team</td><td>We find, tailor and submit, including the long employer portals such as Workday</td><td><strong>Yes</strong></td></tr>
+  <tr><td>You, through Autopilot</td><td>You choose the job in the app and it is sent for you</td><td><strong class="rp-hi">No, it is extra</strong></td></tr>
 </table>
 </div>
-<p>Team-service plans have no recurring charges, no auto-renewal and no hidden fees. Your card is charged once, at the time of purchase. Applicable taxes are shown before you pay. Your bank may apply a foreign currency conversion fee, which is outside our control.</p>
-<p>Each plan also has a one-time, non-refundable <strong>Platform &amp; onboarding fee of US$100</strong>, charged in addition to the plan price shown above: Starter is US$399 in total, Growth US$549 and Super Saver US$799. The fee covers activating your account and portal, your intake, and preparing your rewritten CV. How it affects a refund is set out in section 4.</p>
+<p>So a 1,000-application plan means 1,000 applications from our team, and anything you send through Autopilot comes on top. Both appear in the same tracker, marked by who sent them.</p>
+<ul>
+  <li>There are no recurring charges, no automatic renewal and no hidden fees. Your card is charged once, at the time of purchase.</li>
+  <li>Each plan also has a one-time <strong>Platform &amp; onboarding fee of US$100</strong>, charged in addition to the plan price shown above: Starter is US$399 in total, Growth US$549 and Super Saver US$799. It covers setting up your account and portal, your intake, and your rewritten resume. How it affects a refund is set out in section 4.</li>
+  <li>Any applicable taxes are shown before you pay. Your bank may add its own currency conversion fee, which we do not control.</li>
+</ul>
 
-<h2 id="delivery">2. Service Delivery</h2>
+<h2 id="delivery">2. What happens after you pay</h2>
 <p>TrulyPlaced is a digital service delivered online. Nothing is physically shipped.</p>
-<div class="tablewrap">
+<div class="tablewrap rp-blue">
 <table>
   <tr><th>Stage</th><th>Timeline</th></tr>
-  <tr><td>Onboarding call and intake form</td><td>Within 2 business days of payment</td></tr>
-  <tr><td>Rewritten CV delivered to you</td><td>Within 5 business days of onboarding</td></tr>
-  <tr><td>Applications begin</td><td>Within 2 business days of your CV approval</td></tr>
-  <tr><td>Ongoing submissions</td><td>25&ndash;30 applications per business day</td></tr>
-  <tr><td>Progress reporting</td><td>Continuous, via your tracker and WhatsApp</td></tr>
+  <tr><td>We contact you to get started</td><td>Within 12 to 24 hours of payment</td></tr>
+  <tr><td>Onboarding call and intake form</td><td>The same day we contact you</td></tr>
+  <tr><td>Rewritten resume delivered to you</td><td>Within 24 hours of your onboarding call</td></tr>
+  <tr><td>Applications begin</td><td>The day after you approve your resume</td></tr>
+  <tr><td>Ongoing applications by our team</td><td>5 to 30 per business day</td></tr>
+  <tr><td>Progress reporting</td><td>Continuous, through your tracker and WhatsApp</td></tr>
+  <tr><td>Autopilot app access</td><td>From day one, alongside your plan</td></tr>
 </table>
 </div>
-<p>Business days are Monday to Friday, excluding public holidays. Application volume is a target measured across your engagement rather than a guaranteed daily minimum, as it depends on how many genuinely suitable roles are open for your profile in a given week. Where suitable roles are scarce, your engagement may run longer than the typical duration above; we will not pad the count with roles you are unsuited for.</p>
+<p>Nothing is sent to an employer until you have approved your resume. The daily figure depends on how many suitable roles are open for your profile that day, so it is a range rather than a fixed number. If suitable roles are scarce in a given week, we send fewer that week. We will not fill the count with roles that do not suit you. Business days are Monday to Friday, excluding public holidays.</p>
 
-<h2 id="cancel">3. Cancellation</h2>
-<p>You may cancel at any time by emailing <a href="mailto:hello@trulyplaced.com">hello@trulyplaced.com</a> from the address on your account. No reason is required and there is no cancellation fee.</p>
-<p>Cancellation takes effect at the end of the business day on which we receive your request. We will confirm in writing, stop submitting applications, and send you a final record of every application made on your behalf.</p>
+<h2 id="cancel">3. Cancelling</h2>
+<p>You can cancel at any time by emailing <a href="mailto:hello@trulyplaced.com">hello@trulyplaced.com</a> from the address on your account. You do not need to give a reason, and there is no cancellation fee. Cancellation takes effect at the end of the business day on which we receive your email. We confirm in writing, stop submitting applications, and send you a final record of every application made for you.</p>
 
 <h2 id="refunds">4. Refunds</h2>
-<p>Two things determine your refund: the non-refundable Platform &amp; onboarding fee, and how many applications we have already submitted.</p>
-<p><strong>The US$100 Platform &amp; onboarding fee is non-refundable once your account has been activated and portal access granted</strong> — normally within minutes of payment. It covers work that is done and delivered to you at the start: your account, your portal access and your rewritten CV, which is yours to keep and use anywhere. If you cancel after payment but <em>before</em> we activate your account, you receive a full refund (see section 5).</p>
-<p>Your plan price is refunded <strong>pro-rata for the applications we have not yet submitted</strong>:</p>
+<p>If you cancel, the unused part of your plan is refunded. The calculation is the same for everyone:</p>
 <ul>
-  <li>We divide your plan price (not including the US$100 Platform &amp; onboarding fee) by the number of applications in your plan to get a per-application rate.</li>
-  <li>We multiply that rate by the number of applications not yet submitted — that is your refund.</li>
+  <li>We divide your plan price (US$299, US$449 or US$699; the US$100 Platform &amp; onboarding fee is not part of it) by the number of applications in your plan. That gives a rate per application.</li>
+  <li>We multiply that rate by the number of applications not yet submitted. That is your refund.</li>
 </ul>
 <div class="note">
-  <p><strong>Worked example.</strong> You buy Growth (US$449 for 500 applications, plus the US$100 onboarding fee: US$549 in total). Your account is active and 200 applications have been submitted when you cancel. The US$100 onboarding fee is non-refundable. Per-application rate: US$449 &divide; 500 = US$0.898. Applications not yet submitted: 300 &times; US$0.898 = <strong>US$269.40 refunded</strong>.</p>
+  <p><strong>Example on the Super Saver plan</strong><br>You pay US$699 for 1,000 applications, plus the US$100 Platform &amp; onboarding fee (US$799 in total), and cancel after 250 have been submitted. US$699 divided by 1,000 applications is US$0.699 each. The 750 applications not yet submitted come to 750 &times; US$0.699, so your refund is <strong>US$524.25</strong>. The US$100 fee is not refunded once your account is active.</p>
 </div>
 
-<h2 id="full">5. Full refunds</h2>
-<p>We refund in full, with nothing deducted — including the Platform &amp; onboarding fee — where:</p>
+<p id="full"><strong>You receive a full refund, including the US$100 fee, if:</strong></p>
 <ul>
-  <li>You cancel after payment but before we have activated your account and granted portal access;</li>
-  <li>We are unable to begin your engagement within 10 business days of payment;</li>
-  <li>We decline your engagement after payment, for any reason;</li>
-  <li>You were charged in error, or charged twice.</li>
+  <li>you cancel after paying but before we have activated your account and given you portal access;</li>
+  <li>we are unable to begin your plan within 10 business days of payment;</li>
+  <li>we decline to take you on after payment, for any reason; or</li>
+  <li>you were charged in error, or charged twice.</li>
 </ul>
 
-<h2 id="notrefund">6. What we do not refund</h2>
+<p id="notrefund"><strong>What is not refunded:</strong></p>
 <ul>
-  <li>The US$100 Platform &amp; onboarding fee, once your account has been activated and portal access granted.</li>
-  <li>Applications already submitted on your behalf. Once an application has gone to an employer, the work is done and cannot be recalled.</li>
-  <li>Engagements we terminate because you provided information you knew to be false, asked us to misrepresent your credentials, or behaved abusively toward our team.</li>
+  <li>the US$100 Platform &amp; onboarding fee, once your account is active and you have portal access;</li>
+  <li>applications that have already been submitted, because that work is done and cannot be recalled;</li>
+  <li>plans that we end because a client gave information they knew to be false, asked us to misrepresent their credentials, or was abusive to our team.</li>
 </ul>
-<p>We do not refund on the basis that you did not receive interviews or offers. As stated in our Terms, we sell a defined quantity of professional work, not an employment outcome, and we make no guarantee of hiring results.</p>
+<p>We do not refund on the basis that a client did not receive interviews or offers. Section 5 explains why.</p>
 
-<h2 id="how">7. How refunds are issued</h2>
-<p>Approved refunds are issued to the <strong>original payment method only</strong>. We do not refund to a different card, account or person.</p>
-<div class="tablewrap">
+<p id="how"><strong>How a refund is paid.</strong> Refunds go back to the original payment method only. We do not refund to a different card, account or person.</p>
+<div class="tablewrap rp-blue">
 <table>
   <tr><th>Step</th><th>Timeline</th></tr>
   <tr><td>We acknowledge your request</td><td>Within 2 business days</td></tr>
-  <tr><td>We confirm the calculated amount</td><td>Within 5 business days</td></tr>
-  <tr><td>We initiate the refund</td><td>Within 7 business days of confirmation</td></tr>
-  <tr><td>Funds reach your account</td><td>Typically 5&ndash;10 further business days, depending on your bank</td></tr>
+  <tr><td>We confirm the amount</td><td>Within 5 business days</td></tr>
+  <tr><td>We start the refund</td><td>Within 7 business days of confirming</td></tr>
+  <tr><td>Money reaches your account</td><td>Usually 5 to 10 further business days, depending on your bank</td></tr>
 </table>
 </div>
-<p>The final leg depends on your card issuer and is outside our control. We will give you a reference number so you can trace it.</p>
+<p>We give you a reference number so that you can trace the refund with your bank.</p>
 
-<h2 id="disputes">8. Billing disputes</h2>
+<h2 id="promise">5. What we do not promise</h2>
+<p>We would prefer that you hear this from us before you pay than discover it afterwards.</p>
+<ul>
+  <li>We do not guarantee interviews, job offers or employment.</li>
+  <li>We do not guarantee any particular salary, employer, role, start date or visa sponsorship.</li>
+  <li>We are not immigration advisers, and nothing we say is legal advice. Questions about your H-1B status or a transfer should go to an immigration attorney.</li>
+</ul>
+<p>What you buy is the work: a professionally prepared resume, roles chosen to suit you, and a steady volume of well-targeted applications submitted and recorded on your behalf. Hiring decisions depend on the job market, your experience, your interviews and the employer, and none of those are in our control.</p>
+
+<h2 id="disputes">6. Billing disputes</h2>
 <p>If you believe you have been charged incorrectly, email us before contacting your bank. We will investigate within 2 business days and refund any error in full. Raising a chargeback without contacting us first simply delays resolution, since the dispute process typically takes considerably longer than a direct refund.</p>
 
-<h2 id="contact">9. Contact</h2>
+<h2 id="contact">7. Contact</h2>
 <p>All billing, cancellation and refund requests: <a href="mailto:hello@trulyplaced.com">hello@trulyplaced.com</a></p>
 <p>RepoReserve Technologies Private Limited, trading as TrulyPlaced<br>CIN U62099TS2026PTC213868</p>
 </div></article>
