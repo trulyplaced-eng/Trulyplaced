@@ -59,8 +59,10 @@ function copy(text, what){
   function fallback(){ var a = document.createElement('textarea'); a.value = String(text || ''); a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select();
     try{ document.execCommand('copy'); done(); }catch(e){ toast('Select the text and copy it'); } a.remove(); }
 }
-function fmtDate(ts){ if(!ts) return ''; try{ return new Date(ts).toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'}); }catch(e){ return ''; } }
-function fmtDateTime(ts){ if(!ts) return ''; try{ var d = new Date(ts); return d.toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'}) + ', ' + d.toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit'}); }catch(e){ return ''; } }
+// one formatter each, made once: building them on every call cost ~150 ms per 1,000 list rows (audit 2026-12-03); same text
+var DATE_FMT = new Intl.DateTimeFormat('en-GB', {day:'numeric', month:'short', year:'numeric'}), TIME_FMT = new Intl.DateTimeFormat('en-US', {hour:'numeric', minute:'2-digit'});
+function fmtDate(ts){ if(!ts) return ''; try{ return DATE_FMT.format(new Date(ts)); }catch(e){ return ''; } }
+function fmtDateTime(ts){ if(!ts) return ''; try{ var d = new Date(ts); return DATE_FMT.format(d) + ', ' + TIME_FMT.format(d); }catch(e){ return ''; } }
 function ago(ts){
   if(!ts) return '';
   var s = Math.max(0, (Date.now() - new Date(ts).getTime()) / 1000);
@@ -167,6 +169,9 @@ function signOut(){
     if(!ok) return;
     LEAVE = [];
     try{ Object.keys(sessionStorage).forEach(function(k){ if(/^tp_cache_/.test(k)) sessionStorage.removeItem(k); }); }catch(e){}   // copies of client data kept for speed
+    // client data kept on this computer goes too (job lists and their descriptions, unsaved drafts, fits, pasted text), so the next
+    // person at a shared computer finds none of it; settings like the sidebar or date range stay (audit 2026-12-03)
+    try{ Object.keys(localStorage).forEach(function(k){ if(/^tp_(links_|unsaved_|fit_app_|opt_c_|ho_|ct_paste|queue)/.test(k)) localStorage.removeItem(k); }); }catch(e){}
     return client().then(function(c){ return c.auth.signOut(); }).catch(function(){}).then(function(){ location.replace('/login.html?out=1'); });
   });
 }
@@ -217,14 +222,17 @@ function fn(name, body, ms){
 }
 function errText(e){
   var s = (e && (e.message || e.code)) || String(e || '');
+  // our own database messages (a raised exception, a duplicate, a check) are written for people: shown as they are. Matched on the
+  // words below, a duplicate "Network Engineer" job read as "check your connection" and a "401(k)" one as "sign in again" (audit 2026-12-03).
+  if(e && e.message && /^(P0001|23505|23514|23503)$/.test(String(e.code || ''))) return String(e.message).slice(0, 220);
   if(/PGRST205|42P01|does not exist|schema cache|Could not find the (table|function)/i.test(s + ' ' + ((e && e.code) || '')))
     return 'The team portal isn’t set up in Supabase yet — run sql/supabase-team-portal.sql once.';
   if(e && (e.status === 404 || e.code === 'http_404')) return 'That server function isn’t deployed yet (Supabase → Edge Functions).';
   if(e && e.code === 'team_only') return 'Only the TrulyPlaced team can do that.';
   if(e && e.code === 'owner_only') return 'Only the owner can do that.';
-  if(/JWT|sign_in|not authenticated|401/i.test(s)) return 'Your sign-in has expired — sign in again.';
+  if((e && e.status === 401) || /JWT|sign_in|not authenticated|\bstatus 401\b/i.test(s)) return 'Your sign-in has expired — sign in again.';
   if(/row-level security|permission denied|42501/i.test(s)) return 'You don’t have access to that.';
-  if(/Failed to fetch|NetworkError|network/i.test(s)) return 'Couldn’t reach the server — check your connection and try again.';
+  if(/Failed to fetch|NetworkError|Load failed|network request failed|network connection was lost/i.test(s)) return 'Couldn’t reach the server — check your connection and try again.';
   return s.replace(/^.*?:\s*/, '').slice(0, 180) || 'Something went wrong — try again.';
 }
 
@@ -237,9 +245,13 @@ function upload(path, blob, type){
 var URLS = {};
 function fileUrl(path){
   if(!path) return Promise.resolve('');
-  var hit = URLS[path]; if(hit && hit.at > Date.now() - 45 * 60000) return Promise.resolve(hit.url);
-  return client().then(function(c){ return c.storage.from(CONFIG.BUCKET).createSignedUrl(path, 3600); })
-    .then(function(r){ if(r.error) throw r.error; var u = r.data.signedUrl; URLS[path] = {url:u, at:Date.now()}; return u; });
+  // the link while it's being made is shared too: a screenshot's <a> and <img> used to ask for two (audit 2026-12-03)
+  var hit = URLS[path]; if(hit && hit.at > Date.now() - 45 * 60000) return hit.p;
+  var at = Date.now(), p = client().then(function(c){ return c.storage.from(CONFIG.BUCKET).createSignedUrl(path, 3600); })
+    .then(function(r){ if(r.error) throw r.error; return r.data.signedUrl; });
+  URLS[path] = {p:p, at:at};
+  p.catch(function(){ if(URLS[path] && URLS[path].p === p) delete URLS[path]; });   // a failed one is asked again next time
+  return p;
 }
 // fill <img data-file="path"> and <a data-file="path"> with short-lived private links
 function fillFiles(root){

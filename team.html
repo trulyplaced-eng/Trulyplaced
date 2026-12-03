@@ -1483,6 +1483,7 @@ body{font-size:var(--fs-13);line-height:1.5}
 .jscore .ring.mid span{color:#b45309}.jscore .ring.lo span{color:#b91c1c}.jscore.none .ring span{color:var(--muted)}
 .jscore .eyb{font-size:var(--fs-16);font-weight:800;letter-spacing:.01em;color:#111}
 .jscore p{margin-top:8px;font-size:var(--fs-14);line-height:1.65;color:#4b5563}
+.clmore{display:flex;justify-content:center;padding:14px 0 4px}
 /* the AI fit and the keyword match side by side, each with its own label; the sentence under both */
 .jscore.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;align-items:start}
 .jscore.two .jsc{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
@@ -1958,7 +1959,7 @@ function closeTab(id){
 /* =====================================================================
    Clients list
    ===================================================================== */
-var CL = {q:'', f:'active', sort:'need'};
+var CL = {q:'', f:'active', sort:'need', shown:100};   // shown: rows drawn (Show more adds 200; audit 2026-12-03)
 var CL_F = [['active','Active'],['paused','Paused'],['done','Done'],['all','All'],['archived','Archived']];
 var ST_NAME = {paused:'Paused', done:'Done', archived:'Archived'};
 function digits(s){ return String(s || '').replace(/\D/g, '').slice(-10); }
@@ -2009,10 +2010,10 @@ function vClients(){
       '<select class="inp" id="cs" style="flex:0 0 auto;width:auto" aria-label="Sort"><option value="need">Fewest today first</option><option value="name">Name A–Z</option><option value="new">Newest clients</option><option value="left">Most left to do</option></select></div>' +
     '<div id="cl"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>';
   $('#cs').value = CL.sort;
-  var t; $('#cq').addEventListener('input', function(e){ clearTimeout(t); t = setTimeout(function(){ CL.q = e.target.value; drawClients(); }, 60); });   // filtered here, no waiting on the server
-  $('#cf').addEventListener('click', function(e){ var b = e.target.closest('[data-f]'); if(!b) return; CL.f = b.getAttribute('data-f'); $$('#cf button').forEach(function(x){ x.classList.toggle('on', x === b); }); drawClients(); });
+  var t; $('#cq').addEventListener('input', function(e){ clearTimeout(t); t = setTimeout(function(){ CL.q = e.target.value; CL.shown = 100; drawClients(); }, 150); });   // filtered here, no waiting on the server
+  $('#cf').addEventListener('click', function(e){ var b = e.target.closest('[data-f]'); if(!b) return; CL.f = b.getAttribute('data-f'); CL.shown = 100; $$('#cf button').forEach(function(x){ x.classList.toggle('on', x === b); }); drawClients(); });
   $('#cs').addEventListener('change', function(e){ CL.sort = e.target.value; drawClients(); });
-  $('#cl').addEventListener('click', function(e){ var b = e.target.closest('[data-sort]'); if(!b) return; CL.sort = b.getAttribute('data-sort'); $('#cs').value = CL.sort; drawClients(); });   // the column headings sort too
+  $('#cl').addEventListener('click', function(e){ if(e.target.closest('[data-clmore]')){ CL.shown += 200; return drawClients(); } var b = e.target.closest('[data-sort]'); if(!b) return; CL.sort = b.getAttribute('data-sort'); $('#cs').value = CL.sort; drawClients(); });   // the column headings sort too
   // the list as last loaded shows at once; the fresh one replaces it a moment later
   if(LIST) drawClients();
   loadList(true).then(drawClients, function(e){ if(LIST && $('#cl .crow')) return TP.toast('Couldn’t refresh the list — ' + TP.errText(e)); $('#cl').innerHTML = errBox(e); $('#cSub').textContent = ''; });
@@ -2037,7 +2038,7 @@ function drawClients(){
   if(!rows.length){ box.innerHTML = CL.f === 'archived' && !qq ? '<div class="empty"><h3>No archived clients</h3><p>A client removed from the list (Profile → Archive) waits here, with everything kept, until someone restores them.</p></div>'
     : '<div class="empty"><h3>No one matches</h3><p>Try another search or filter.</p></div>'; return; }
   var sortBtn = function(k, label){ return '<button type="button" data-sort="' + k + '" class="' + (CL.sort === k ? 'on' : '') + '">' + label + '</button>'; };
-  box.innerHTML = '<div class="tbl clients"><div class="thead">' + sortBtn('name', 'Client') + sortBtn('left', 'Plan') + '<span class="num">' + sortBtn('need', 'Today') + '</span><span class="num">Drafts</span><span>Last sent</span><span>Status</span><span></span></div>' + rows.map(function(c){
+  box.innerHTML = '<div class="tbl clients"><div class="thead">' + sortBtn('name', 'Client') + sortBtn('left', 'Plan') + '<span class="num">' + sortBtn('need', 'Today') + '</span><span class="num">Drafts</span><span>Last sent</span><span>Status</span><span></span></div>' + rows.slice(0, CL.shown).map(function(c){
     var p = P[c.id] || {}, done = p.done || 0, tot = c.plan_total || 0, pct = tot ? Math.min(100, Math.round(done / tot * 100)) : 0;
     return '<a class="li crow" href="' + esc(cUrl(c.id)) + '" data-go>' +
       '<div class="cwho"><span class="av" style="background:' + TP.hue(c.id) + '">' + esc(TP.initials(c.full_name, c.email)) + '</span>' +
@@ -2048,7 +2049,7 @@ function drawClients(){
       '<div class="td m clast" title="' + esc(TP.fmtDateTime(p.last_applied_at)) + '">' + (p.last_applied_at ? esc(TP.ago(p.last_applied_at)) : 'None yet') + '</div>' +
       '<div class="cst"><span class="st ' + esc(c.status) + '">' + (ST_NAME[c.status] || 'Active') + '</span></div>' +
       I.chev.replace('<svg', '<svg class="chev"') + '</a>';
-  }).join('') + '</div>';
+  }).join('') + '</div>' + (rows.length > CL.shown ? '<div class="clmore"><button class="btn" type="button" data-clmore>Show ' + Math.min(200, rows.length - CL.shown) + ' more · ' + (rows.length - CL.shown).toLocaleString() + ' not shown</button></div>' : '');
 }
 
 /* =====================================================================
@@ -2100,7 +2101,8 @@ function amKey(){ return AM.m + '|' + (AM.team ? AM.emp : ME.email); }
 function amLoad(){
   var key = amKey(), M = amMonth(AM.m);
   amDraw();   // what was loaded last for this month shows at once
-  q(SB.rpc('apps_month', {p_from:M.from.toISOString(), p_to:M.to.toISOString(), p_employee:AM.team ? (AM.emp || null) : ME.email})).then(function(rows){
+  var args = {p_from:M.from.toISOString(), p_to:M.to.toISOString(), p_employee:AM.team ? (AM.emp || null) : ME.email};
+  allRows(function(){ return SB.rpc('apps_month', args).order('kind').order('app_id').order('at'); }).then(function(rows){
     AM.data[key] = rows || []; if(amKey() === key) amDraw();
   }, function(e){ if(amKey() === key && $('#amC') && !AM.data[key]) $('#amC').innerHTML = errBox(e); });
 }
@@ -2271,6 +2273,14 @@ function wrBar(){
     (WR.f === 'custom' ? '<span class="wrc"><label class="sr" for="wrFrom">From</label><input type="date" id="wrFrom" value="' + esc(WR.from || ymd(istDay(6))) + '" max="' + ymd(Date.now()) + '"><span>–</span><label class="sr" for="wrTo">To</label><input type="date" id="wrTo" value="' + esc(WR.to || ymd(Date.now())) + '" max="' + ymd(Date.now()) + '"></span>' : '') + '</div>';
 }
 function rpc(name, args){ return q(SB.rpc(name, args)); }
+// Every row of a list that can pass 1,000: Supabase stops each answer there (its Max rows), and figures counted from a cut list
+// came out wrong (audit 2026-12-03: a month's interviews and mistakes fell to 0 past 1,000 sent). make() builds the query in a
+// fixed order, so the pages neither overlap nor skip; at most `cap` rows.
+function allRows(make, cap){
+  var out = [], size = 1000; cap = cap || 20000;
+  function page(i){ return q(make().range(i, i + size - 1)).then(function(rs){ rs = rs || []; out = out.concat(rs); return rs.length < size || out.length >= cap ? out : page(i + size); }); }
+  return page(0);
+}
 function wkArgs(emp){ var r = wrRange(); return {p_from:r.from.toISOString(), p_to:r.to ? r.to.toISOString() : null, p_employee:emp || null}; }
 // one person's (or, for the owners, everyone's: emp null) figures for the chosen dates and their applications in them
 function wkLoad(emp){
@@ -2377,7 +2387,7 @@ function bySeg(k, by){ return '<div class="seg sm" role="group" aria-label="Grou
 function opsLoad(force){
   if(OPS && !force && Date.now() - OPS.at < 30000 && OPS.key === JSON.stringify(wkArgs(null))) return Promise.resolve(OPS);
   var key = JSON.stringify(wkArgs(null));
-  return Promise.all([wkLoad(null), rpc('work_daily', {p_from:istMonth(11).toISOString(), p_to:null, p_employee:null}), rpc('team_last_active', {}),
+  return Promise.all([wkLoad(null), allRows(function(){ return SB.rpc('work_daily', {p_from:istMonth(11).toISOString(), p_to:null, p_employee:null}).order('day').order('employee'); }), rpc('team_last_active', {}),
       q(SB.from('client_assignments').select('id,client_id,employee,assigned_at,assigned_by,ended_at,ended_by,end_reason').order('assigned_at', {ascending:false}).limit(5000)), loadList(), loadTeamNames()])
     .then(function(rs){
       var last = {}; (rs[2] || []).forEach(function(r){ last[r.employee] = r.last_at; });
@@ -2495,7 +2505,7 @@ function appFail(){
     e.preventDefault();
     var why = $('#afR', m).value.trim(), er = $('#afErr', m);
     if(!why){ er.hidden = false; er.textContent = 'Say what went wrong, so the next try can avoid it.'; return; }
-    TP.busy($('#afF button[type=submit]', m), flushDraft().then(function(){ return q(SB.from('applications').update({submit_status:'failed', fail_reason:why}).eq('id', a.id).select('id').single()); })).then(function(){
+    TP.busy($('#afF button[type=submit]', m), flushDraft().then(function(){ return q(SB.from('applications').update({submit_status:'failed', fail_reason:why}).eq('id', a.id).eq('status', 'draft').select('id')).then(function(r){ if(!r || !r.length) throw {message:'Not kept: it was marked as applied (or removed) by someone else meanwhile. Refresh the page.'}; }); })).then(function(){
       TP.closeModal(); OPS = null; MDAY = null; tellAppEnded(a, 'failed', why);
       TP.toast('Kept as a failed try', {undo:function(){
         q(SB.from('applications').update({submit_status:'in_progress'}).eq('id', a.id)).then(function(){ if(C === c && A && A.id === a.id) tApp(a.id); }, fail);
@@ -2531,7 +2541,7 @@ function appRef(btn){
   if(!v) return TP.toast('Type the reference first');
   TP.confirmBox('Save this reference?', '', 'Save', false, {items:[['info', '<b>' + esc(v) + '</b> is kept with what was sent'], ['ok', 'The application counts as submitted (confirmed)'], ['info', 'It can’t be changed afterwards']]}).then(function(ok){
     if(!ok) return;
-    TP.busy(btn, q(SB.from('applications').update({submit_ref:v}).eq('id', a.id))).then(function(){ OPS = null; MDAY = null; TP.toast('Reference saved — submitted'); if(C === c && A && A.id === a.id) tApp(a.id); }, fail);
+    TP.busy(btn, q(SB.from('applications').update({submit_ref:v}).eq('id', a.id).select('id')).then(function(r){ if(!r || !r.length) throw {message:'Not saved: this application is no longer yours to change, or it was removed. Refresh the page.'}; })).then(function(){ OPS = null; MDAY = null; TP.toast('Reference saved — submitted'); if(C === c && A && A.id === a.id) tApp(a.id); }, fail);
   });
 }
 
@@ -2837,7 +2847,7 @@ function tDash(){
     '<div class="card"><div class="row"><h3 class="grow">Latest applications</h3><a class="btn sm" href="' + esc(cUrl(c.id, 'applications')) + '" data-go>All applications</a></div><div id="dbL" style="margin-top:8px"><div class="skel"></div></div></div>';
   $('#dbBy').addEventListener('click', function(e){ var b = e.target.closest('[data-by]'); if(!b) return; DB.by = b.getAttribute('data-by'); $$('#dbBy button').forEach(function(x){ x.classList.toggle('on', x === b); }); if(c.dash) dashChart(c); });
   if(c.dash) dashDraw(c);   // what was loaded last shows at once
-  q(SB.from('applications').select('id,status,title,company,applied_at').eq('client_id', c.id).not('applied_at', 'is', null).neq('status', 'withdrawn').order('applied_at', {ascending:false}).limit(5000))
+  allRows(function(){ return SB.from('applications').select('id,status,title,company,applied_at').eq('client_id', c.id).not('applied_at', 'is', null).neq('status', 'withdrawn').order('applied_at', {ascending:false}).order('id'); }, 5000)
     .then(function(rows){ c.dash = rows || []; if(C === c && R.tab === 'dash' && !R.app) dashDraw(c); }, function(e){ if($('#dbC')) $('#dbC').innerHTML = errBox(e); });
 }
 function dashStats(c, rows){
@@ -3516,7 +3526,7 @@ function answerReq(id){
     '<div class="acts"><button class="btn" type="button" data-mclose="1">Cancel</button><button class="btn pri" type="button" id="rqOk">Send and mark as answered</button></div>', false, {keep:true});
   $('#rqOk', m).onclick = function(){
     var t = $('#rqR', m).value.trim(); if(!t){ TP.toast('Write a short answer first'); $('#rqR', m).focus(); return; }
-    TP.busy(this, q(SB.from('resume_requests').update({status:'done', reply:t}).eq('id', id).select('id'))).then(function(){
+    TP.busy(this, q(SB.from('resume_requests').update({status:'done', reply:t}).eq('id', id).eq('status', 'open').select('id')).then(function(r){ if(!r || !r.length) throw {message:'Someone on the team already answered this request. Refresh to see their answer.'}; })).then(function(){
       TP.closeModal(); TP.toast('Answered — ' + first + ' sees it on their Resume page'); loadReqs(c);
     }, fail);
   };
@@ -3655,7 +3665,7 @@ function delResume(r, btn){
 function loadAppIndex(force){
   var c = C;
   if(c.idx && !force) return Promise.resolve(c.idx);
-  return q(SB.from('applications').select('id,job_key,job_url,title,company,status,applied_at,created_at').eq('client_id', c.id).order('created_at', {ascending:false}).limit(5000)).then(function(rows){
+  return allRows(function(){ return SB.from('applications').select('id,job_key,job_url,title,company,status,applied_at,created_at').eq('client_id', c.id).order('created_at', {ascending:false}).order('id'); }, 5000).then(function(rows){
     // newest first, so the oldest one wins, and one that was sent always wins over a draft
     var idx = {key:{}, url:{}}, put = function(m, k, a){ if(k && (!m[k] || m[k].status === 'draft' || a.status !== 'draft')) m[k] = a; };
     (rows || []).forEach(function(a){ put(idx.key, a.job_key || linkKey(a.job_url), a); put(idx.url, canonUrl(a.job_url), a); });
@@ -3718,9 +3728,11 @@ function tJobs(){
   // the board's list still feeds the logos and a pasted board link's company (BOARDDOM, readJob)
   Promise.all([loadBoard(), loadAppIndex(true), loadRestricted(c)]).then(function(){ if(C === c && R.tab === 'jobs' && !R.app) rjDraw(); }, function(e){ TP.toast(TP.errText(e)); });
 }
+// A job board's description HTML as text. Parsed in an inert document (DOMParser): nothing in it runs or loads. It was parsed in
+// an element of this page, where an <img onerror> in a posting would have run here, with the team member's sign-in (audit 2026-12-03).
 function htmlText(h){
-  var t = document.createElement('textarea'); t.innerHTML = String(h || ''); var d = document.createElement('div');
-  d.innerHTML = t.value.replace(/<(br|\/p|\/li|\/h\d|\/div)\s*\/?>/gi, '\n').replace(/<li[^>]*>/gi, '• ');
+  var P = new DOMParser(), decoded = P.parseFromString('<!doctype html><body>' + String(h || ''), 'text/html').body.textContent || '';   // the boards send it escaped
+  var d = P.parseFromString('<!doctype html><body>' + decoded.replace(/<(br|\/p|\/li|\/h\d|\/div)\s*\/?>/gi, '\n').replace(/<li[^>]*>/gi, '• '), 'text/html').body;
   return (d.textContent || '').replace(/[ \t]+/g, ' ').replace(/\n\s*\n\s*\n+/g, '\n\n').trim();
 }
 function fetchJson(url, ms){
@@ -4733,10 +4745,12 @@ function bulkStatus(){
     '<div class="acts"><button class="btn" type="button" data-mclose="1">Cancel</button><button class="btn pri" type="button" id="bsGo">Change ' + n + '</button></div>');
   $('#bsGo', m).onclick = function(){
     var st = $('#bsS', m).value;
-    TP.busy(this, q(SB.from('applications').update({status:st}).in('id', ids).eq('client_id', c.id).neq('status', 'draft').select('id'))).then(function(r){
+    // never one marked 'applied by mistake': a new status would quietly show it to the client again (audit 2026-12-03)
+    TP.busy(this, q(SB.from('applications').update({status:st}).in('id', ids).eq('client_id', c.id).neq('status', 'draft').is('mistake_at', null).select('id'))).then(function(r){
+      var moved = (r || []).map(function(x){ return x.id; }), skipped = ids.length - moved.length; ids = moved;   // Undo puts back only these
       TP.closeModal(); AP.sel = {}; refreshProgress(); if(C === c && R.tab === 'applications' && !R.app){ drawBulk(); loadApps(); }
       // Undo puts each one back to what it was
-      TP.toast((r || []).length + ' changed to ' + TP.statusLabel(st), {undo:function(){
+      TP.toast(moved.length + ' changed to ' + TP.statusLabel(st) + (skipped ? ' · ' + skipped + ' left as they were (applied by mistake, or changed meanwhile)' : ''), {undo:function(){
         var by = {}; ids.forEach(function(id){ (by[prev[id]] = by[prev[id]] || []).push(id); });
         Promise.all(Object.keys(by).map(function(s){ return q(SB.from('applications').update({status:s}).in('id', by[s]).eq('client_id', c.id)); })).then(function(){
           refreshProgress(); TP.toast('Back as they were'); if(C === c && R.tab === 'applications' && !R.app) loadApps();
@@ -4808,6 +4822,7 @@ function loadWho(c, force){
 var A = null;   // the application on screen
 function tApp(id){
   var c = C;
+  if(FILES.app !== id) FILES = {shots:[], app:id};   // screenshots pasted on another application never come along
   V.innerHTML = '<div class="skel"></div><div class="skel"></div>';
   if(c.who) delete c.who[id];   // asked fresh: it may have been sent a moment ago
   Promise.all([q(SB.from('applications').select('*').eq('id', id).eq('client_id', c.id).maybeSingle()), loadResumes(), whoOf(c, [id])]).then(function(rs){
@@ -5366,8 +5381,10 @@ function saveDraft(s){
   }, function(e){
     s.p = null; clearTimeout(s.retry);
     if(e && (e.gone || e.sent)){
-      s.cur = null; s.why = ''; bkDel('app_' + s.a.id);
-      if(A === s.a){ TP.toast(e.gone ? 'This draft was deleted somewhere else' : 'This application was already marked as applied elsewhere'); tApp(s.a.id); }
+      // gone: deleted, or no longer this person's to see (the client was reassigned, a cover ended). The typing stays backed up on
+      // this computer, so nothing is lost if access comes back (audit 2026-12-03: it was deleted with a 'deleted somewhere else').
+      s.cur = null; s.why = ''; if(!e.gone) bkDel('app_' + s.a.id);
+      if(A === s.a){ TP.toast(e.gone ? 'Not saved: this draft was deleted, or you no longer have access to this client. What you typed is kept on this computer.' : 'This application was already marked as applied elsewhere'); tApp(s.a.id); }
       return true;
     }
     if(!s.cur) s.cur = cur;   // keep what wasn't saved (newer typing, if any, already took its place)
@@ -5482,8 +5499,10 @@ document.addEventListener('paste', function(e){
 });
 function ext(f){ var m = /\.(\w{2,5})$/.exec(f.name || ''); return (m ? m[1] : (f.type.split('/')[1] || 'bin')).toLowerCase().replace('jpeg', 'jpg'); }
 // "Mark as applied" is permanent and the client sees it at once, so it first shows exactly what goes on the record
+var MARKING = null;   // the application being marked (its 5 seconds, or its upload): a second press waits for it
 function markApplied(btn){
   var a = A, c = C, err = $('#mkErr'), noShot = $('#noShot').checked;
+  if(a && MARKING === a.id) return;
   err.hidden = true;
   if(!FILES.shots.length && !noShot){ err.hidden = false; err.textContent = 'Add the confirmation screenshot (paste it with Ctrl+V), or tick “There was no confirmation screen”.'; return; }
   var f = draftForm();
@@ -5524,9 +5543,14 @@ function markApplied(btn){
 function fastMark(){ return TP.lsGet('tp_fastmark', '') === istYmd(Date.now()); }
 // mark as applied in a few seconds, with Undo meanwhile (you chose not to be asked today)
 function markSoon(a, btn, first){
-  var t = setTimeout(function(){ if(A === a && A.status === 'draft') doMarkApplied(a, btn); }, 5000);
+  MARKING = a.id;
+  var t = setTimeout(function(){
+    if(A === a && A.status === 'draft') return doMarkApplied(a, btn);
+    MARKING = null;
+    TP.toast('Not marked: you left ' + (a.company || 'that application') + ' before the 5 seconds were up. It’s still a draft.');
+  }, 5000);
   btn.disabled = true;
-  TP.toast('Marking as applied for ' + first + ' in 5 seconds…', {undo:function(){ clearTimeout(t); btn.disabled = false; TP.toast('Not marked — still a draft'); }, label:'Undo', ms:5000});
+  TP.toast('Marking as applied for ' + first + ' in 5 seconds…', {undo:function(){ clearTimeout(t); MARKING = null; btn.disabled = false; TP.toast('Not marked — still a draft'); }, label:'Undo', ms:5000});
 }
 function copyAllAnswers(){
   var rows = $$('#apQA .qa').map(function(r){ var qv = $('[data-qa=q]', r), av = $('[data-qa=a]', r); return [qv ? qv.value.trim() : '', av ? av.value.trim() : '']; }).filter(function(x){ return x[0] || x[1]; });
@@ -5579,10 +5603,13 @@ function keyNav(e){
   return false;
 }
 function doMarkApplied(a, btn){
-  var err = $('#mkErr');
+  var err = $('#mkErr'), c = C;
+  MARKING = a.id;
+  var leave = function(e){ e.preventDefault(); e.returnValue = ''; };   // closing the tab mid-upload would lose the mark
+  window.addEventListener('beforeunload', leave);
+  var done = function(){ MARKING = null; window.removeEventListener('beforeunload', leave); };
   btn.disabled = true; btn.classList.add('busy');
-  var base = (C.resumes || []).filter(function(r){ return r.id === a.base_resume_id; })[0];
-  var stamp = Date.now(), dir = C.id + '/applications/' + a.id + '/';
+  var stamp = Date.now(), dir = c.id + '/applications/' + a.id + '/';
   // what goes on the record: the tailored copy, or the base resume exactly as it is today
   // (read by the draft's own link to it, so a tab that hasn't loaded the client's resumes yet keeps it too)
   var resume = (a.resume_doc || a.resume_text) ? Promise.resolve({}) : a.base_resume_id ? q(SB.from('client_resumes').select('doc,text').eq('id', a.base_resume_id).maybeSingle()).then(function(r){ return r ? {resume_doc:r.doc, resume_text:r.text} : {}; }) : Promise.resolve({});
@@ -5595,12 +5622,14 @@ function doMarkApplied(a, btn){
     return q(SB.from('applications').update(up).eq('id', a.id).eq('status', 'draft').select('*').maybeSingle());
   }).then(function(row){
     if(!row) throw {message:'Couldn’t mark it — it may already be marked as applied. Refresh the page.'};
-    FILES = {shots:[]}; if(DS && DS.a === a){ DS.cur = null; DS.why = ''; } bkDel('app_' + a.id); C.idx = null; C.who = null;
-    TP.toast('Marked as applied for ' + C.row.full_name);
+    done();
+    if(FILES.app === a.id || !FILES.app) FILES = {shots:[], app:a.id}; if(DS && DS.a === a){ DS.cur = null; DS.why = ''; } bkDel('app_' + a.id); c.idx = null; c.who = null;
+    TP.toast('Marked as applied for ' + c.row.full_name);
     tellAppDone(row);
-    refreshProgress().then(function(){ var p = C.prog || {}; if(C.row.plan_total) TP.toast('Marked as applied — ' + (p.done || 0) + ' / ' + C.row.plan_total + ' for ' + C.row.full_name); });
-    tApp(a.id);
-  }).catch(function(e){ btn.disabled = false; btn.classList.remove('busy'); btn.innerHTML = label; err.hidden = false; err.textContent = TP.errText(e); });
+    // the plan figure and the page: only while this client and application are still the ones open
+    if(C === c) refreshProgress().then(function(){ var p = c.prog || {}; if(c.row.plan_total && C === c) TP.toast('Marked as applied — ' + (p.done || 0) + ' / ' + c.row.plan_total + ' for ' + c.row.full_name); });
+    if(C === c && R.app === a.id) tApp(a.id);
+  }).catch(function(e){ done(); btn.disabled = false; btn.classList.remove('busy'); btn.innerHTML = label; if(A === a){ err.hidden = false; err.textContent = TP.errText(e); } else TP.toast('Not marked for ' + (a.company || 'that application') + ': ' + TP.errText(e)); });
 }
 // the screenshots, one after another (each made smaller first), telling the button how far it is; the paths in order
 function uploadShots(dir, stamp, say){
@@ -5619,8 +5648,8 @@ function drawSent(){
   V.innerHTML = '<div class="aprec apx"><div class="aptop"><a class="btn sm ghost" href="' + esc(cUrl(C.id, 'applications')) + '" data-go>' + I.back + 'Applications</a><div id="lkNext"></div></div>' +
     '<div class="apgrid"><div class="apmain">' + jobCard() + '<div id="apMail" hidden></div>' + jobTabs(jd) +
     '<div class="card"><div class="ch"><h3>Confirmation and record</h3><span class="lock">' + I.lock + 'Sent ' + esc(TP.fmtDateTime(A.applied_at)) + ' — what was sent can’t be changed</span></div>' +
-      '<div class="aprecbox' + (shots.length ? '' : ' noshot') + '"><div>' + (shots.length === 1 ? '<div class="shot1">' + [0].map(function(i){ return '<a class="shot" data-file="' + esc(shots[0]) + '" target="_blank" rel="noopener"><img data-file="' + esc(shots[0]) + '" alt="Confirmation screenshot"></a>' + '<button type="button" class="x" data-act="wkshotx" data-i="' + i + '" aria-label="Remove screenshot ' + (i + 1) + '" title="Not this job’s? Remove it">×</button>'; })[0] + '</div><p class="fine" style="margin-top:8px">Click to open it full size · × takes off one that isn’t this job’s.</p>'
-        : shots.length ? '<div class="shotgrid ro">' + shots.map(function(p, i){ return '<div class="shotc"><a class="shot" data-file="' + esc(p) + '" target="_blank" rel="noopener" title="Screenshot ' + (i + 1) + ' — click to open it full size"><img data-file="' + esc(p) + '" alt="Confirmation screenshot ' + (i + 1) + '"></a>' + '<button type="button" class="x" data-act="wkshotx" data-i="' + i + '" aria-label="Remove screenshot ' + (i + 1) + '" title="Not this job’s? Remove it">×</button>' + '</div>'; }).join('') + '</div><p class="fine" style="margin-top:8px">' + shots.length + ' screenshots · click one to open it full size · × takes off one that isn’t this job’s.</p>'
+      '<div class="aprecbox' + (shots.length ? '' : ' noshot') + '"><div>' + (shots.length === 1 ? '<div class="shot1">' + [0].map(function(i){ return '<a class="shot" data-file="' + esc(shots[0]) + '" target="_blank" rel="noopener"><img data-file="' + esc(shots[0]) + '" alt="Confirmation screenshot" loading="lazy" decoding="async"></a>' + '<button type="button" class="x" data-act="wkshotx" data-i="' + i + '" aria-label="Remove screenshot ' + (i + 1) + '" title="Not this job’s? Remove it">×</button>'; })[0] + '</div><p class="fine" style="margin-top:8px">Click to open it full size · × takes off one that isn’t this job’s.</p>'
+        : shots.length ? '<div class="shotgrid ro">' + shots.map(function(p, i){ return '<div class="shotc"><a class="shot" data-file="' + esc(p) + '" target="_blank" rel="noopener" title="Screenshot ' + (i + 1) + ' — click to open it full size"><img data-file="' + esc(p) + '" alt="Confirmation screenshot ' + (i + 1) + '" loading="lazy" decoding="async"></a>' + '<button type="button" class="x" data-act="wkshotx" data-i="' + i + '" aria-label="Remove screenshot ' + (i + 1) + '" title="Not this job’s? Remove it">×</button>' + '</div>'; }).join('') + '</div><p class="fine" style="margin-top:8px">' + shots.length + ' screenshots · click one to open it full size · × takes off one that isn’t this job’s.</p>'
         : '<p class="hint">No screenshot was saved.</p>') + '</div>' +
       (A.source === 'ai' ? '<div class="note aiapp"><span>' + I.lock + '<b>Applied by ' + esc(C.row.full_name.split(' ')[0] || 'the client') + ' with the AI app</b> — no employee involved, and not counted toward the plan. The record is the app’s: only the status changes here.</span></div>' : '') +
       '<div class="rvs">' + rv('Status', TP.statusChip(A.status)) + rv('Source', srcChip(A)) + rv('Sent by', A.source === 'ai' ? 'The client (AI app)' : esc(who(by))) +
@@ -5955,7 +5984,8 @@ window.addEventListener('scroll', function(){ if($('#apRowMenu')) apRowClose(); 
 window.addEventListener('resize', function(){ if($('#apRowMenu')) apRowClose(); }, {passive:true});
 function trashReady(){
   if(TRASH !== null) return Promise.resolve(TRASH);
-  return Promise.resolve(SB.from('deleted_items').select('id', {count:'exact', head:true}).limit(1)).then(function(r){ return (TRASH = !(r && r.error)); }, function(){ return false; });
+  return Promise.resolve(SB.from('deleted_items').select('id').limit(1))   // set up? one row tells (it counted them all: audit 2026-12-03)
+   .then(function(r){ return (TRASH = !(r && r.error)); }, function(){ return false; });
 }
 // put back the most recently deleted copy of an application or resume
 function restoreItem(itemId){
@@ -7353,7 +7383,7 @@ function vQueue(){
     if(e.target.closest('[data-act=qmore]')){ QN += 200; qDraw(); }
   });
   if(QROWS) qDraw();
-  qLoad(); qCounts(true); hoMine(); qBulk(); qMe();
+  qLoad(); qCounts(); hoMine(); qBulk(); qMe();   // draw() asked for the counts already: not twice (audit 2026-12-03)
 }
 var QN = 200, QSEQ = 0, QSHOWN = [];
 function qLoad(){
