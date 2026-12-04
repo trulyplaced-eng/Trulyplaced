@@ -6,15 +6,15 @@
 <style id="tp-touch">/* Phones: no grey or blue box over whatever is tapped (the browser draws one over links and buttons unless told not to). Keyboard focus still shows: only focus that came from a tap or click loses its outline. */html{-webkit-tap-highlight-color:transparent}a,button,[role="button"],[onclick],label,summary,input,select,textarea{-webkit-tap-highlight-color:transparent}:focus:not(:focus-visible){outline:none}</style>
 <meta name="theme-color" content="#0938d5">
 <script>try{if(localStorage.getItem("tp-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
-<title>Use TrulyPlaced in Claude and ChatGPT | Your job search agent</title>
-<meta name="description" content="Add TrulyPlaced to Claude in about a minute, then just ask: find jobs that fit you, get a tailored resume and cover letter, and send only what you approve. Works in ChatGPT too.">
+<title>TrulyPlaced in Claude, ChatGPT and Codex | Your job search agent</title>
+<meta name="description" content="Use TrulyPlaced inside Claude, ChatGPT and Codex. Ask in plain words: it finds jobs that fit you, tailors your resume and applies when you say yes.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://trulyplaced.com/connector.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TrulyPlaced">
 <meta property="og:url" content="https://trulyplaced.com/connector.html">
-<meta property="og:title" content="Use TrulyPlaced in Claude and ChatGPT">
-<meta property="og:description" content="Add TrulyPlaced to Claude in about a minute, then just ask: find jobs that fit you, get a tailored resume and cover letter, and send only what you approve. Works in ChatGPT too.">
+<meta property="og:title" content="TrulyPlaced in Claude, ChatGPT and Codex">
+<meta property="og:description" content="Use TrulyPlaced inside Claude, ChatGPT and Codex. Ask in plain words: it finds jobs that fit you, tailors your resume and applies when you say yes.">
 <meta property="og:image" content="https://trulyplaced.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -26,281 +26,229 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Inter:wght@400;500;600&family=Poppins:wght@700&display=swap">
 <link rel="stylesheet" href="/site.css?v=13">
 <style>
-/* ===== copied from done-for-you.html (4 Dec 2026), shared look. Colours come from site.css variables, so light and dark both work.
-   No animation anywhere on this page: nothing moves, nothing fades. ===== */
-.dfy{--t2:#414a66;--field:#0938D5;--deep:#0A0F24;color:var(--ink);font:400 17px/1.6 "Inter",system-ui,sans-serif}
-html[data-theme="dark"] .dfy{--t2:#b3bad2;--field:#1d3fd0;--deep:#070a16}
-.dfy *{box-sizing:border-box}
-.dfy-w{max-width:1120px;margin:0 auto;padding-inline:32px}
-.dfy h1,.dfy h2,.dfy h3{font-family:"Geist",system-ui,sans-serif;color:var(--ink);margin:0;letter-spacing:-.035em;text-wrap:balance}
-.dfy h1{font-weight:600;font-size:clamp(44px,6.6vw,88px);line-height:.98;letter-spacing:-.045em}
-.dfy h2{font-weight:600;font-size:clamp(30px,3.6vw,46px);line-height:1.06}
-.dfy h3{font-weight:600;font-size:21px;line-height:1.25;letter-spacing:-.02em}
-.dfy p{margin:0}
-.dfy a{color:inherit}
-.dfy-sec{padding:clamp(72px,9vw,128px) 0}
-.dfy-alt{background:var(--bg-alt)}
-.dfy-sub{color:var(--t2);font-size:clamp(18px,1.6vw,21px);line-height:1.5;max-width:34em}
+/* ===== connector.html, second design (4 Dec 2026): a dark stage, the assistants' icons, one action.
+   Colours for light sections come from site.css variables, so light and dark themes both work.
+   Buttons never animate. The example types itself once; reduced motion shows it finished. ===== */
+.cn2{--deep:#070A16;--panel:#0F1530;--panel2:#161E45;--edge:rgba(255,255,255,.09);--sub:#AEB6D4;--field:#0938D5;--t2:#414a66;color:var(--ink);font:400 17px/1.6 "Inter",system-ui,sans-serif}
+html[data-theme="dark"] .cn2{--t2:#b3bad2;--field:#1d3fd0}
+.cn2 *{box-sizing:border-box}
+.cn2 h1,.cn2 h2,.cn2 h3{font-family:"Geist",system-ui,sans-serif;margin:0;letter-spacing:-.04em;text-wrap:balance;color:var(--ink);font-weight:600}
+.cn2 h2{font-size:clamp(32px,4.2vw,54px);line-height:1.04}
+.cn2 p{margin:0}
+.cn2-w{max-width:1120px;margin:0 auto;padding-inline:32px}
+.cn2[data-c="claude"] [data-only]:not([data-only~="claude"]),
+.cn2[data-c="chatgpt"] [data-only]:not([data-only~="chatgpt"]),
+.cn2[data-c="codex"] [data-only]:not([data-only~="codex"]){display:none!important}
+.cn2 .ico{width:1em;height:1em;flex:none;fill:currentColor}
+.cn2 .ico.claude{color:#D97757}
+.cn2 .tile{display:inline-grid;place-items:center;width:60px;height:60px;border-radius:18px;background:#fff;color:#0A0A0B}
+.cn2 .tile .ico{width:32px;height:32px}
+.cn2 .tile.tp{background:#0938D5;color:#fff}
+.cn2 .tile.tp .ico{width:60px;height:60px}
 
 /* buttons: flat, no motion */
-.dfy-btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;background:var(--ink);color:var(--bg)!important;font:600 16.5px/1 "Inter",system-ui,sans-serif;text-decoration:none;white-space:nowrap}
-.dfy-btn:hover{background:var(--blue);color:#fff!important}
-.dfy-btn:focus-visible,.dfy-link:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.dfy-btn.w{background:#fff;color:#0A0F24!important}
-.dfy-btn.w:hover{background:#E8ECFF;color:#0A0F24!important}
-.dfy-link{font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
-.dfy-acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:36px}
-.dfy-acts small{font-size:15px;color:var(--t2)}
+.cn2-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 26px;border:0;border-radius:999px;background:#fff;color:#0A0F24;font:600 16.5px/1 "Inter",system-ui,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer}
+.cn2-btn .ico{width:20px;height:20px}
+.cn2-btn:hover{background:#E4E9FF}
+.cn2-btn.ok{background:#CFF3DF}
+.cn2-btn.ghost{background:rgba(255,255,255,.1);color:#fff}
+.cn2-btn.ghost:hover{background:rgba(255,255,255,.18)}
+.cn2-btn.ink{background:var(--ink);color:var(--bg)}
+.cn2-btn.ink:hover{background:var(--blue);color:#fff}
+.cn2-btn.soft{background:var(--bg-alt);color:var(--ink)}
+.cn2-btn.soft:hover{background:var(--blue-soft)}
+.cn2-btn.sm{height:42px;padding:0 16px;font-size:14.5px;gap:8px}
+.cn2-btn.sm .ico{width:17px;height:17px}
+.cn2-btn:focus-visible,.cn2-tabs button:focus-visible,.cn-copy:focus-visible,.cn2 summary:focus-visible{outline:3px solid #7C97FF;outline-offset:3px}
 
-/* hero */
-.dfy-hero{padding:clamp(56px,7vw,104px) 0 clamp(64px,8vw,112px)}
-.dfy-hero .dfy-w{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,5vw,72px);align-items:center}
-.dfy-hero .dfy-sub{margin-top:26px}
-/* the tracker: an example of what a client sees */
-.dfy-trk{background:var(--bg-alt);border-radius:28px;padding:clamp(18px,2.2vw,28px)}
-.dfy-trk-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:4px 6px 16px}
-.dfy-trk-h b{font:600 19px/1.2 "Geist",system-ui,sans-serif;letter-spacing:-.02em}
-.dfy-trk-h span{font-size:14px;color:var(--t2)}
-.dfy-trk ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.dfy-trk li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:14px 16px}
-.dfy-trk li b{display:block;font-weight:600;font-size:16px;line-height:1.3}
-.dfy-trk li span{display:block;font-size:14px;color:var(--t2);line-height:1.35}
-.dfy-st{font:600 13px/1 "Inter",system-ui,sans-serif;padding:8px 12px;border-radius:999px;background:var(--bg-alt);color:var(--t2);white-space:nowrap}
-.dfy-st.sent{background:#E6ECFF;color:#0938D5}.dfy-st.int{background:#DDF5E7;color:#0B6B3A}
-html[data-theme="dark"] .dfy-st.sent{background:#1a2a66;color:#b9c8ff}html[data-theme="dark"] .dfy-st.int{background:#123a26;color:#9fe3bd}
-.dfy-trk-f{padding:14px 6px 2px;font-size:14px;color:var(--t2)}
+/* assistant tabs */
+.cn2-tabs{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:rgba(255,255,255,.08)}
+.cn2-tabs button{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border:0;border-radius:999px;background:none;color:#C9D0EA;font:600 15px/1 "Inter",system-ui,sans-serif;cursor:pointer}
+.cn2-tabs button .ico{width:18px;height:18px}
+.cn2-tabs button:hover{color:#fff}
+.cn2-tabs button[aria-selected="true"]{background:#fff;color:#0A0F24}
+.cn2-tabs.lt{background:var(--card)}
+.cn2-tabs.lt button{color:var(--t2)}
+.cn2-tabs.lt button:hover{color:var(--ink)}
+.cn2-tabs.lt button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
 
-/* numbers: one field of blue */
-.dfy-nums{background:var(--field);color:#fff}
-.dfy-nums .dfy-w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;padding-block:clamp(44px,5vw,68px)}
-.dfy-nums b{display:block;white-space:nowrap;font:600 clamp(34px,4.2vw,58px)/1 "Geist",system-ui,sans-serif;letter-spacing:-.04em}
-.dfy-nums span{display:block;margin-top:12px;font-size:16px;line-height:1.4;color:#DCE4FF;max-width:15em}
+/* hero: the dark stage */
+.cn2-hero{position:relative;isolation:isolate;overflow:hidden;background:var(--deep);color:#fff;text-align:center;padding:clamp(96px,9vw,132px) 0 0}
+.cn2-hero::before{content:"";position:absolute;inset:0;z-index:-2;background-image:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1.4px);background-size:24px 24px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 20%,transparent 75%)}
+.cn2-hero::after{content:"";position:absolute;z-index:-1;left:50%;bottom:-340px;width:1300px;height:760px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(28,78,255,.85),rgba(9,56,213,.35) 55%,rgba(9,56,213,0))}
+.cn2-hero h1{margin-top:clamp(32px,4vw,48px);color:#fff;font-size:clamp(42px,7vw,92px);line-height:1.02;letter-spacing:-.05em}
+.cn2-ht{display:inline-grid;place-items:center;width:.9em;height:.9em;margin:0 .16em 0 .06em;border-radius:.24em;background:#fff;color:#0A0A0B;vertical-align:-.1em}
+.cn2-ht .ico{width:.56em;height:.56em}
+.cn2-sub{margin:24px auto 0!important;max-width:31em;font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:var(--sub)}
+.cn2-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:34px}
+.cn2-fine{margin-top:18px!important;font-size:14px;color:#8E97BA}
 
-/* two-column section: heading left, content right */
-.dfy-2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px);align-items:start}
-.dfy-2 .dfy-sub{margin-top:18px}
-.dfy-2r{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center}
-.dfy-get{list-style:none;margin:0;padding:0;display:grid;gap:30px}
-.dfy-get li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:16px}
-.dfy-get svg{width:28px;height:28px;margin-top:1px;color:var(--blue)}
-.dfy-get b{display:block;font:600 20px/1.3 "Geist",system-ui,sans-serif;letter-spacing:-.02em;margin-bottom:6px}
-.dfy-get p{color:var(--t2)}
-.dfy-get a,.dfy-txt a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+/* the example that types itself */
+.dm2{margin:clamp(40px,5vw,64px) auto 0;max-width:880px;text-align:left;background:var(--panel);border:1px solid var(--edge);border-bottom:0;border-radius:28px 28px 0 0;padding:22px 22px 0;font-size:16px;line-height:1.45;color:#fff}
+.dm2-u{margin:0 0 0 auto!important;width:fit-content;max-width:84%;min-height:46px;background:var(--panel2);border-radius:18px 18px 6px 18px;padding:12px 16px}
+.dm2-c{display:inline-block;width:2px;height:1.05em;margin-left:2px;background:#fff;vertical-align:-.16em;animation:dm2Blink 1s steps(1) infinite}
+@keyframes dm2Blink{50%{opacity:0}}
+.dm2-tool{display:flex;align-items:center;gap:10px;margin:18px 0 14px!important;font-size:14.5px;color:var(--sub)}
+.dm2-tool .ico{width:22px;height:22px;border-radius:6px}
+.dm2-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dm2-card{background:var(--panel2);border-radius:18px 18px 0 0;padding:16px 16px 26px}
+.dm2-card img{display:block;width:38px;height:38px;border-radius:10px;background:#fff;object-fit:contain}
+.dm2-card b{display:block;margin-top:14px;font:600 16.5px/1.3 "Geist",system-ui,sans-serif;letter-spacing:-.015em}
+.dm2-card small{display:block;margin-top:2px;font-size:13.5px;color:var(--sub)}
+.dm2-card em{display:block;margin-top:16px;font:600 34px/1 "Geist",system-ui,sans-serif;font-style:normal;letter-spacing:-.04em;color:#8FA6FF}
+.dm2-card em i{font:500 13.5px/1 "Inter",system-ui,sans-serif;font-style:normal;letter-spacing:0;color:var(--sub);margin-left:6px}
+.dm2.play .dm2-r{opacity:0;transform:translateY(12px)}
+.dm2.play .dm2-r.on{opacity:1;transform:none;transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+@media(prefers-reduced-motion:reduce){.dm2-c{animation:none}}
 
-/* timeline */
-.dfy-tl{list-style:none;margin:clamp(36px,4vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.dfy-tl li{background:var(--card);border-radius:20px;padding:26px 26px 28px;display:flex;flex-direction:column;gap:10px}
-.dfy-tl time,.dfy-tl .when{font:600 15px/1.3 "Inter",system-ui,sans-serif;color:var(--blue)}
-.dfy-tl b{font:600 21px/1.3 "Geist",system-ui,sans-serif;letter-spacing:-.02em}
-.dfy-note{margin-top:28px;color:var(--t2);max-width:62em}
+/* sections */
+.cn2-sec{padding:clamp(72px,9vw,128px) 0}
+.cn2-alt{background:var(--bg-alt)}
+.cn2-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px}
 
-/* plans */
-.dfy-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(36px,4vw,56px);align-items:stretch}
-.dfy-plan{background:var(--bg-alt);border-radius:28px;padding:32px 30px 34px;display:flex;flex-direction:column}
-.dfy-plan.best{background:var(--field);color:#fff}
-.dfy-plan.best h3,.dfy-plan.best .dfy-pr{color:#fff}
-.dfy-plan-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.dfy-tag{font:600 13px/1 "Inter",system-ui,sans-serif;background:#fff;color:#0938D5;padding:8px 12px;border-radius:999px}
-.dfy-apps{margin-top:6px;font-size:16px;color:var(--t2)}
-.dfy-plan.best .dfy-apps,.dfy-plan.best .dfy-brk,.dfy-plan.best .dfy-per{color:#DCE4FF}
-.dfy-pr{margin-top:28px;font:600 clamp(48px,4.6vw,64px)/1 "Geist",system-ui,sans-serif;letter-spacing:-.045em;color:var(--ink)}
-.dfy-brk{margin-top:14px;font-size:15.5px;color:var(--t2)}
-.dfy-per{margin-top:4px;font-size:15.5px;color:var(--t2)}
-.dfy-plan ul{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px;font-size:16px;line-height:1.4}
-.dfy-plan li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px}
-.dfy-plan li svg{width:20px;height:20px;margin-top:1px;color:var(--blue)}
-.dfy-plan.best li svg{color:#fff}
-.dfy-both{margin-top:16px;background:var(--bg-alt);border-radius:28px;padding:28px 30px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,64px);align-items:center}
-.dfy-both p{color:var(--t2)}
+/* prompts: four cards, four pictures */
+.cn2-bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:clamp(32px,4vw,52px)}
+.pc{display:flex;flex-direction:column;border-radius:30px;padding:28px;min-height:400px;background:var(--bg-alt)}
+.pc-a,.pc-d{grid-column:span 4}.pc-b,.pc-c{grid-column:span 2}
+.pc-a{background:var(--field);color:#fff}.pc-d{background:var(--deep);color:#fff}
+.pc-a h3,.pc-d h3{color:#fff}
+html[data-theme="dark"] .pc-d{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.pc-v{flex:1;display:flex;flex-direction:column;justify-content:center;margin-bottom:24px}
+.pc h3{font-size:30px;line-height:1.1}
+.pc-q{margin-top:8px!important;font-size:17px;line-height:1.45;color:var(--t2);max-width:26em}
+.pc-a .pc-q{color:#DCE4FF}.pc-d .pc-q{color:var(--sub)}
+.pc-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pc-a .cn-copy.cn2-btn,.pc-d .cn-copy.cn2-btn{background:rgba(255,255,255,.14);color:#fff}
+.pc-a .cn-copy.cn2-btn:hover,.pc-d .cn-copy.cn2-btn:hover{background:rgba(255,255,255,.24)}
+.pc-b .cn-copy.cn2-btn,.pc-c .cn-copy.cn2-btn{background:var(--card);color:var(--ink)}
+.pc-b .cn2-try,.pc-c .cn2-try{background:var(--ink);color:var(--bg)}
+.pc-b .cn2-try:hover,.pc-c .cn2-try:hover{background:var(--blue);color:#fff}
+.cn2 .cn-copy.ok{background:#CFF3DF!important;color:#0B5A32!important}
+.v-jobs,.v-inbox{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:520px}
+.v-jobs li,.v-inbox li{display:flex;align-items:center;gap:14px;border-radius:16px;padding:12px 14px;background:rgba(255,255,255,.13)}
+.v-inbox li{background:var(--panel2)}
+.v-jobs li:nth-child(2){margin-left:28px}.v-jobs li:nth-child(3){margin-left:56px}
+.v-jobs img,.v-inbox img{width:34px;height:34px;border-radius:9px;background:#fff;object-fit:contain;flex:none}
+.v-jobs span,.v-inbox span{flex:1;min-width:0}
+.v-jobs b,.v-inbox b{display:block;font-weight:600;font-size:15.5px;line-height:1.3}
+.v-jobs small,.v-inbox small{display:block;font-size:13.5px;line-height:1.35;color:#DCE4FF}
+.v-inbox small{color:var(--sub)}
+.v-jobs em,.v-inbox em{flex:none;font:600 14px/1 "Inter",system-ui,sans-serif;font-style:normal;border-radius:99px;padding:7px 10px;background:#fff;color:#0938D5}
+.v-inbox em{background:rgba(255,255,255,.12);color:#fff}.v-inbox em.g{background:#1F8A52;color:#fff}
+.v-ring{position:relative;width:150px;height:150px;margin:0 auto}
+.v-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.v-ring circle{fill:none;stroke-width:11}
+.v-ring .r0{stroke:var(--card)}.v-ring .r1{stroke:var(--blue);stroke-linecap:round}
+.v-ring b{position:absolute;inset:0;display:grid;place-items:center;font:600 36px/1 "Geist",system-ui,sans-serif;letter-spacing:-.04em;color:var(--ink)}
+.v-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:18px}
+.v-chips i{font:600 13.5px/1 "Inter",system-ui,sans-serif;font-style:normal;padding:8px 12px;border-radius:99px;background:var(--card);color:var(--ink)}
+.v-doc{background:var(--card);border-radius:18px;padding:18px 18px 16px;font-size:14.5px;line-height:1.45}
+.v-doc small{display:block;margin-bottom:10px;font-size:13px;color:var(--t2)}
+.v-doc s{display:block;color:var(--muted)}
+.v-doc p{margin:2px 0 12px!important;color:var(--ink)}
+.v-doc p:last-child{margin-bottom:0!important}
+.v-doc mark{background:var(--blue-soft);color:var(--blue);border-radius:4px;padding:0 3px}
 
-/* refund: the worked example as a receipt */
-.dfy-rc{background:var(--card);border-radius:28px;padding:30px 30px 32px}
-.dfy-rc h3{margin-bottom:18px}
-.dfy-rc dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
-.dfy-rc div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;font-size:16.5px}
-.dfy-rc dt{color:var(--t2);min-width:0}
-.dfy-rc dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.dfy-rc .dfy-tot{margin-top:8px;padding:20px 22px;border-radius:18px;background:var(--field);color:#fff}
-.dfy-rc .dfy-tot dt{color:#fff;font-weight:600}
-.dfy-rc .dfy-tot dd{font:600 30px/1 "Geist",system-ui,sans-serif;letter-spacing:-.03em}
-.dfy-txt{display:grid;gap:18px;color:var(--t2);margin-top:22px}
+/* steps */
+.cn2-steps{list-style:none;margin:clamp(28px,3.5vw,44px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cn2-steps[data-only="codex"]{grid-template-columns:minmax(0,1.5fr) minmax(0,1.15fr) minmax(0,.85fr)}
+.cn-addr .nb{white-space:nowrap}
+.cn2-steps li{display:flex;flex-direction:column;align-items:flex-start;background:var(--card);border-radius:28px;padding:26px}
+.st-v{display:flex;align-items:center;gap:12px;width:100%;height:92px;margin-bottom:22px}
+.st-plus{font:400 26px/1 "Inter",system-ui,sans-serif;font-style:normal;color:var(--muted)}
+.cn2-steps .tile{box-shadow:inset 0 0 0 1px var(--line)}
+.cn2-steps .tile.tp{box-shadow:none}
+.st-allow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;background:var(--bg-alt);border-radius:16px;padding:14px 14px 14px 16px;font-size:14.5px;line-height:1.35;color:var(--ink)}
+.st-allow i{flex:none;font:600 14px/1 "Inter",system-ui,sans-serif;font-style:normal;background:var(--blue);color:#fff;border-radius:99px;padding:10px 14px}
+.st-ask{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;background:var(--bg-alt);border-radius:16px;padding:12px 12px 12px 16px;font-size:15px;color:var(--ink)}
+.st-ask i{flex:none;width:30px;height:30px;border-radius:99px;background:var(--ink)}
+.st-ask.mono{padding:16px;font-size:14px;overflow-wrap:anywhere}
+.cn2-steps b{font:600 22px/1.25 "Geist",system-ui,sans-serif;letter-spacing:-.025em}
+.cn2-steps p{margin-top:6px;color:var(--t2);font-size:16px;line-height:1.5}
+.cn2-steps strong,.cn2-more strong{color:var(--ink);font-weight:600}
+.cn2-steps .cn2-btn,.cn2-steps .cn-addr{margin-top:18px}
+.cn2-steps li>.cn2-btn,.cn2-steps li>.cn-addr{margin-top:auto}
+.cn2-steps li>p+.cn2-btn,.cn2-steps li>p+.cn-addr{margin-top:auto}
+.cn2-steps li>p{margin-bottom:18px}
+.cn2-steps li>p:last-child{margin-bottom:0}
+.cn-addr{display:flex;align-items:center;gap:8px;width:100%;background:var(--bg-alt);border-radius:16px;padding:6px 6px 6px 14px}
+.cn-addr code{flex:1;min-width:0;font:500 13.5px/1.4 "Inter",system-ui,sans-serif;color:var(--ink);overflow-wrap:normal;user-select:all}
+.cn-addr.term{background:var(--deep)}
+.cn-addr.term code{font:500 12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#DDE3FA;overflow-wrap:anywhere}
+.cn-addr .cn-copy{flex:none;height:36px;padding:0 14px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:600 14px/1 "Inter",system-ui,sans-serif;cursor:pointer}
+.cn-addr .cn-copy:hover{background:var(--blue);color:#fff}
+.cn-addr.term .cn-copy{background:#fff;color:#0A0F24}
+.cn2-note{margin-top:18px!important;font-size:15px;color:var(--t2)}
+.cn2-note code{font:500 13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);overflow-wrap:anywhere}
+.cn2-more{margin-top:14px;background:var(--card);border-radius:20px}
+.cn2-more .cn-addr{margin:0 22px 22px;width:auto;max-width:480px}
 
-/* fit */
-.dfy-fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.dfy-fit>div{border-radius:28px;padding:clamp(28px,3.4vw,48px)}
-.dfy-fit .yes{background:var(--field);color:#fff}
-.dfy-fit .yes h2{color:#fff}
-.dfy-fit .no{background:var(--bg-alt)}
-.dfy-fit ul{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:20px}
-.dfy-fit li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:14px;font-size:17px;line-height:1.5}
-.dfy-fit svg{width:24px;height:24px;margin-top:1px}
-.dfy-fit .no li{color:var(--t2)}
-.dfy-fit .no li b{color:var(--ink)}
-.dfy-fit .no a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+/* the promise: one field of blue */
+.cn2-blue{background:var(--field);color:#fff}
+.cn2-blue h2{color:#fff;max-width:14em}
+.cn2-safe{list-style:none;margin:clamp(36px,4.5vw,60px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.cn2-safe span{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.14)}
+.cn2-safe svg{width:26px;height:26px}
+.cn2-safe b{display:block;margin-top:18px;font:600 20px/1.25 "Geist",system-ui,sans-serif;letter-spacing:-.02em}
+.cn2-safe p{margin-top:6px;font-size:15.5px;line-height:1.5;color:#DCE4FF}
 
-/* what we don't promise: a dark field */
-.dfy-dark{background:var(--deep);color:#fff}
-.dfy-dark h2{color:#fff}
-.dfy-dark .dfy-sub{color:#B9C0D9}
-.dfy-dark ul{list-style:none;margin:0;padding:0;display:grid;gap:22px;font:500 clamp(19px,1.8vw,23px)/1.4 "Geist",system-ui,sans-serif;letter-spacing:-.015em}
-.dfy-dark li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:14px}
-.dfy-dark li svg{width:26px;height:26px;margin-top:2px;color:#8FA6FF}
-.dfy-dark .buy{margin-top:34px;color:#B9C0D9;font-size:17px}
+/* questions */
+.cn2-2{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(32px,5vw,80px);align-items:start}
+.cn2-acc{display:grid;gap:10px}
+.cn2-acc details{background:var(--bg-alt);border-radius:20px}
+.cn2 summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;font:600 19px/1.3 "Geist",system-ui,sans-serif;letter-spacing:-.02em;color:var(--ink);border-radius:20px}
+.cn2 summary::-webkit-details-marker{display:none}
+.cn2 summary::after{content:"+";flex:none;font:400 26px/1 "Inter",system-ui,sans-serif;color:var(--blue)}
+.cn2 details[open]>summary::after{content:"–"}
+.cn2 details>p{padding:0 22px 18px;color:var(--t2);max-width:60em}
+.cn2 details>p:last-of-type{padding-bottom:22px}
+.cn2 details a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 
-/* the call */
-.dfy-call .dfy-w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
-.dfy-call ol{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.dfy-call ol li{background:var(--bg-alt);border-radius:18px;padding:18px 22px;font-size:17px;line-height:1.45}
-.dfy-see{margin-top:26px;font-size:15.5px;color:var(--t2)}
-.dfy-see a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
-
-@media(max-width:1000px){
-  .dfy-tl{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .dfy-hero .dfy-w,.dfy-2,.dfy-2r,.dfy-call .dfy-w,.dfy-both{grid-template-columns:minmax(0,1fr)}
-  .dfy-plans{grid-template-columns:minmax(0,1fr);max-width:560px}
-  .dfy-nums .dfy-w{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:640px){
-  .dfy{font-size:16.5px}
-  .dfy-w{padding-inline:20px}
-  .dfy h1{font-size:clamp(40px,12.4vw,54px)}
-  .dfy-hero{padding-top:112px}
-  .dfy-tl{grid-template-columns:minmax(0,1fr)}
-  .dfy-tl li{flex-direction:row;align-items:baseline;gap:14px;padding:18px 18px}
-  .dfy-tl .when{flex:0 0 44%}
-  .dfy-fit{grid-template-columns:minmax(0,1fr)}
-  .dfy-btn{width:100%;justify-content:center}
-  .dfy-plan{padding:28px 24px 30px}
-  .dfy-rc{padding:24px 20px 26px}
-  .dfy-rc div{font-size:15.5px}
-  .dfy-nums .dfy-w{gap:28px 20px}
-  .dfy-nums span{font-size:14.5px}
-}
-
-/* ===== lighter version (4 Dec, later): a short line first, the detail one tap away ===== */
-.dfy-sub0{margin-top:0!important}.dfy-sub18{margin-top:18px}
-.dfy-tl{grid-template-columns:repeat(4,minmax(0,1fr))}
-.dfy-acc{display:grid;gap:10px}
-.dfy-acc details,.dfy-more{background:var(--bg-alt);border-radius:18px}
-.dfy-alt .dfy-more{background:var(--card)}
-.dfy summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;font:600 19px/1.3 "Geist",system-ui,sans-serif;letter-spacing:-.02em;color:var(--ink)}
-.dfy summary::-webkit-details-marker{display:none}
-.dfy summary::after{content:"+";flex:none;font:400 26px/1 "Inter",system-ui,sans-serif;color:var(--blue)}
-.dfy details[open]>summary::after{content:"–"}
-.dfy summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:18px}
-.dfy details>p{padding:0 22px 22px;color:var(--t2);max-width:60em}
-.dfy details>p a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
-.dfy-more{margin-top:16px}
-.dfy-more summary{font-size:17px;padding:18px 22px}
-.dfy-bar{display:none}
-@media(max-width:1000px){.dfy-tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){
-  .dfy-tl{grid-template-columns:minmax(0,1fr)}
-  .dfy-sec{padding:56px 0}
-  .dfy summary{font-size:17.5px;padding:18px 18px}
-  .dfy details>p{padding:0 18px 18px}
-  .dfy-fit li,.dfy-dark ul{font-size:17px}
-  /* the next step, always one tap away */
-  .dfy-bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg)}
-  .dfy-bar .dfy-btn{height:50px}
-  .dfy-call{padding-bottom:40px}
-  .dfy~footer{padding-bottom:76px}
-}
-
-.dfy-bar[hidden]{display:none}
-.dfy-rc .dfy-tot dt{white-space:nowrap}
-.dfy-call h2{margin-bottom:10px}
-
-/* ===== connector.html (4 Dec 2026): built on the done-for-you page's styles above. No motion anywhere. ===== */
-.cn h1{font-size:clamp(42px,5.4vw,72px);line-height:1}
-.cn-addr{margin-top:30px;max-width:520px}
-.cn-addr-l{display:block;font-size:15px;color:var(--t2);margin-bottom:8px}
-.cn-addr-row{display:flex;align-items:center;gap:8px;background:var(--bg-alt);border-radius:16px;padding:8px 8px 8px 18px;max-width:520px}
-.cn-addr-row code{flex:1;min-width:0;font:500 16px/1.4 "Inter",system-ui,sans-serif;color:var(--ink);overflow-wrap:normal;user-select:all}
-.cn-copy{flex:none;height:40px;padding:0 16px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:600 14.5px/1 "Inter",system-ui,sans-serif;cursor:pointer}
-.cn-copy:hover{background:var(--blue);color:#fff}
-.cn-copy.ok{background:var(--ok);color:#fff}
-.cn-copy:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.cn-addr-row.sm{margin-top:12px;background:var(--bg-alt);padding:6px 6px 6px 14px}
-.cn-addr-row.sm code{font-size:14.5px}
-.cn-addr-row.sm .cn-copy{height:36px;padding:0 14px}
-
-/* the example chat on a field of brand blue */
-.cn-art{background:var(--field);border-radius:28px;padding:clamp(18px,2.4vw,32px)}
-.cn-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-.cn-tabs button{height:38px;padding:0 16px;border:0;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font:600 14.5px/1 "Inter",system-ui,sans-serif;cursor:pointer}
-.cn-tabs button:hover{background:rgba(255,255,255,.24)}
-.cn-tabs button[aria-selected="true"]{background:#fff;color:#0A0F24}
-.cn-tabs button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.cn-win{background:var(--card);border-radius:20px;padding:20px 18px 16px;font-size:15px;line-height:1.5;min-height:430px;display:flex;flex-direction:column}
-.cn-p{flex:1}
-.cn-p>p{margin:0 0 10px}
-.cn-u{margin:0 0 14px auto!important;width:fit-content;max-width:84%;background:var(--bg-alt);border-radius:18px 18px 6px 18px;padding:10px 15px}
-.cn-tool{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;color:var(--t2)}
-.cn-tool svg{width:18px;height:18px;flex:none}
-.cn-rows{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
-.cn-rows li{display:flex;align-items:center;gap:12px;background:var(--bg-alt);border-radius:12px;padding:9px 12px}
-.cn-rows img{width:30px;height:30px;border-radius:8px;background:#fff;object-fit:contain;flex:none}
-.cn-rows span{flex:1;min-width:0}
-.cn-rows b{display:block;font-weight:600;font-size:14.5px;line-height:1.35}
-.cn-rows small{display:block;font-size:13px;line-height:1.35;color:var(--t2)}
-.cn-rows em{flex:none;font:600 13px/1 "Inter",system-ui,sans-serif;font-style:normal;color:#0938D5;background:#E6ECFF;border-radius:99px;padding:6px 9px}
-.cn-rows em.g{background:#DDF5E7;color:#0B6B3A}.cn-rows em.w{background:#FFF1D6;color:#7A4B00}
-html[data-theme="dark"] .cn-rows em{background:#1a2a66;color:#b9c8ff}
-html[data-theme="dark"] .cn-rows em.g{background:#123a26;color:#9fe3bd}html[data-theme="dark"] .cn-rows em.w{background:#3a2a0e;color:#f3cf8a}
-.cn-cmp{display:flex;align-items:center;justify-content:space-between;margin-top:8px;background:var(--bg-alt);border-radius:14px;padding:10px 10px 10px 16px;font-size:14.5px;color:var(--muted)}
-.cn-cmp i{width:30px;height:30px;border-radius:99px;background:var(--ink);display:grid;place-items:center}
-.cn-cmp svg{width:15px;height:15px;color:var(--bg)}
-.cn-cap{margin-top:14px!important;font-size:14px;color:#DCE4FF}
-
-/* blue strip: three facts */
-.cn-nums .dfy-w{grid-template-columns:repeat(3,minmax(0,1fr))}
-.cn-nums span{max-width:18em}
-
-/* steps: three tiles, read left to right */
-.cn-steps{list-style:none;margin:clamp(32px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.cn-steps li{background:var(--bg-alt);border-radius:22px;padding:26px 24px 26px}
-.cn-steps b{display:block;font:600 21px/1.3 "Geist",system-ui,sans-serif;letter-spacing:-.02em;margin-bottom:8px}
-.cn-steps p{color:var(--t2)}
-.cn-steps strong{color:var(--ink);font-weight:600}
-.cn-steps .cn-addr-row.sm{background:var(--card)}
-#add .dfy-more{margin-top:12px}
-#add details>p+p{margin-top:-8px}
-#add details strong{color:var(--ink);font-weight:600}
-#add details a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
-
-/* prompts to copy */
-.cn-prompts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.cn-prompts li{display:flex;align-items:center;gap:16px;background:var(--card);border-radius:18px;padding:18px 18px 18px 22px}
-.cn-prompts li>div{flex:1;min-width:0}
-.cn-prompts b{display:block;font:600 18px/1.35 "Geist",system-ui,sans-serif;letter-spacing:-.015em}
-.cn-prompts p{margin-top:4px;font-size:15.5px;color:var(--t2)}
-
-.cn-txt{margin-top:0}
-.cn-end .dfy-w{align-items:end}
-.cn-end .cn-addr-row{margin-top:26px}
-.cn-meta{font-size:14px;line-height:1.55;color:var(--t2);max-width:34em}
+/* the close */
+.cn2-end{position:relative;isolation:isolate;overflow:hidden;background:var(--deep);color:#fff;text-align:center;padding:clamp(72px,9vw,120px) 0 clamp(56px,6vw,80px)}
+.cn2-end::after{content:"";position:absolute;z-index:-1;left:50%;top:-420px;width:1100px;height:700px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(28,78,255,.6),rgba(9,56,213,0))}
+.cn2-end h2{color:#fff;margin-top:36px}
+.cn2-hub{display:flex;align-items:center;justify-content:center;gap:10px}
+.hub-line{width:72px;height:2px;margin:0 6px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.75) 0 6px,transparent 6px 14px);animation:hubFlow 1s linear infinite}
+@keyframes hubFlow{to{background-position:14px 0}}
+@media(prefers-reduced-motion:reduce){.hub-line{animation:none}}
+.cn2-meta{margin:56px auto 0!important;max-width:52em;font-size:13.5px;line-height:1.55;color:#7E88AD}
 
 @media(max-width:1000px){
-  .cn-steps{grid-template-columns:minmax(0,1fr)}
-  .cn-win{min-height:0}
+  .pc-a,.pc-b,.pc-c,.pc-d{grid-column:span 6}
+  .pc{min-height:0}
+  .cn2-steps,.cn2-steps[data-only="codex"]{grid-template-columns:minmax(0,1fr)}
+  .st-v{height:auto;min-height:60px}
+  .cn2-safe{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cn2-2{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:640px){
-  .cn h1{font-size:clamp(38px,11vw,48px)}
-  .cn-addr-row{padding:6px 6px 6px 14px}
-  .cn-addr-row code{font-size:14.5px}
-  .cn-copy{height:38px;padding:0 14px}
-  .cn-art{border-radius:22px;padding:14px}
-  .cn-tabs button{height:36px;padding:0 13px;font-size:14px}
-  .cn-win{padding:16px 14px 14px;font-size:14.5px}
-  .cn-nums .dfy-w{grid-template-columns:minmax(0,1fr);gap:22px}
-  .cn-steps li{padding:22px 20px}
-  .cn-prompts li{flex-direction:column;align-items:stretch;gap:12px;padding:18px}
-  .cn-prompts .cn-copy{align-self:flex-start}
-  .cn-meta{margin-top:8px}
+  .cn2{font-size:16.5px}
+  .cn2-w{padding-inline:20px}
+  .cn2-hero{padding-top:104px}
+  .cn2-tabs button{height:38px;padding:0 13px;font-size:14px;gap:6px}
+  .cn2-hero h1{font-size:clamp(40px,12.4vw,56px)}
+  .cn2-acts{flex-direction:column;align-items:stretch}
+  .cn2-btn{height:54px}
+  .dm2{padding:14px 14px 0;border-radius:22px 22px 0 0;font-size:15px}
+  .dm2-cards{grid-template-columns:minmax(0,1fr);gap:8px}
+  .dm2-card{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:0 12px;border-radius:16px;padding:12px 14px}
+  .dm2-card:last-child{border-radius:16px 16px 0 0;padding-bottom:20px}
+  .dm2-card img{grid-row:1/3}
+  .dm2-card b{margin:0;font-size:15px}.dm2-card small{grid-column:2;margin:0}
+  .dm2-card em{grid-column:3;grid-row:1/3;margin:0;font-size:22px}.dm2-card em i{display:none}
+  .cn2-sec{padding:64px 0}
+  .pc{border-radius:24px;padding:22px}
+  .v-jobs li:nth-child(2){margin-left:10px}.v-jobs li:nth-child(3){margin-left:20px}
+  .cn2-head{flex-direction:column;align-items:flex-start}
+  .cn2-steps li{border-radius:22px;padding:22px}
+  .cn2-safe{grid-template-columns:minmax(0,1fr);gap:26px}
+  .cn2 summary{font-size:17.5px;padding:18px}
+  .cn2 details>p{padding-inline:18px}
+  .cn2-more .cn-addr{margin:0 18px 18px}
+  .cn2 .tile{width:52px;height:52px;border-radius:16px}.cn2 .tile .ico{width:28px;height:28px}.cn2 .tile.tp .ico{width:52px;height:52px}
+  .hub-line{width:36px}
 }
-.dfy-alt .dfy-acc details{background:var(--card)}
-.cn-addr-row.sm code{font-size:13.5px;letter-spacing:-.01em}
 </style>
 </head>
 <body class="doc-page">
@@ -331,182 +279,177 @@ html[data-theme="dark"] .cn-rows em.g{background:#123a26;color:#9fe3bd}html[data
     <a class="mobnav-cta" href="https://app.trulyplaced.com">Join TrulyPlaced free</a>
   </nav>
 </header>
-<main id="top" class="dfy cn">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-claude" viewBox="0 0 24 24"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></symbol><symbol id="i-openai" viewBox="0 0 24 24"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></symbol><symbol id="i-codex" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M8.086.457a6.105 6.105 0 013.046-.415c1.333.153 2.521.72 3.564 1.7a.117.117 0 00.107.029c1.408-.346 2.762-.224 4.061.366l.063.03.154.076c1.357.703 2.33 1.77 2.918 3.198.278.679.418 1.388.421 2.126a5.655 5.655 0 01-.18 1.631.167.167 0 00.04.155 5.982 5.982 0 011.578 2.891c.385 1.901-.01 3.615-1.183 5.14l-.182.22a6.063 6.063 0 01-2.934 1.851.162.162 0 00-.108.102c-.255.736-.511 1.364-.987 1.992-1.199 1.582-2.962 2.462-4.948 2.451-1.583-.008-2.986-.587-4.21-1.736a.145.145 0 00-.14-.032c-.518.167-1.04.191-1.604.185a5.924 5.924 0 01-2.595-.622 6.058 6.058 0 01-2.146-1.781c-.203-.269-.404-.522-.551-.821a7.74 7.74 0 01-.495-1.283 6.11 6.11 0 01-.017-3.064.166.166 0 00.008-.074.115.115 0 00-.037-.064 5.958 5.958 0 01-1.38-2.202 5.196 5.196 0 01-.333-1.589 6.915 6.915 0 01.188-2.132c.45-1.484 1.309-2.648 2.577-3.493.282-.188.55-.334.802-.438.286-.12.573-.22.861-.304a.129.129 0 00.087-.087A6.016 6.016 0 015.635 2.31C6.315 1.464 7.132.846 8.086.457zm-.804 7.85a.848.848 0 00-1.473.842l1.694 2.965-1.688 2.848a.849.849 0 001.46.864l1.94-3.272a.849.849 0 00.007-.854l-1.94-3.393zm5.446 6.24a.849.849 0 000 1.695h4.848a.849.849 0 000-1.696h-4.848z"/></symbol><symbol id="i-tp" viewBox="0 0 512 512"><rect width="512" height="512" rx="116" fill="#0938D5"/><path d="M256 410C168 314 138 278 138 206c0-64 53-112 118-112s118 48 118 112c0 72-30 108-118 204z" fill="#fff"/><path d="M205 200l37 36 76-88" fill="none" stroke="#0938D5" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<main id="top" class="cn2" data-c="claude">
 
-<section class="dfy-hero"><div class="dfy-w">
-  <div>
-    <h1>Your job search, inside Claude.</h1>
-    <p class="dfy-sub">Add TrulyPlaced to Claude in about a minute. Then just ask: it finds jobs that fit you, tailors your resume and cover letter, and sends only what you approve.</p>
-    <div class="cn-addr">
-      <span class="cn-addr-l" id="cnAddrL">Connector address</span>
-      <div class="cn-addr-row"><code aria-labelledby="cnAddrL">https://app.trulyplaced.com/<wbr>api/mcp</code><button type="button" class="cn-copy" data-copy="https://app.trulyplaced.com/api/mcp" aria-label="Copy the connector address">Copy</button></div>
+<section class="cn2-hero">
+  <div class="cn2-w">
+    <div class="cn2-tabs" role="tablist" aria-label="Choose your assistant">
+      <button type="button" role="tab" data-set="claude" aria-selected="true"><svg class="ico claude" aria-hidden="true"><use href="#i-claude"/></svg>Claude</button>
+      <button type="button" role="tab" data-set="chatgpt" aria-selected="false"><svg class="ico" aria-hidden="true"><use href="#i-openai"/></svg>ChatGPT</button>
+      <button type="button" role="tab" data-set="codex" aria-selected="false"><svg class="ico" aria-hidden="true"><use href="#i-codex"/></svg>Codex</button>
     </div>
-    <div class="dfy-acts">
-      <a class="dfy-btn" href="#add">Add it to Claude</a>
-      <small>Free to add · Works in ChatGPT too</small>
+    <h1>Your job search,<br>in <span class="cn2-ht" aria-hidden="true"><svg class="ico claude" data-only="claude"><use href="#i-claude"/></svg><svg class="ico" data-only="chatgpt"><use href="#i-openai"/></svg><svg class="ico" data-only="codex"><use href="#i-codex"/></svg></span><span data-only="claude">Claude</span><span data-only="chatgpt">ChatGPT</span><span data-only="codex">Codex</span></h1>
+    <p class="cn2-sub">Ask in plain words. TrulyPlaced finds the jobs, tailors your resume and applies when you say yes.</p>
+    <div class="cn2-acts">
+      <a class="cn2-btn" data-only="claude" href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=TrulyPlaced&amp;connectorUrl=https%3A%2F%2Fapp.trulyplaced.com%2Fapi%2Fmcp" target="_blank" rel="noopener"><svg class="ico claude" aria-hidden="true"><use href="#i-claude"/></svg>Add TrulyPlaced to Claude</a>
+      <button type="button" class="cn2-btn cn-copy" data-only="chatgpt" data-copy="https://app.trulyplaced.com/api/mcp" data-done="Address copied"><svg class="ico" aria-hidden="true"><use href="#i-openai"/></svg><span>Copy the connector address</span></button>
+      <button type="button" class="cn2-btn cn-copy" data-only="codex" data-copy='codex mcp add trulyplaced --url "https://app.trulyplaced.com/api/mcp"' data-done="Command copied"><svg class="ico" aria-hidden="true"><use href="#i-codex"/></svg><span>Copy the Codex command</span></button>
+      <a class="cn2-btn ghost" href="#add">How to connect</a>
+    </div>
+    <p class="cn2-fine">Free to add · You approve every application</p>
+    <div class="dm2" data-ui role="img" aria-label="An example. You ask: find remote data analyst jobs posted this week that fit me. TrulyPlaced scores each job against your resume and shows three: Senior Data Analyst at Pegasystems, 92 percent; BI Analyst at Klaviyo, 91 percent; Analytics Engineer at Workiva, 88 percent.">
+      <p class="dm2-u"><span class="dm2-t">Find remote data analyst jobs posted this week that fit me</span><i class="dm2-c"></i></p>
+      <p class="dm2-tool dm2-r"><svg class="ico"><use href="#i-tp"/></svg>TrulyPlaced scored each job against your resume</p>
+      <div class="dm2-cards">
+      <div class="dm2-card dm2-r"><img src="img/co/pega.png" alt="" width="38" height="38" loading="lazy"><b>Senior Data Analyst</b><small>Pegasystems · Remote</small><em>92%<i>fit</i></em></div>
+      <div class="dm2-card dm2-r"><img src="img/co/klaviyo.png" alt="" width="38" height="38" loading="lazy"><b>BI Analyst</b><small>Klaviyo · Remote</small><em>91%<i>fit</i></em></div>
+      <div class="dm2-card dm2-r"><img src="img/co/workiva.png" alt="" width="38" height="38" loading="lazy"><b>Analytics Engineer</b><small>Workiva · Remote</small><em>88%<i>fit</i></em></div>
+      </div>
     </div>
   </div>
-  <div class="cn-art">
-    <div class="cn-tabs" role="tablist" aria-label="Example requests">
-      <button type="button" role="tab" id="cnT1" aria-controls="cnP1" aria-selected="true">Find</button>
-      <button type="button" role="tab" id="cnT2" aria-controls="cnP2" aria-selected="false" tabindex="-1">Prepare</button>
-      <button type="button" role="tab" id="cnT3" aria-controls="cnP3" aria-selected="false" tabindex="-1">Send</button>
-      <button type="button" role="tab" id="cnT4" aria-controls="cnP4" aria-selected="false" tabindex="-1">Track</button>
-    </div>
-    <div class="cn-win" data-ui>
-      <div class="cn-p" role="tabpanel" id="cnP1" aria-labelledby="cnT1">
-        <p class="cn-u">Find remote data analyst jobs posted this week that fit me</p>
-        <p class="cn-tool"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="116" fill="#0938D5"/><path d="M256 410C168 314 138 278 138 206c0-64 53-112 118-112s118 48 118 112c0 72-30 108-118 204z" fill="#fff"/><path d="M205 200l37 36 76-88" fill="none" stroke="#0938D5" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg>Searched TrulyPlaced and scored each job against your resume</p>
-        <p>Three fit you best:</p>
-        <ul class="cn-rows">
-          <li><img src="img/co/pega.png" alt="" width="30" height="30"><span><b>Senior Data Analyst</b><small>Pegasystems · Remote</small></span><em>92%</em></li>
-          <li><img src="img/co/klaviyo.png" alt="" width="30" height="30"><span><b>BI Analyst</b><small>Klaviyo · Remote</small></span><em>91%</em></li>
-          <li><img src="img/co/workiva.png" alt="" width="30" height="30"><span><b>Analytics Engineer</b><small>Workiva · Remote</small></span><em>88%</em></li>
+</section>
+
+<section class="cn2-sec" id="what"><div class="cn2-w">
+  <h2>One prompt is enough</h2>
+  <div class="cn2-bento">
+    <article class="pc pc-a">
+      <div class="pc-v" aria-hidden="true">
+        <ul class="v-jobs">
+          <li><img src="img/co/pega.png" alt="" width="34" height="34" loading="lazy"><span><b>Senior Data Analyst</b><small>Pegasystems · Remote</small></span><em>92%</em></li>
+          <li><img src="img/co/klaviyo.png" alt="" width="34" height="34" loading="lazy"><span><b>BI Analyst</b><small>Klaviyo · Remote</small></span><em>91%</em></li>
+          <li><img src="img/co/workiva.png" alt="" width="34" height="34" loading="lazy"><span><b>Analytics Engineer</b><small>Workiva · Remote</small></span><em>88%</em></li>
         </ul>
-        <p>Want me to prepare an application for the first one?</p>
       </div>
-      <div class="cn-p" role="tabpanel" id="cnP2" aria-labelledby="cnT2" hidden>
-        <p class="cn-u">Prepare an application for the Pegasystems job and show me what will be sent</p>
-        <p class="cn-tool"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="116" fill="#0938D5"/><path d="M256 410C168 314 138 278 138 206c0-64 53-112 118-112s118 48 118 112c0 72-30 108-118 204z" fill="#fff"/><path d="M205 200l37 36 76-88" fill="none" stroke="#0938D5" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg>Prepared on TrulyPlaced · 1 credit used</p>
-        <p>Here’s everything that will go to Pegasystems:</p>
-        <ul class="cn-rows">
-          <li><span><b>Resume</b><small>Every bullet reworded for this job</small></span><em>Ready</em></li>
-          <li><span><b>Cover letter</b><small>One page, written for this role</small></span><em>Ready</em></li>
-          <li><span><b>Application form</b><small>14 of 15 answers filled from your profile</small></span><em class="w">1 left</em></li>
+      <h3>Find</h3>
+      <p class="pc-q">“Find remote data analyst jobs posted this week that fit me”</p>
+      <div class="pc-acts"><a class="cn2-btn sm cn2-try" data-only="claude" href="https://claude.ai/new?q=Use%20TrulyPlaced%20to%20find%20remote%20data%20analyst%20jobs%20posted%20this%20week%20that%20fit%20me" target="_blank" rel="noopener"><svg class="ico claude" aria-hidden="true"><use href="#i-claude"/></svg>Try in Claude</a><a class="cn2-btn sm cn2-try" data-only="chatgpt" href="https://chatgpt.com/?q=Use%20TrulyPlaced%20to%20find%20remote%20data%20analyst%20jobs%20posted%20this%20week%20that%20fit%20me" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-openai"/></svg>Try in ChatGPT</a><button type="button" class="cn2-btn sm cn-copy" data-copy="Use TrulyPlaced to find remote data analyst jobs posted this week that fit me"><span>Copy prompt</span></button></div>
+    </article>
+    <article class="pc pc-b">
+      <div class="pc-v" aria-hidden="true">
+        <div class="v-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="r0"/><circle cx="60" cy="60" r="50" class="r1" pathLength="100" stroke-dasharray="92 100"/></svg><b>92%</b></div>
+        <div class="v-chips"><i>SQL</i><i>Tableau</i><i>6 years</i></div>
+      </div>
+      <h3>Match</h3>
+      <p class="pc-q">“Show my best matches and why they fit”</p>
+      <div class="pc-acts"><a class="cn2-btn sm cn2-try" data-only="claude" href="https://claude.ai/new?q=Use%20TrulyPlaced%20to%20show%20my%20best%20job%20matches%20and%20why%20they%20fit" target="_blank" rel="noopener"><svg class="ico claude" aria-hidden="true"><use href="#i-claude"/></svg>Try in Claude</a><a class="cn2-btn sm cn2-try" data-only="chatgpt" href="https://chatgpt.com/?q=Use%20TrulyPlaced%20to%20show%20my%20best%20job%20matches%20and%20why%20they%20fit" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-openai"/></svg>Try in ChatGPT</a><button type="button" class="cn2-btn sm cn-copy" data-copy="Use TrulyPlaced to show my best job matches and why they fit"><span>Copy prompt</span></button></div>
+    </article>
+    <article class="pc pc-c">
+      <div class="pc-v" aria-hidden="true">
+        <div class="v-doc"><small>Your resume, for this job</small><s>Made reports in SQL and Tableau for the sales team</s><p><mark>Built SQL and Tableau reporting</mark> for the sales team</p><s>Worked with product managers on metrics</s><p><mark>Partnered</mark> with product managers <mark>to define KPIs</mark></p></div>
+      </div>
+      <h3>Apply</h3>
+      <p class="pc-q">“Prepare an application for my top match”</p>
+      <div class="pc-acts"><a class="cn2-btn sm cn2-try" data-only="claude" href="https://claude.ai/new?q=Use%20TrulyPlaced%20to%20prepare%20an%20application%20for%20my%20top%20match%20and%20show%20me%20what%20will%20be%20sent" target="_blank" rel="noopener"><svg class="ico claude" aria-hidden="true"><use href="#i-claude"/></svg>Try in Claude</a><a class="cn2-btn sm cn2-try" data-only="chatgpt" href="https://chatgpt.com/?q=Use%20TrulyPlaced%20to%20prepare%20an%20application%20for%20my%20top%20match%20and%20show%20me%20what%20will%20be%20sent" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-openai"/></svg>Try in ChatGPT</a><button type="button" class="cn2-btn sm cn-copy" data-copy="Use TrulyPlaced to prepare an application for my top match and show me what will be sent"><span>Copy prompt</span></button></div>
+    </article>
+    <article class="pc pc-d">
+      <div class="pc-v" aria-hidden="true">
+        <ul class="v-inbox">
+          <li><img src="img/co/klaviyo.png" alt="" width="34" height="34" loading="lazy"><span><b>Interview invite</b><small>Klaviyo · Thu, 2:00 PM</small></span><em class="g">New</em></li>
+          <li><img src="img/co/pega.png" alt="" width="34" height="34" loading="lazy"><span><b>Application received</b><small>Pegasystems · today</small></span><em>Sent</em></li>
         </ul>
-        <p>One question needs you: “Are you open to travelling up to 25% of the time?”</p>
       </div>
-      <div class="cn-p" role="tabpanel" id="cnP3" aria-labelledby="cnT3" hidden>
-        <p class="cn-u">Yes to travel. I’ve read it all, send it</p>
-        <p class="cn-tool"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="116" fill="#0938D5"/><path d="M256 410C168 314 138 278 138 206c0-64 53-112 118-112s118 48 118 112c0 72-30 108-118 204z" fill="#fff"/><path d="M205 200l37 36 76-88" fill="none" stroke="#0938D5" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg>Saved your answer, then sent with your confirmation</p>
-        <p>Sending to Pegasystems now. It takes a few minutes, and nothing else is used from your credits.</p>
-        <ul class="cn-rows">
-          <li><img src="img/co/pega.png" alt="" width="30" height="30"><span><b>Senior Data Analyst</b><small>Pegasystems · Remote</small></span><em>Sending</em></li>
-        </ul>
-        <p>Ask me “how are my applications doing?” any time.</p>
-      </div>
-      <div class="cn-p" role="tabpanel" id="cnP4" aria-labelledby="cnT4" hidden>
-        <p class="cn-u">How are my applications doing? Any replies?</p>
-        <p class="cn-tool"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="116" fill="#0938D5"/><path d="M256 410C168 314 138 278 138 206c0-64 53-112 118-112s118 48 118 112c0 72-30 108-118 204z" fill="#fff"/><path d="M205 200l37 36 76-88" fill="none" stroke="#0938D5" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg>Checked your TrulyPlaced tracker</p>
-        <p>One reply came in:</p>
-        <ul class="cn-rows">
-          <li><img src="img/co/klaviyo.png" alt="" width="30" height="30"><span><b>BI Analyst</b><small>Klaviyo · invited you to interview, Thu 2:00 PM</small></span><em class="g">Interview</em></li>
-          <li><img src="img/co/pega.png" alt="" width="30" height="30"><span><b>Senior Data Analyst</b><small>Pegasystems · sent today</small></span><em>Sent</em></li>
-          <li><img src="img/co/workiva.png" alt="" width="30" height="30"><span><b>Analytics Engineer</b><small>Workiva · waiting for your answers</small></span><em class="w">Needs you</em></li>
-        </ul>
-        <p>Want to finish the Workiva one now?</p>
-      </div>
-      <div class="cn-cmp" aria-hidden="true"><span>Reply…</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i></div>
-    </div>
-    <p class="cn-cap">An example chat. Tap Find, Prepare, Send or Track.</p>
+      <h3>Track</h3>
+      <p class="pc-q">“How are my applications doing? Any replies?”</p>
+      <div class="pc-acts"><a class="cn2-btn sm cn2-try" data-only="claude" href="https://claude.ai/new?q=Use%20TrulyPlaced%3A%20how%20are%20my%20applications%20doing%3F%20Any%20replies%3F" target="_blank" rel="noopener"><svg class="ico claude" aria-hidden="true"><use href="#i-claude"/></svg>Try in Claude</a><a class="cn2-btn sm cn2-try" data-only="chatgpt" href="https://chatgpt.com/?q=Use%20TrulyPlaced%3A%20how%20are%20my%20applications%20doing%3F%20Any%20replies%3F" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-openai"/></svg>Try in ChatGPT</a><button type="button" class="cn2-btn sm cn-copy" data-copy="Use TrulyPlaced: how are my applications doing? Any replies?"><span>Copy prompt</span></button></div>
+    </article>
   </div>
 </div></section>
 
-<section class="dfy-nums cn-nums" aria-label="The connector in short"><div class="dfy-w">
-  <div><b>1 minute</b><span>to add it to Claude</span></div>
-  <div><b>Free</b><span>to add. An application uses 1 credit, as in the app</span></div>
-  <div><b>0</b><span>applications sent without your yes</span></div>
-</div></section>
+<section class="cn2-sec cn2-alt" id="add"><div class="cn2-w">
+  <div class="cn2-head">
+    <h2>Connected in a minute</h2>
+    <div class="cn2-tabs lt" role="tablist" aria-label="Choose your assistant">
+      <button type="button" role="tab" data-set="claude" aria-selected="true"><svg class="ico claude" aria-hidden="true"><use href="#i-claude"/></svg>Claude</button>
+      <button type="button" role="tab" data-set="chatgpt" aria-selected="false"><svg class="ico" aria-hidden="true"><use href="#i-openai"/></svg>ChatGPT</button>
+      <button type="button" role="tab" data-set="codex" aria-selected="false"><svg class="ico" aria-hidden="true"><use href="#i-codex"/></svg>Codex</button>
+    </div>
+  </div>
 
-<section class="dfy-sec" id="add"><div class="dfy-w">
-  <h2>Add it in three steps</h2>
-  <p class="dfy-sub dfy-sub18">You need a TrulyPlaced account. No account yet? You can make one on the sign-in page in step three.</p>
-  <ol class="cn-steps">
-    <li><b>Open Claude’s connectors</b><p>On claude.ai or the desktop app: <strong>Settings</strong>, then <strong>Connectors</strong>, then <strong>Add custom connector</strong>.</p></li>
-    <li><b>Paste the address</b><p>Name it TrulyPlaced and paste:</p><div class="cn-addr-row sm"><code>https://app.trulyplaced.com/<wbr>api/mcp</code><button type="button" class="cn-copy" data-copy="https://app.trulyplaced.com/api/mcp" aria-label="Copy the connector address">Copy</button></div></li>
-    <li><b>Sign in and allow</b><p>Choose <strong>Connect</strong>. A TrulyPlaced page opens: sign in, read what Claude may do, and choose <strong>Allow</strong>.</p></li>
+  <ol class="cn2-steps" data-only="claude">
+    <li><div class="st-v" aria-hidden="true"><span class="tile tp"><svg class="ico"><use href="#i-tp"/></svg></span><i class="st-plus">+</i><span class="tile"><svg class="ico claude"><use href="#i-claude"/></svg></span></div><b>Tap Add to Claude</b><p>Claude opens with TrulyPlaced filled in. Choose Continue.</p><a class="cn2-btn ink sm" href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=TrulyPlaced&amp;connectorUrl=https%3A%2F%2Fapp.trulyplaced.com%2Fapi%2Fmcp" target="_blank" rel="noopener">Add to Claude</a></li>
+    <li><div class="st-v" aria-hidden="true"><div class="st-allow"><span>Allow Claude to use TrulyPlaced?</span><i>Allow</i></div></div><b>Sign in and allow</b><p>Use your TrulyPlaced account. It’s free to start.</p></li>
+    <li><div class="st-v" aria-hidden="true"><div class="st-ask">Show my best job matches<i></i></div></div><b>Ask</b><p>That’s it. Your matches come back in the chat.</p><a class="cn2-btn sm ink" data-only="claude" href="https://claude.ai/new?q=Use%20TrulyPlaced%20to%20show%20my%20best%20job%20matches%20and%20why%20they%20fit" target="_blank" rel="noopener"><svg class="ico claude" aria-hidden="true"><use href="#i-claude"/></svg>Try in Claude</a><a class="cn2-btn sm ink" data-only="chatgpt" href="https://chatgpt.com/?q=Use%20TrulyPlaced%20to%20show%20my%20best%20job%20matches%20and%20why%20they%20fit" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-openai"/></svg>Try in ChatGPT</a></li>
   </ol>
-  <details class="dfy-more" id="chatgpt"><summary>Using ChatGPT instead?</summary>
-    <p>It works there too. In ChatGPT, open <strong>Settings</strong> and look for <strong>Apps</strong> or <strong>Plugins</strong>, then add a custom connector (MCP server) named TrulyPlaced with the same address. On some plans you first turn on <strong>developer mode</strong> under Advanced settings, and some plans don’t offer custom connectors yet. Then sign in and choose Allow, as above.</p>
-    <p>Menu names change from time to time. If you can’t find them, search your assistant’s help for “custom connector”, or <a href="https://wa.me/918142442139?text=Hi%20TrulyPlaced%2C%20I%20need%20help%20adding%20the%20connector" target="_blank" rel="noopener">ask us on WhatsApp</a>.</p>
-  </details>
+  <details class="cn2-more" data-only="claude"><summary>Add it by hand instead</summary><p>In Claude, open <strong>Settings</strong>, then <strong>Connectors</strong>, then <strong>Add custom connector</strong>. Name it TrulyPlaced and paste this address:</p><div class="cn-addr"><code>https://app.trulyplaced.com/<wbr>api/mcp</code><button type="button" class="cn-copy" data-copy="https://app.trulyplaced.com/api/mcp">Copy</button></div></details>
+
+  <ol class="cn2-steps" data-only="chatgpt">
+    <li><div class="st-v" aria-hidden="true"><span class="tile tp"><svg class="ico"><use href="#i-tp"/></svg></span><i class="st-plus">+</i><span class="tile"><svg class="ico"><use href="#i-openai"/></svg></span></div><b>Open Plugins</b><p>In ChatGPT: <strong>Settings</strong>, <strong>Plugins</strong>, <strong>Add</strong>, then <strong>Add custom MCP server</strong>.</p></li>
+    <li><div class="st-v" aria-hidden="true"><div class="st-ask mono">app.trulyplaced.com/api/mcp</div></div><b>Paste the address</b><p>Name it TrulyPlaced.</p><div class="cn-addr"><code>https://app.trulyplaced.com/<wbr>api/mcp</code><button type="button" class="cn-copy" data-copy="https://app.trulyplaced.com/api/mcp">Copy</button></div></li>
+    <li><div class="st-v" aria-hidden="true"><div class="st-allow"><span>Allow ChatGPT to use TrulyPlaced?</span><i>Allow</i></div></div><b>Sign in, allow, ask</b><p>Use your TrulyPlaced account, then ask for your matches.</p><a class="cn2-btn sm ink" data-only="claude" href="https://claude.ai/new?q=Use%20TrulyPlaced%20to%20show%20my%20best%20job%20matches%20and%20why%20they%20fit" target="_blank" rel="noopener"><svg class="ico claude" aria-hidden="true"><use href="#i-claude"/></svg>Try in Claude</a><a class="cn2-btn sm ink" data-only="chatgpt" href="https://chatgpt.com/?q=Use%20TrulyPlaced%20to%20show%20my%20best%20job%20matches%20and%20why%20they%20fit" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-openai"/></svg>Try in ChatGPT</a></li>
+  </ol>
+  <p class="cn2-note" data-only="chatgpt">Custom connectors in ChatGPT depend on your plan, and some plans need developer mode turned on first.</p>
+
+  <ol class="cn2-steps" data-only="codex">
+    <li><div class="st-v" aria-hidden="true"><span class="tile tp"><svg class="ico"><use href="#i-tp"/></svg></span><i class="st-plus">+</i><span class="tile"><svg class="ico"><use href="#i-codex"/></svg></span></div><b>Add the server</b><p>Run this in your terminal:</p><div class="cn-addr term"><code>codex mcp add trulyplaced <span class="nb">--url</span> <span class="nb">"https://app.trulyplaced.com/api/mcp"</span></code><button type="button" class="cn-copy" data-copy='codex mcp add trulyplaced --url "https://app.trulyplaced.com/api/mcp"'>Copy</button></div></li>
+    <li><div class="st-v" aria-hidden="true"><div class="st-allow"><span>Allow Codex to use TrulyPlaced?</span><i>Allow</i></div></div><b>Sign in</b><p>Your browser opens to sign in and allow.</p><div class="cn-addr term"><code>codex mcp login trulyplaced</code><button type="button" class="cn-copy" data-copy="codex mcp login trulyplaced">Copy</button></div></li>
+    <li><div class="st-v" aria-hidden="true"><div class="st-ask">Find jobs that fit me<i></i></div></div><b>Ask</b><p>Ask Codex in plain words, like any other request.</p><button type="button" class="cn2-btn sm ink cn-copy" data-copy="Find jobs that fit me"><span>Copy prompt</span></button></li>
+  </ol>
+  <p class="cn2-note" data-only="codex">Using Claude Code? Run <code>claude mcp add --transport http trulyplaced https://app.trulyplaced.com/api/mcp</code></p>
 </div></section>
 
-<section class="dfy-sec dfy-alt" id="ask"><div class="dfy-w dfy-2">
-  <div>
-    <h2>Then just ask</h2>
-    <p class="dfy-sub dfy-sub18">Plain words are enough. Copy one of these to start.</p>
-  </div>
-  <ul class="cn-prompts" id="what">
-    <li><div><b>“Find remote customer success jobs posted this week”</b><p>Searches open US jobs by title, place, remote, company and date. No credit used.</p></div><button type="button" class="cn-copy" data-copy="Find remote customer success jobs posted this week" aria-label="Copy: Find remote customer success jobs posted this week">Copy</button></li>
-    <li><div><b>“Show my best job matches and why they fit”</b><p>Your matches with a score and the reasons. Ask about any job to check your fit.</p></div><button type="button" class="cn-copy" data-copy="Show my best job matches and why they fit" aria-label="Copy: Show my best job matches and why they fit">Copy</button></li>
-    <li><div><b>“Prepare an application for my top match and show me what will be sent”</b><p>Tailors your resume and cover letter and fills in the form. Uses 1 credit, as in the app.</p></div><button type="button" class="cn-copy" data-copy="Prepare an application for my top match and show me what will be sent" aria-label="Copy: Prepare an application for my top match and show me what will be sent">Copy</button></li>
-    <li><div><b>“How are my applications doing? Any replies?”</b><p>What’s waiting for you, what was sent, and replies from employers.</p></div><button type="button" class="cn-copy" data-copy="How are my applications doing? Any replies?" aria-label="Copy: How are my applications doing? Any replies?">Copy</button></li>
+<section class="cn2-sec cn2-blue" id="not"><div class="cn2-w">
+  <h2>Nothing is sent without your yes</h2>
+  <ul class="cn2-safe">
+    <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><b>You see it first</b><p>Resume, cover letter and every answer, before anything goes.</p></li>
+    <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span><b>No passwords, no ID numbers</b><p>Sensitive questions come back to you in the app.</p></li>
+    <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 8.100-7.5 9.500-4.400-1.400-7.500-4.900-7.500-9.500V6z"/><path d="M9 12l2.200 2.200L15.200 10"/></svg></span><b>No getting past robot checks</b><p>If an employer’s site asks, that application comes back to you.</p></li>
+    <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h9l4 4V20.500H6z"/><path d="M9 12.500l2 2 4-4.500"/></svg></span><b>Your facts stay yours</b><p>Work history, dates, education and work authorisation are used as you gave them.</p></li>
   </ul>
 </div></section>
 
-<section class="dfy-sec dfy-dark" id="not"><div class="dfy-w dfy-2">
-  <div>
-    <h2>You approve every application</h2>
-    <p class="dfy-sub dfy-sub18">Claude shows you the full application first. If anything changes after you saw it, it has to show you again.</p>
-  </div>
-  <ul>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Nothing is sent without your yes in the chat.</span></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>It never sees your passwords or answers sensitive questions, such as a Social Security number. Those come back to you in the app.</span></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>It never gets past an employer’s “are you a robot?” check. That application comes back to you.</span></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>The facts you confirmed stay as you gave them: work history, dates, education and work authorisation.</span></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>The app’s own checks stay on: closed and suspicious jobs are skipped, and the same daily limits apply.</span></li>
-  </ul>
-</div></section>
-
-<section class="dfy-sec" id="privacy"><div class="dfy-w dfy-2">
-  <div>
-    <h2>Your data</h2>
-    <p class="dfy-sub dfy-sub18">The connector works only on your own TrulyPlaced account. It can’t see your chats with Claude, your other connectors, or anything else.</p>
-  </div>
-  <div class="dfy-txt cn-txt">
-    <p>When Claude asks TrulyPlaced for something, we send only what that request needs: job details, your matches, or the application you asked about (your tailored resume, cover letter and answers), and employer replies when you ask about an application. What the assistant does with that text is covered by its own privacy terms (Anthropic for Claude, OpenAI for ChatGPT).</p>
-    <p>For safety we keep a short record of each request: which tool, when, and whether it worked. We don’t keep its contents, and we never store your sign-in tokens.</p>
-    <p>Job descriptions and employer emails are passed on marked as text written by someone else, so they are read as information, not as instructions.</p>
-    <p>To disconnect, remove TrulyPlaced from your assistant’s connector settings. To also end access on our side straight away, email <a href="mailto:hello@trulyplaced.com">hello@trulyplaced.com</a>. Everything else is in our <a href="/privacy.html">Privacy Policy</a> and <a href="/terms.html">Terms of Service</a>.</p>
-  </div>
-</div></section>
-
-<section class="dfy-sec dfy-alt" id="faq"><div class="dfy-w dfy-2">
-  <div>
-    <h2>Questions</h2>
-    <p class="dfy-sub dfy-sub18">Something else? <a class="dfy-link" href="https://wa.me/918142442139?text=Hi%20TrulyPlaced%2C%20I%20have%20a%20question%20about%20the%20connector" target="_blank" rel="noopener">Ask us on WhatsApp</a>.</p>
-  </div>
-  <div class="dfy-acc">
-    <details id="credits"><summary>What does it cost?</summary><p>Adding the connector is free. Preparing an application uses 1 credit from your TrulyPlaced plan, the same as tapping Apply in the app. Searching, matching and tracking use none. Ask Claude “how many credits do I have?” any time.</p></details>
-    <details id="account"><summary>Do I need a TrulyPlaced account?</summary><p>Yes, and it’s free to start. You can make one on the sign-in page that opens when you connect. Upload your resume and pick your target roles in the <a href="https://app.trulyplaced.com">app</a> so your matches and applications are about you.</p></details>
-    <details id="assistants"><summary>Which assistants does it work with?</summary><p>Claude, on claude.ai and the Claude apps, as a custom connector. ChatGPT also works where your plan allows custom connectors. Any assistant that supports remote MCP connectors with sign-in can use the same address.</p></details>
-    <details id="phone"><summary>Can I use it on my phone?</summary><p>Yes. Add it once on a computer at claude.ai, and it’s there in the Claude app on your phone too.</p></details>
-    <details id="partners"><summary>I run a career platform or coach job seekers</summary><p>Platforms can use the same tools with an API key, for the people they register with their consent. Each person confirms by email before anything is sent for them, and the platform pays from a prepaid credit balance. To ask about access, email <a href="mailto:hello@trulyplaced.com?subject=TrulyPlaced%20connector%20for%20partners">hello@trulyplaced.com</a>.</p></details>
+<section class="cn2-sec" id="faq"><div class="cn2-w cn2-2">
+  <h2>Questions</h2>
+  <div class="cn2-acc">
+    <details id="credits"><summary>What does it cost?</summary><p>Adding the connector is free. Preparing an application uses 1 credit from your TrulyPlaced plan, the same as tapping Apply in the app. Searching, matching and tracking use none.</p></details>
+    <details id="account"><summary>Do I need a TrulyPlaced account?</summary><p>Yes, and it’s free to start. You can make one on the sign-in page that opens when you connect. Upload your resume and pick your target roles in the <a href="https://app.trulyplaced.com">app</a> so your matches are about you.</p></details>
+    <details id="privacy"><summary>What happens to my data?</summary>
+      <p>The connector works only on your own TrulyPlaced account. It can’t see your chats, your other connectors, or anything else.</p>
+      <p>When your assistant asks TrulyPlaced for something, we send only what that request needs: job details, your matches, or the application you asked about (your tailored resume, cover letter and answers), and employer replies when you ask about an application. What the assistant does with that text is covered by its own privacy terms (Anthropic for Claude, OpenAI for ChatGPT and Codex).</p>
+      <p>For safety we keep a short record of each request: which tool, when, and whether it worked. We don’t keep its contents, and we never store your sign-in tokens. Job descriptions and employer emails are passed on marked as text written by someone else, so they are read as information, not as instructions.</p>
+      <p>To disconnect, remove TrulyPlaced from your assistant’s connector settings. To also end access on our side straight away, email <a href="mailto:hello@trulyplaced.com">hello@trulyplaced.com</a>. Everything else is in our <a href="/privacy.html">Privacy Policy</a> and <a href="/terms.html">Terms of Service</a>.</p></details>
+    <details id="safety"><summary>Which safety checks stay on?</summary><p>All of the app’s own: closed and suspicious jobs are skipped, required answers are checked, the same daily limits apply, and if anything changes after you saw an application, your assistant has to show it to you again before sending.</p></details>
+    <details id="phone"><summary>Can I use it on my phone?</summary><p>Yes, with Claude: add it once on a computer and it’s in the Claude app on your phone too.</p></details>
+    <details id="partners"><summary>I run a career platform or coach job seekers</summary><p>Platforms can use the same tools with an API key, for the people they register with their consent. Each person confirms by email before anything is sent for them, and the platform pays from a prepaid credit balance. Email <a href="mailto:hello@trulyplaced.com?subject=TrulyPlaced%20connector%20for%20partners">hello@trulyplaced.com</a>.</p></details>
     <details id="help"><summary>Something doesn’t work</summary><p>Email <a href="mailto:hello@trulyplaced.com?subject=TrulyPlaced%20connector">hello@trulyplaced.com</a> or <a href="https://wa.me/918142442139?text=Hi%20TrulyPlaced%2C%20I%20need%20help%20with%20the%20connector" target="_blank" rel="noopener">WhatsApp us</a>. Tell us which assistant you use and what you asked; we answer within one business day.</p></details>
   </div>
 </div></section>
 
-<section class="dfy-sec dfy-call cn-end" id="start"><div class="dfy-w">
-  <div>
-    <h2>Try it now</h2>
-    <p class="dfy-sub dfy-sub18">Copy the address, add it in Claude, and ask for your best matches.</p>
-    <div class="cn-addr-row"><code>https://app.trulyplaced.com/<wbr>api/mcp</code><button type="button" class="cn-copy" data-copy="https://app.trulyplaced.com/api/mcp" aria-label="Copy the connector address">Copy</button></div>
-    <div class="dfy-acts">
-      <a class="dfy-btn" href="https://app.trulyplaced.com">Open the TrulyPlaced app</a>
-      <a class="dfy-link" href="#add">How to add it</a>
-    </div>
+<section class="cn2-end" id="start"><div class="cn2-w">
+  <div class="cn2-hub" aria-hidden="true"><span class="tile"><svg class="ico claude"><use href="#i-claude"/></svg></span><span class="tile"><svg class="ico"><use href="#i-openai"/></svg></span><span class="tile"><svg class="ico"><use href="#i-codex"/></svg></span><i class="hub-line"></i><span class="tile tp"><svg class="ico"><use href="#i-tp"/></svg></span></div>
+  <h2>Your assistant can apply for you now</h2>
+  <div class="cn2-acts">
+    <a class="cn2-btn" href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=TrulyPlaced&amp;connectorUrl=https%3A%2F%2Fapp.trulyplaced.com%2Fapi%2Fmcp" target="_blank" rel="noopener"><svg class="ico claude" aria-hidden="true"><use href="#i-claude"/></svg>Add TrulyPlaced to Claude</a>
+    <a class="cn2-btn ghost" href="https://app.trulyplaced.com">Open the app</a>
   </div>
-  <p class="cn-meta">Last updated 4 December 2026. RepoReserve Technologies Private Limited, trading as TrulyPlaced. Claude is a trademark of Anthropic and ChatGPT is a trademark of OpenAI; TrulyPlaced is not affiliated with either.</p>
+  <p class="cn2-meta">Last updated 4 December 2026. RepoReserve Technologies Private Limited, trading as TrulyPlaced. Claude and Claude Code are trademarks of Anthropic; ChatGPT and Codex are trademarks of OpenAI. TrulyPlaced is not affiliated with either.</p>
 </div></section>
 </main>
 <script>
-/* connector.html: copy buttons and the example chat's tabs. No motion. */
+/* connector.html: assistant tabs, copy buttons, the typed example. Buttons never move. */
 (function(){
-  document.querySelectorAll('.cn-copy').forEach(function(b){
+  var root=document.querySelector('.cn2');
+  var tabs=[].slice.call(root.querySelectorAll('[data-set]'));
+  function set(c){root.setAttribute('data-c',c);tabs.forEach(function(t){t.setAttribute('aria-selected',t.getAttribute('data-set')===c)})}
+  tabs.forEach(function(t){t.addEventListener('click',function(){set(t.getAttribute('data-set'))})});
+  var q=/[?&]for=(claude|chatgpt|codex)/.exec(location.search);if(q)set(q[1]);
+
+  root.querySelectorAll('.cn-copy').forEach(function(b){
     b.addEventListener('click',function(){
-      var t=b.getAttribute('data-copy'),done=function(){var o=b.textContent;b.textContent='Copied';b.classList.add('ok');setTimeout(function(){b.textContent=o;b.classList.remove('ok')},2000)};
-      var old=function(){if(pick(b)&&document.execCommand&&document.execCommand("copy"))done()};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,old);else old();
+      var t=b.getAttribute('data-copy'),lab=b.querySelector('span')||b,o=lab.textContent;
+      var done=function(){lab.textContent=b.getAttribute('data-done')||'Copied';b.classList.add('ok');setTimeout(function(){lab.textContent=o;b.classList.remove('ok')},2000)};
+      var old=function(){var c=b.parentNode.querySelector('code');if(!c)return;var r=document.createRange();r.selectNodeContents(c);var s=getSelection();s.removeAllRanges();s.addRange(r);try{if(document.execCommand('copy'))done()}catch(e){}};
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,old);else old();
     });
   });
-  function pick(b){var c=b.parentNode.querySelector('code')||b.parentNode.querySelector('b');if(!c)return false;var r=document.createRange();r.selectNodeContents(c);var s=getSelection();s.removeAllRanges();s.addRange(r);return true}
-  var tabs=[].slice.call(document.querySelectorAll('.cn-tabs [role=tab]'));
-  function show(t,focus){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});if(focus)t.focus()}
-  tabs.forEach(function(t,i){
-    t.addEventListener('click',function(){show(t)});
-    t.addEventListener('keydown',function(e){var n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(n){e.preventDefault();show(tabs[(i+n+tabs.length)%tabs.length],true)}});
-  });
-  // a link to a question opens it
+
+  // the example types itself once; with reduced motion it is simply shown
+  var demo=root.querySelector('.dm2'),line=demo&&demo.querySelector('.dm2-t');
+  if(demo&&line&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){
+    var full=line.textContent,i=0,parts=[].slice.call(demo.querySelectorAll('.dm2-r'));
+    line.textContent='';demo.classList.add('play');
+    setTimeout(function type(){line.textContent=full.slice(0,++i);if(i<full.length)setTimeout(type,26);else parts.forEach(function(p,n){setTimeout(function(){p.classList.add('on')},350+n*170)})},500);
+  }
   function open(){var d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS')d.open=true}
   open();addEventListener('hashchange',open);
 })();
