@@ -603,7 +603,7 @@ html[data-theme="dark"] #tpBar .cb-name{color:#F5F5F7}
 .prose .cta{height:46px;padding:0 26px;border-radius:999px;font-size:15.5px;margin-right:14px}
 .prose .cta::after{content:none}
 .prose .cta-alt{font-size:14.5px;color:var(--muted);white-space:nowrap}
-@media(max-width:640px){.prose .cta-alt{display:block;margin-top:12px;text-align:center}}
+@media(max-width:640px){.prose .cta-alt{display:block;margin-top:12px;text-align:center;white-space:normal;text-wrap:balance}}
 
 /* compare hub: one card per comparison, the whole card is the link */
 .prose .cmp-grid{display:grid;gap:14px;margin:32px 0 40px}
