@@ -2657,15 +2657,18 @@ html[data-theme="dark"] body #tpBar .mobnav{border-top-color:rgba(255,255,255,.0
   </div>
   <nav class="mobnav" id="mobnav" hidden>
     <a class="mobnav-cta" href="https://app.trulyplaced.com">Find my job matches</a>
-    <a href="#how">How it works</a>
-    <a href="/done-for-you.html">Done-for-you plans &amp; prices</a>
-    <a href="#success">Interview emails</a>
-    <a href="./compare.html">Compare</a>
-    <a href="/blog/">Blog</a>
-    <a href="#faq">FAQ</a>
-    <a href="https://wa.me/918142442139?text=Hi%20TrulyPlaced%2C%20I%27d%20like%20to%20know%20more" target="_blank" rel="noopener">Chat on WhatsApp</a>
-    <a href="https://calendly.com/hello-trulyplaced/career-hunt-2026" target="_blank" rel="noopener">Book a free strategy call</a>
-    <a href="./login.html">Client login</a>
+    <p class="mn-lab">Explore</p>
+    <a class="mn-row" href="#how"><span>How it works</span><svg class="mn-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+    <a class="mn-row" href="/done-for-you.html"><span>Plans &amp; prices</span><svg class="mn-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+    <a class="mn-row" href="#success"><span>Interview emails</span><svg class="mn-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+    <a class="mn-row" href="./compare.html"><span>Compare</span><svg class="mn-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+    <a class="mn-row" href="/blog/"><span>Blog</span><svg class="mn-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+    <a class="mn-row" href="#faq"><span>FAQ</span><svg class="mn-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+    <p class="mn-lab">Talk to us</p>
+    <div class="mn-duo">
+      <a class="mn-tile" href="https://calendly.com/hello-trulyplaced/career-hunt-2026" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span><b>Free call</b><i>Book 30 minutes</i></span></a>
+      <a class="mn-tile mn-wa" href="https://wa.me/918142442139?text=Hi%20TrulyPlaced%2C%20I%27d%20like%20to%20know%20more" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.15-1.35A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.06.8.82-2.98-.2-.31a8.2 8.2 0 1 1 6.92 3.81zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.12.16 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.6.19 1.14.16 1.57.1.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.29z"/></svg><span><b>WhatsApp</b><i>Chat with us</i></span></a>
+    </div>
     <div class="mobnav-theme" role="group" aria-label="Colour theme"><span>Appearance</span><button type="button" data-set-theme="light" aria-pressed="true">Light</button><button type="button" data-set-theme="dark" aria-pressed="false">Dark</button></div>
   </nav>
 </header>
@@ -4375,6 +4378,34 @@ html[data-theme="dark"] .cos-g img,html[data-theme="dark"] .cos-g .wmt img{filte
 .cx-btn.p.emx-btn,.fqh-btn.p,.cx-btn.p.ft3-btn{height:46px!important;padding:0 26px!important;border-radius:999px!important;gap:0!important;
   font:500 15.5px/1 "Inter",ui-sans-serif,system-ui,sans-serif!important;letter-spacing:-.005em!important}
 #tpBar .mobnav .mobnav-cta{border-radius:999px!important;justify-content:center;text-align:center}
+
+/* phone menu: one button, a short list, two contact tiles, appearance. No new motion. */
+.mobnav .mn-lab,.mobnav .mn-ch{display:none}
+@media(max-width:900px){
+  #tpBar .mobnav{padding:14px 20px 16px!important;max-height:calc(100dvh - 60px);overflow-y:auto;overscroll-behavior:contain}
+  #tpBar .mobnav .mobnav-cta{margin:0!important;height:52px;font-size:16px!important}
+  #tpBar .mobnav .mn-lab{display:block;margin:22px 0 4px;font:600 12px/1 "Inter",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8A8F9C}
+  #tpBar .mobnav a.mn-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0;min-height:50px;font-size:17px;font-weight:500;letter-spacing:-.01em;border-bottom:1px solid #EEF0F4}
+  #tpBar .mobnav a.mn-row:last-of-type{border-bottom:1px solid #EEF0F4}
+  #tpBar .mobnav .mn-lab+a.mn-row~a.mn-row:nth-of-type(7){border-bottom:0}
+  #tpBar .mobnav .mn-ch{display:block;width:18px;height:18px;flex:none;color:#B4B8C2}
+  #tpBar .mobnav .mn-duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:8px}
+  #tpBar .mobnav a.mn-tile{display:flex;align-items:center;gap:10px;padding:12px;min-height:60px;border:0;border-radius:14px;background:#F4F5FA}
+  #tpBar .mobnav a.mn-tile svg{width:22px;height:22px;flex:none;color:#0938D5}
+  #tpBar .mobnav a.mn-wa svg{color:#1DA851}
+  #tpBar .mobnav a.mn-tile span{display:block;min-width:0}
+  #tpBar .mobnav a.mn-tile b{display:block;font:600 14px/1.2 "Inter",system-ui,sans-serif;color:var(--ink)}
+  #tpBar .mobnav a.mn-tile i{display:block;margin-top:3px;font:400 12.5px/1.2 "Inter",system-ui,sans-serif;color:#6B7180}
+  #tpBar .mobnav .mobnav-theme{margin-top:16px;padding:14px 0 0!important;border-top:1px solid #EEF0F4}
+  #tpBar .mobnav .mobnav-theme span{font-size:15px;font-weight:500}
+  html[data-theme="dark"] #tpBar .mobnav a.mn-row,html[data-theme="dark"] #tpBar .mobnav a.mn-row:last-of-type{border-bottom-color:rgba(255,255,255,.08)}
+  html[data-theme="dark"] #tpBar .mobnav .mn-ch{color:rgba(255,255,255,.35)}
+  html[data-theme="dark"] #tpBar .mobnav a.mn-tile{background:rgba(255,255,255,.07)}
+  html[data-theme="dark"] #tpBar .mobnav a.mn-tile svg{color:#8FA6FF}
+  html[data-theme="dark"] #tpBar .mobnav a.mn-wa svg{color:#3DDC84}
+  html[data-theme="dark"] #tpBar .mobnav a.mn-tile i{color:#A3A8B8}
+  html[data-theme="dark"] #tpBar .mobnav .mobnav-theme{border-top-color:rgba(255,255,255,.08)}
+}
 .cx-fine a{color:inherit;text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:3px}
 .cx-fine a:hover{opacity:.8}
 @media(max-width:640px){.cx-btn.p.emx-btn,.fqh-btn.p{height:48px!important}}
