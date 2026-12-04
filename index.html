@@ -2182,6 +2182,8 @@ html[data-theme="dark"] .spx .sp-demo{background:rgba(15,20,38,.86)!important;bo
   html.wd-go .cx-h1 .wi{animation:enRise .6s cubic-bezier(.2,.8,.2,1) both}
   html.wd-go .cx-h1 .wm:nth-child(1) .wi{animation-delay:0.55s}html.wd-go .cx-h1 .wm:nth-child(2) .wi{animation-delay:0.62s}html.wd-go .cx-h1 .wm:nth-child(3) .wi{animation-delay:0.69s}html.wd-go .cx-h1 .wm:nth-child(4) .wi{animation-delay:0.76s}html.wd-go .cx-h1 .wm:nth-child(5) .wi{animation-delay:0.83s}
   html.wd-go .cx-l2 .wm:nth-child(1) .wi{animation-delay:0.90s}html.wd-go .cx-l2 .wm:nth-child(2) .wi{animation-delay:0.97s}html.wd-go .cx-l2 .wm:nth-child(3) .wi{animation-delay:1.04s}
+  /* headline test B has 6 words on line 1 (A has 5): the same 0.07s step, so its 6th word rises at 0.90s and the line under it a step later; everything after is unchanged */
+  html.wd-go .cx-h1.hl-b .cx-l1 .wm:nth-child(6) .wi{animation-delay:0.90s}html.wd-go .cx-h1.hl-b .cx-l2 .wm:nth-child(1) .wi{animation-delay:0.97s}html.wd-go .cx-h1.hl-b .cx-l2 .wm:nth-child(2) .wi{animation-delay:1.04s}html.wd-go .cx-h1.hl-b .cx-l2 .wm:nth-child(3) .wi{animation-delay:1.11s}
   html.wd-go .cx-sub{animation:enUp .55s cubic-bezier(.2,.8,.2,1) 1.45s both}
   html.wd-go .cx-cta{animation:enUp .8s cubic-bezier(.2,.8,.2,1) 1.6s both}
   html.wd-go .cx-pl{animation:enUp .7s cubic-bezier(.2,.8,.2,1) 1.8s both}
@@ -2298,6 +2300,7 @@ html[data-theme="dark"] .spx .sp-demo{background:rgba(15,20,38,.86)!important;bo
 @media(max-width:640px){
   .cx .cx-h1,.cx .cx-h1 *{font-size:min(26px,6.6vw)!important}
   .cx-h1 .cx-l1{display:block;white-space:nowrap!important}
+  .cx .cx-h1.hl-b,.cx .cx-h1.hl-b *{font-size:min(26px,6vw)!important} /* headline test B: its first line is longer, so it is a little smaller to fit a 320px phone */
   .cx-h1 .cx-l2{white-space:nowrap}
   .cx-sub{margin:0;font-size:16px;line-height:24px;text-wrap:pretty}
   .cx .cx-cta{margin-top:22px!important;gap:4px!important}
@@ -2681,6 +2684,36 @@ html[data-theme="dark"] body #tpBar .mobnav{border-top-color:rgba(255,255,255,.0
   <div class="cx-in">
     <p class="cx-word" aria-hidden="true">TrulyPlaced</p>
     <h1 class="cx-h1"><span class="cx-l1"><span class="wm"><span class="wi">Job&nbsp;</span></span><span class="wm"><span class="wi">applications,&nbsp;</span></span><span class="wm"><span class="wi">done&nbsp;</span></span><span class="wm"><span class="wi">for&nbsp;</span></span><span class="wm"><span class="wi">you,</span></span></span><span class="cx-l2" id="cxScr" aria-live="off"><span class="wm"><span class="wi">every&nbsp;</span></span><span class="wm"><span class="wi">business&nbsp;</span></span><span class="wm"><span class="wi">day.</span></span></span></h1>
+<script>
+/* Headline test "headline-1" (split-run, started 4 Dec 2026). Half of visitors see A (the headline above), half see B.
+   Each browser keeps its headline (localStorage tp_hl1). Crawlers always get A, so search results don't change.
+   ?hl=a or ?hl=b forces one for checking (not saved, not counted). Counts go to site_ab_events
+   (sql/supabase-headline-test.sql): one 'view' per browser, and at most one start_free / book_call / whatsapp click.
+   No ids, names or emails are sent. Browsers with Global Privacy Control on see a headline but are not counted. */
+(function(){
+  var T='headline-1',K='tp_hl1',v='a',count=true,q=/[?&]hl=([ab])/.exec(location.search);
+  if(/bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit/i.test(navigator.userAgent))count=false;
+  else if(q){v=q[1];count=false}
+  else{try{v=localStorage.getItem(K);if(v!=='a'&&v!=='b'){v=Math.random()<.5?'a':'b';localStorage.setItem(K,v)}}catch(e){v='a';count=false}}
+  if(navigator.globalPrivacyControl)count=false;
+  window.TP_HL=v;
+  if(v==='b'){var l1=document.querySelector('.cx-h1 .cx-l1');
+    if(l1)l1.parentNode.classList.add('hl-b');
+    if(l1)l1.innerHTML='<span class="wm"><span class="wi">Get&nbsp;</span></span><span class="wm"><span class="wi">interviews.&nbsp;</span></span><span class="wm"><span class="wi">We&nbsp;</span></span><span class="wm"><span class="wi">apply&nbsp;</span></span><span class="wm"><span class="wi">for&nbsp;</span></span><span class="wm"><span class="wi">you,</span></span>'}
+  if(!count||!window.fetch)return;
+  // a view is marked as counted only once the database has stored it (nothing is lost if it is ever down);
+  // a click is marked at once, because the page is usually leaving before the answer comes back
+  function once(ev){var k=K+'_'+ev;try{if(localStorage.getItem(k))return;if(ev!=='view')localStorage.setItem(k,'1')}catch(e){return}
+    try{fetch('https://yubgrhxdhofnynfocpef.supabase.co/rest/v1/site_ab_events',{method:'POST',keepalive:true,
+      headers:{'apikey':'sb_publishable_1CHFJ4-tBN42ThTgDqgvpg_xcVjzpg5','Content-Type':'application/json','Prefer':'return=minimal'},
+      body:JSON.stringify({test:T,variant:v,event:ev})}).then(function(r){if(r.ok&&ev==='view')try{localStorage.setItem(k,'1')}catch(e){}}).catch(function(){})}catch(e){}}
+  once('view');
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.href;
+    if(h.indexOf('https://app.trulyplaced.com')===0)once('start_free');
+    else if(h.indexOf('calendly.com/')>-1)once('book_call');
+    else if(h.indexOf('wa.me/')>-1)once('whatsapp')},true);
+})();
+</script>
     <p class="cx-sub">Applying everywhere and hearing nothing back? Upload your resume and see the jobs that fit you.</p>
     <div class="cx-cta">
       <a class="cx-btn s cta-shine" href="https://app.trulyplaced.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg><span class="lb-d">Start free in the app</span><span class="lb-m">Start free in the app<svg class="lb-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
@@ -3552,7 +3585,9 @@ html[data-theme="dark"] body #tpBar .mobnav{border-top-color:rgba(255,255,255,.0
   }
   var el=document.getElementById('cxScr');if(!el)return;
   // each ending completes "Job applications, done for you \u2026" as one sentence
-  var PH=['every business day.','by a real specialist.','tailored to every role.','while you sleep.','and tracked in your app.'];
+  var PH=window.TP_HL==='b'
+    ?['every business day.','tailored to every role.','while you sleep.','and tracked in your app.'] // headline B: "We apply for you, by a real specialist" reads oddly
+    :['every business day.','by a real specialist.','tailored to every role.','while you sleep.','and tracked in your app.'];
   setTimeout(function(){el.classList.add('ul')},450); // the underline draws in once the page settles
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   // Timed after conductor.build's headline, then made quicker (owner review, 2026-11-19: a visitor caught it mid-swap,
