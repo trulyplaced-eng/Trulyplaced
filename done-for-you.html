@@ -257,6 +257,40 @@ html[data-theme="dark"] .dfy-st.sent{background:#1a2a66;color:#b9c8ff}html[data-
   .dfy-nums .dfy-w{gap:28px 20px}
   .dfy-nums span{font-size:14.5px}
 }
+
+/* ===== lighter version (4 Dec, later): a short line first, the detail one tap away ===== */
+.dfy-sub0{margin-top:0!important}.dfy-sub18{margin-top:18px}
+.dfy-tl{grid-template-columns:repeat(4,minmax(0,1fr))}
+.dfy-acc{display:grid;gap:10px}
+.dfy-acc details,.dfy-more{background:var(--bg-alt);border-radius:18px}
+.dfy-alt .dfy-more{background:var(--card)}
+.dfy summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;font:600 19px/1.3 "Geist",system-ui,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.dfy summary::-webkit-details-marker{display:none}
+.dfy summary::after{content:"+";flex:none;font:400 26px/1 "Inter",system-ui,sans-serif;color:var(--blue)}
+.dfy details[open]>summary::after{content:"–"}
+.dfy summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:18px}
+.dfy details>p{padding:0 22px 22px;color:var(--t2);max-width:60em}
+.dfy details>p a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.dfy-more{margin-top:16px}
+.dfy-more summary{font-size:17px;padding:18px 22px}
+.dfy-bar{display:none}
+@media(max-width:1000px){.dfy-tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+  .dfy-tl{grid-template-columns:minmax(0,1fr)}
+  .dfy-sec{padding:56px 0}
+  .dfy summary{font-size:17.5px;padding:18px 18px}
+  .dfy details>p{padding:0 18px 18px}
+  .dfy-fit li,.dfy-dark ul{font-size:17px}
+  /* the next step, always one tap away */
+  .dfy-bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg)}
+  .dfy-bar .dfy-btn{height:50px}
+  .dfy-call{padding-bottom:40px}
+  .dfy~footer{padding-bottom:76px}
+}
+
+.dfy-bar[hidden]{display:none}
+.dfy-rc .dfy-tot dt{white-space:nowrap}
+.dfy-call h2{margin-bottom:10px}
 </style>
 </head>
 <body class="doc-page">
@@ -292,7 +326,7 @@ html[data-theme="dark"] .dfy-st.sent{background:#1a2a66;color:#b9c8ff}html[data-
 <section class="dfy-hero"><div class="dfy-w">
   <div>
     <h1>We apply to jobs for you.</h1>
-    <p class="dfy-sub">5 to 30 tailored applications every business day, by a real career specialist. One payment from $399. Cancel any time and the applications we haven't sent are refunded.</p>
+    <p class="dfy-sub">5 to 30 tailored applications every business day, by a real career specialist. One payment, from $399.</p>
     <div class="dfy-acts">
       <a class="dfy-btn" href="https://calendly.com/hello-trulyplaced/career-hunt-2026" target="_blank" rel="noopener">Book my free strategy call</a>
       <small>30 minutes, free, no commitment</small>
@@ -301,55 +335,51 @@ html[data-theme="dark"] .dfy-st.sent{background:#1a2a66;color:#b9c8ff}html[data-
   <div class="dfy-trk" data-ui aria-label="An example of the tracker a client sees">
     <div class="dfy-trk-h"><b>Your tracker</b><span>Example</span></div>
     <ul>
-      <li><div><b>Senior Data Analyst</b><span>Pegasystems · tailored resume sent</span></div><i class="dfy-st int">Interview</i></li>
-      <li><div><b>Analytics Engineer</b><span>Workiva · tailored resume sent</span></div><i class="dfy-st sent">Sent today</i></li>
-      <li><div><b>Data Analyst</b><span>Fairmont Retail · tailored resume sent</span></div><i class="dfy-st sent">Sent today</i></li>
-      <li><div><b>Data Analyst</b><span>Harborline Data · posted 2 days ago</span></div><i class="dfy-st">Being prepared</i></li>
+      <li><div><b>Senior Data Analyst</b><span>Pegasystems</span></div><i class="dfy-st int">Interview</i></li>
+      <li><div><b>Analytics Engineer</b><span>Workiva</span></div><i class="dfy-st sent">Sent today</i></li>
+      <li><div><b>Data Analyst</b><span>Fairmont Retail</span></div><i class="dfy-st sent">Sent today</i></li>
     </ul>
-    <p class="dfy-trk-f">Every application appears here with its status and the exact resume that was sent.</p>
   </div>
 </div></section>
 
 <section class="dfy-nums" aria-label="The service in numbers"><div class="dfy-w">
-  <div><b>$399</b><span>one payment, all in, for 250 applications</span></div>
+  <div><b>$399</b><span>one payment for 250 applications</span></div>
   <div><b>5–30</b><span>applications every business day</span></div>
   <div><b>1–4 days</b><span>since each job was posted</span></div>
-  <div><b>24 h</b><span>from your onboarding call to your new resume</span></div>
+  <div><b>24 h</b><span>from onboarding call to new resume</span></div>
 </div></section>
 
 <section class="dfy-sec" id="included"><div class="dfy-w dfy-2">
   <div>
     <h2>What you get</h2>
-    <p class="dfy-sub">Tell us the roles you want. The rest is ours: you approve your resume before anything is sent.</p>
+    <p class="dfy-sub">You tell us the roles you want. We do the rest.</p>
   </div>
-  <ul class="dfy-get">
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Your resume, rebuilt</b><p>A career specialist rewrites it as a one-page resume that reads well to a person and parses cleanly for the software that screens it first. We change the wording, never the facts: your roles, dates, numbers and skills stay exactly as you gave them.</p></div></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>The right roles, found early</b><p>Openings from employers' own hiring pages (Greenhouse, Lever, Ashby, Workable, Workday and others), posted in the last 1 to 4 days and filtered to your salary, location and visa needs. Each posting is checked for scams, seniority and sponsorship before anything is sent.</p></div></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>A tailored resume for every application</b><p>Your resume is matched to each job description before it goes out.</p></div></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Every form filled in and submitted for you</b><p>5 to 30 applications every business day, including the long employer portals like Workday.</p></div></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Everything visible</b><p>Every application lands in your tracker with its status and the exact resume and cover letter that was sent. Employer replies and interview invites arrive in your TrulyPlaced inbox, and you get an alert.</p></div></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Adjusted as results come in</b><p>Your specialist watches where the callbacks come from, then rewrites and re-targets the next batch.</p></div></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>WhatsApp support, 24/7, and the app included</b><p>You also get the <a href="https://app.trulyplaced.com">TrulyPlaced Autopilot app</a>, so you can send extra applications yourself whenever you like.</p></div></li>
-  </ul>
+  <div class="dfy-acc">
+    <details><summary>Your resume, rebuilt by a specialist</summary><p>One page that reads well to a person and passes the screening software. We change the wording, never the facts: your roles, dates, numbers and skills stay exactly as you gave them.</p></details>
+    <details><summary>Fresh roles that fit you</summary><p>From employers' own hiring pages (Greenhouse, Lever, Ashby, Workable, Workday and others), posted in the last 1 to 4 days and filtered to your salary, location and visa needs. Each posting is checked for scams, seniority and sponsorship.</p></details>
+    <details><summary>A tailored resume for every application</summary><p>Your resume is matched to each job description before it goes out.</p></details>
+    <details><summary>Every form filled in and submitted</summary><p>5 to 30 applications every business day, including the long employer portals like Workday.</p></details>
+    <details><summary>Everything visible in your tracker</summary><p>Each application shows its status and the exact resume and cover letter that was sent. Employer replies and interview invites arrive in your TrulyPlaced inbox, and you get an alert.</p></details>
+    <details><summary>A plan that adjusts to results</summary><p>Your specialist watches where the callbacks come from, then rewrites and re-targets the next batch.</p></details>
+    <details><summary>WhatsApp support, 24/7, and the app included</summary><p>You also get the <a href="https://app.trulyplaced.com">TrulyPlaced Autopilot app</a>. Applications you send yourself there are extra and don't use your plan.</p></details>
+  </div>
 </div></section>
 
 <section class="dfy-sec dfy-alt" id="timeline"><div class="dfy-w">
   <h2>What happens after you pay</h2>
   <ol class="dfy-tl">
-    <li><span class="when">Within 12 to 24 hours</span><b>We contact you to get started</b></li>
-    <li><span class="when">The same day</span><b>Onboarding call and intake form</b></li>
-    <li><span class="when">Within 24 hours of that call</span><b>Your rewritten resume, for you to approve</b></li>
-    <li><span class="when">The day after you approve</span><b>Applications begin</b></li>
-    <li><span class="when">Every business day</span><b>5 to 30 applications by our team</b></li>
-    <li><span class="when">All the time</span><b>Progress in your tracker and on WhatsApp</b></li>
+    <li><span class="when">Within 12 to 24 hours</span><b>We contact you and hold your onboarding call</b></li>
+    <li><span class="when">24 hours after that call</span><b>Your new resume arrives</b></li>
+    <li><span class="when">When you're happy</span><b>You approve it. Nothing is sent before.</b></li>
+    <li><span class="when">The next day</span><b>Applications start: 5 to 30 every business day</b></li>
   </ol>
-  <p class="dfy-note">Nothing is sent to an employer until you have approved your resume. The daily number depends on how many suitable roles are open for your profile that day. If good roles are scarce in a given week, we send fewer that week; we never fill the count with jobs that don't suit you. Business days are Monday to Friday, excluding public holidays.</p>
+  <details class="dfy-more"><summary>How the daily number works</summary><p>It depends on how many suitable roles are open for your profile that day. If good roles are scarce in a given week, we send fewer; we never fill the count with jobs that don't suit you. Business days are Monday to Friday, excluding public holidays.</p></details>
 </div></section>
 
 <section class="dfy-sec" id="prices"><div class="dfy-w">
   <div class="dfy-2">
     <h2>Plans and prices</h2>
-    <p class="dfy-sub" style="margin-top:0">One payment in US dollars for a fixed number of applications. No subscription, no automatic renewal, no hidden fee. Every plan has a one-time US$100 Platform &amp; onboarding fee, which covers setting up your account and portal, your intake and your rewritten resume. The prices below include it.</p>
+    <p class="dfy-sub dfy-sub0">One payment. No subscription, no renewal. Prices include the one-time $100 onboarding fee.</p>
   </div>
   <div class="dfy-plans">
     <article class="dfy-plan">
@@ -362,7 +392,7 @@ html[data-theme="dark"] .dfy-st.sent{background:#1a2a66;color:#b9c8ff}html[data-
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Hand-crafted, FAANG-style resume</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Jobs posted in the last 1 to 4 days</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Resume tailored for every application</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Application tracking portal and 24/7 WhatsApp support</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Tracking portal and 24/7 WhatsApp support</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Autopilot app included</li>
       </ul>
     </article>
@@ -393,18 +423,15 @@ html[data-theme="dark"] .dfy-st.sent{background:#1a2a66;color:#b9c8ff}html[data-
       </ul>
     </article>
   </div>
-  <div class="dfy-both">
-    <h3>Our team and the app, together</h3>
-    <p>Applications our team sends count toward your plan. Anything you send yourself through the Autopilot app is extra and doesn't use your plan. Both show up in the same tracker, marked by who sent them. The per-application figure is the plan price divided by its applications; it is also the rate we use for refunds.</p>
-  </div>
+  <details class="dfy-more"><summary>What the $100 onboarding fee covers</summary><p>Setting up your account and portal, your intake and your rewritten resume. It is charged once, on top of the plan price, and the totals above already include it.</p></details>
 </div></section>
 
 <section class="dfy-sec dfy-alt" id="cancel"><div class="dfy-w dfy-2 dfy-2r">
   <div>
     <h2>Cancel any time. Pay only for the work done.</h2>
     <div class="dfy-txt">
-      <p>Email <a href="mailto:hello@trulyplaced.com">hello@trulyplaced.com</a> from your account's address. You don't need to give a reason and there is no cancellation fee. We stop at the end of that business day, confirm in writing and send you a record of every application made for you.</p>
-      <p>The unused part of your plan is refunded at its per-application rate. The $100 onboarding fee is not refunded once your account is active, and applications already submitted can't be recalled. If we can't start your plan within 10 business days of payment, you get everything back, fee included. The full rules are in our <a href="/refunds.html">Cancellation &amp; Refund Policy</a>.</p>
+      <p>Email us to cancel; no reason needed, no cancellation fee. Applications we haven't sent are refunded at your plan's per-application rate. The $100 onboarding fee is kept once your account is active.</p>
+      <p><a href="/refunds.html">Read the full refund policy</a></p>
     </div>
   </div>
   <div class="dfy-rc">
@@ -413,7 +440,7 @@ html[data-theme="dark"] .dfy-st.sent{background:#1a2a66;color:#b9c8ff}html[data-
       <div><dt>You paid ($699 plan + $100 fee)</dt><dd>$799.00</dd></div>
       <div><dt>Rate per application ($699 ÷ 1,000)</dt><dd>$0.699</dd></div>
       <div><dt>Applications not yet sent</dt><dd>750</dd></div>
-      <div class="dfy-tot"><dt>Refunded to you</dt><dd>$524.25</dd></div>
+      <div class="dfy-tot"><dt>Your refund</dt><dd>$524.25</dd></div>
     </dl>
   </div>
 </div></section>
@@ -422,17 +449,17 @@ html[data-theme="dark"] .dfy-st.sent{background:#1a2a66;color:#b9c8ff}html[data-
   <div class="yes">
     <h2>Who it's for</h2>
     <ul>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>You're looking for work in the United States, the United Kingdom, Canada or Australia.</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>You know the roles you want, but applying properly eats your evenings, and you'd rather spend that time preparing for interviews.</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>You want a professionally rebuilt resume and a steady, well-targeted volume of applications, every one of which you can see.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>You're job hunting in the US, UK, Canada or Australia.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Applying properly eats your evenings.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>You want to see every application that goes out.</span></li>
     </ul>
   </div>
   <div class="no" id="not-for">
     <h2>Who it isn't for</h2>
     <ul>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span><b>You want to pick and send every application yourself.</b> The <a href="https://app.trulyplaced.com">Autopilot app</a> suits you better: it's free to start and from $19.99/month.</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span><b>You want a guaranteed interview or job.</b> Nobody can honestly promise that, and we don't.</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span><b>You want your experience made to look bigger than it is.</b> We reword, we never invent, and we end plans where a client asks us to misrepresent their credentials.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span><b>You want to send every application yourself.</b> Use the <a href="https://app.trulyplaced.com">app</a>: free to start, from $19.99/month.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span><b>You want a guaranteed job.</b> Nobody can honestly promise that.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span><b>You want your experience exaggerated.</b> We reword, we never invent.</span></li>
     </ul>
   </div>
 </div></section>
@@ -440,37 +467,42 @@ html[data-theme="dark"] .dfy-st.sent{background:#1a2a66;color:#b9c8ff}html[data-
 <section class="dfy-sec dfy-dark" id="promise"><div class="dfy-w dfy-2">
   <div>
     <h2>What we don't promise</h2>
-    <p class="dfy-sub">We would rather you hear this from us before you pay.</p>
+    <p class="dfy-sub">Better you hear it from us before you pay.</p>
   </div>
   <div>
     <ul>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg>We don't guarantee interviews, job offers or employment.</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg>We don't guarantee a particular salary, employer, role, start date or visa sponsorship.</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg>We are not immigration advisers. Questions about your H-1B status or a transfer belong with an immigration attorney.</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg>Interviews, job offers or employment</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg>A particular salary, employer or visa sponsorship</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg>Immigration advice: that belongs with an attorney</li>
     </ul>
-    <p class="buy">What you buy is the work: a professionally prepared resume, roles chosen to suit you, and a steady volume of well-targeted applications, submitted and recorded for you. Hiring decisions depend on the market, your experience, your interviews and the employer.</p>
+    <p class="buy">What you buy is the work: a rebuilt resume and a steady volume of well-targeted applications, sent and recorded for you.</p>
   </div>
 </div></section>
 
 <section class="dfy-sec dfy-call" id="call"><div class="dfy-w">
   <div>
-    <h2>What happens on the free strategy call</h2>
-    <p class="dfy-sub" style="margin-top:18px">A 30-minute call with our team, free and with no commitment. You don't pay anything on the call. If you decide to go ahead, we send you a payment link afterwards.</p>
+    <h2>Start with a free call</h2>
+    <p class="dfy-sub dfy-sub18">30 minutes with our team. You pay nothing on the call.</p>
     <div class="dfy-acts">
       <a class="dfy-btn" href="https://calendly.com/hello-trulyplaced/career-hunt-2026" target="_blank" rel="noopener">Book my free strategy call</a>
-      <a class="dfy-link" href="https://wa.me/918142442139?text=Hi%20TrulyPlaced%2C%20I%27d%20like%20to%20know%20more" target="_blank" rel="noopener">Questions first? Chat on WhatsApp</a>
+      <a class="dfy-link" href="https://wa.me/918142442139?text=Hi%20TrulyPlaced%2C%20I%27d%20like%20to%20know%20more" target="_blank" rel="noopener">Or chat on WhatsApp</a>
     </div>
-    <p class="dfy-see">See also: <a href="/terms.html">Terms of service</a>, the <a href="/refunds.html">Cancellation &amp; Refund Policy</a> and <a href="/#success">real interview emails from clients</a>.</p>
   </div>
   <ol>
-    <li>We look at your resume and the roles you're aiming for.</li>
-    <li>We tell you honestly whether the team service is worth it for you, or whether the free app is enough.</li>
-    <li>We walk you through the plans and the refund rules.</li>
-    <li>We answer your questions.</li>
+    <li>We look at your resume and the roles you want.</li>
+    <li>We tell you honestly whether the team service or the free app fits you.</li>
+    <li>We explain the plans and refunds, and answer your questions.</li>
   </ol>
 </div></section>
 
+<div class="dfy-bar" id="dfyBar"><a class="dfy-btn" href="https://calendly.com/hello-trulyplaced/career-hunt-2026" target="_blank" rel="noopener">Book my free strategy call</a></div>
 </main>
+<script>
+/* The phone booking bar steps aside while another booking button is on screen. No motion. */
+(function(){var bar=document.getElementById('dfyBar');if(!bar||!('IntersectionObserver' in window))return;
+var seen=new Set();var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)seen.add(e.target);else seen.delete(e.target)});bar.hidden=seen.size>0});
+document.querySelectorAll('.dfy-acts .dfy-btn').forEach(function(b){io.observe(b)});})();
+</script>
 <footer id="team" class="ft ft3">
   <canvas class="ft3-bg" aria-hidden="true"></canvas>
   <div class="ft-in">
