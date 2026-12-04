@@ -228,7 +228,16 @@ body{background:#fff}
 .xb{width:36px;border:0;background:none;display:grid;place-items:center;color:var(--muted);cursor:pointer}
 .xb:hover{background:rgba(0,0,0,.05);color:#b91c1c}
 .xb svg{width:16px;height:16px}
-.picks.common{margin-top:12px}
+/* common questions: a tidy list (two columns on computers, one on phones), each row a full-width tap target whose text wraps inside it */
+.cq{margin-top:18px}
+.cq:has(.picks:empty){display:none}
+.cqh{font-size:var(--fs-12);font-weight:600;color:var(--muted);margin:0 0 2px}
+.picks.common{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;row-gap:0;margin:0}
+.picks.common button{height:auto;min-height:44px;width:100%;padding:10px 4px;gap:10px;border:0;border-bottom:1px solid var(--line);border-radius:0;
+  background:none;justify-content:flex-start;text-align:left;white-space:normal;font-size:var(--fs-14);line-height:1.35;color:var(--g-900)}
+.picks.common button svg{flex:none;width:16px;height:16px;color:var(--blue)}
+.picks.common button:hover{border-style:solid;border-color:var(--line);background:var(--g-50)}
+@media (max-width:760px){ .picks.common{grid-template-columns:minmax(0,1fr)} }
 .savebar{position:sticky;bottom:16px;z-index:10;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.96);
   border:1px solid var(--edge);}
 .savebar span{flex:1;color:var(--muted)}
@@ -852,7 +861,7 @@ function qaRow(a){
 function readQA(){ return $$('#pfQA .qa').map(function(r){ return {q:$('[data-qa=q]', r).value.trim(), a:$('[data-qa=a]', r).value.trim()}; }).filter(function(x){ return x.q || x.a; }); }
 function commonHTML(){
   var have = $('#pfQA') ? readQA() : (CL.answers || []);
-  return TP.COMMON_Q.filter(function(x){ return !have.some(function(a){ return a.q === x; }); }).map(function(x){ return '<button type="button" data-act="qacommon" data-q="' + esc(x) + '">+ ' + esc(x) + '</button>'; }).join('');
+  return TP.COMMON_Q.filter(function(x){ return !have.some(function(a){ return a.q === x; }); }).map(function(x){ return '<button type="button" data-act="qacommon" data-q="' + esc(x) + '">' + I.plus + '<span>' + esc(x) + '</span></button>'; }).join('');
 }
 function vProfile(){
   document.title = 'Profile | TrulyPlaced';
@@ -873,7 +882,7 @@ function vProfile(){
     '<section class="panel"><h3>Standard answers</h3><p class="hint">Companies ask these on most applications, and your team uses your answers on every form. Tap a question to add it, or type your own — the usual answers come up as you fill them in. Answers are suggested from your profile, so check each says what you mean.</p>' +
       '<div id="pfQA">' + ans.map(qaRow).join('') + '</div>' +
       '<div class="row" style="margin-top:10px"><button class="btn sm" type="button" data-act="qaadd">' + I.plus + 'Add a question</button></div>' +
-      '<div class="picks common" id="pfCommon">' + commonHTML() + '</div></section>' +
+      '<div class="cq"><div class="cqh">Common questions · tap to add</div><div class="picks common" id="pfCommon">' + commonHTML() + '</div></div></section>' +
     '<div class="savebar"><span id="pfMsg"></span><button class="btn pri" type="button" data-act="pfsave" id="pfSave">Save changes</button></div></div>';
   V.querySelector('.pfwrap').addEventListener('input', function(e){
     pfMark();
