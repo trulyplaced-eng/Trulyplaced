@@ -2660,6 +2660,7 @@ html[data-theme="dark"] body #tpBar .mobnav{border-top-color:rgba(255,255,255,.0
     <p class="mn-lab">Explore</p>
     <a class="mn-row" href="#how"><span>How it works</span><svg class="mn-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
     <a class="mn-row" href="/done-for-you.html"><span>Plans &amp; prices</span><svg class="mn-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+    <a class="mn-row" href="/connector.html"><span>Use in Claude</span><svg class="mn-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
     <a class="mn-row" href="#success"><span>Interview emails</span><svg class="mn-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
     <a class="mn-row" href="./compare.html"><span>Compare</span><svg class="mn-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
     <a class="mn-row" href="/blog/"><span>Blog</span><svg class="mn-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
@@ -2725,6 +2726,7 @@ html[data-theme="dark"] body #tpBar .mobnav{border-top-color:rgba(255,255,255,.0
       <a class="cx-btn p cta-lift" href="https://calendly.com/hello-trulyplaced/career-hunt-2026" target="_blank" rel="noopener">Book my free strategy call<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <span class="cx-fine">Free to start · App from $19.99/month · Team from $399 · Free 30-minute call</span>
       <span class="cx-free">App from $19.99/month · Team from $399</span>
+      <a class="cx-ai" href="/connector.html">Now works inside Claude and ChatGPT<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
     <div class="cx-pl" aria-label="Platforms we apply on"><p>We apply on the platforms employers use</p><ul><li>Greenhouse</li><li>Workday</li><li>Ashby</li><li>Workable</li><li>Rippling</li><li>BambooHR</li><li>Breezy</li><li>Gem</li><li>JazzHR</li><li>Dover</li><li>Jobvite</li></ul></div>
     <p class="cx-proof"><img src="img/co/google.png" alt="" width="20" height="20"><span><i>“Next step: Interview for Google.”</i><small>From a TrulyPlaced client’s inbox, Aug 21</small></span></p>
@@ -2961,6 +2963,107 @@ html[data-theme="dark"] body #tpBar .mobnav{border-top-color:rgba(255,255,255,.0
 </section>
 
 <!-- ================= YOUR TEAM, LIVE (presence section) ================= -->
+<!-- ================= IN CLAUDE (4 Dec 2026): the connector, one section. No images, no motion. ================= -->
+<style>
+.cx-ai{display:inline-flex;align-items:center;gap:6px;flex-basis:100%;width:fit-content;max-width:fit-content;margin:2px 0 0 4px;font:500 14px/20px "Inter",system-ui,sans-serif;color:rgba(255,255,255,.92);text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);text-underline-offset:4px;text-shadow:0 1px 8px rgba(10,30,70,.35)}
+.cx-ai svg{width:15px;height:15px;flex:none}
+html:not([data-theme="dark"]) .cx.prism .cx-ai{color:#0938D5;text-decoration-color:rgba(9,56,213,.35);text-shadow:none}
+.cx-ai:focus-visible{outline:2px solid #0938D5;outline-offset:3px;border-radius:4px}
+.aiq{background:#fff;padding:128px 32px 0}
+.aiq-in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:64px;align-items:center}
+.aiq-h{margin:0;font:500 40px/46px "Geist",system-ui,sans-serif;letter-spacing:-.034em;color:#0A0A0B;text-wrap:balance}
+.aiq-p{margin:18px 0 0;max-width:30em;font:400 18px/28px "Inter",system-ui,sans-serif;color:#3F3F46}
+.aiq-l{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:8px}
+.aiq-l li{background:#F4F4F5;border-radius:14px;padding:14px 18px}
+.aiq-l b{display:block;font:600 16px/22px "Inter",system-ui,sans-serif;letter-spacing:-.01em;color:#0A0A0B}
+.aiq-l span{display:block;margin-top:2px;font:400 15px/22px "Inter",system-ui,sans-serif;color:#52525B}
+.aiq-acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:28px}
+.aiq-btn{display:inline-flex;align-items:center;gap:8px;height:50px;padding:0 24px;border-radius:999px;background:#0A0A0B;color:#fff;font:600 16px/1 "Inter",system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.aiq-btn svg{width:17px;height:17px}
+.aiq-btn:hover{background:#0938D5}
+.aiq-btn:focus-visible{outline:3px solid #0938D5;outline-offset:3px}
+.aiq-acts small{font:400 14.5px/20px "Inter",system-ui,sans-serif;color:#52525B}
+/* the example chat, on a field of brand blue */
+.aiq-art{background:#0938D5;border-radius:24px;padding:40px 36px}
+.aiq-win{background:#fff;border-radius:18px;padding:22px 20px 18px;font:400 15px/22px "Inter",system-ui,sans-serif;color:#0A0A0B}
+.aiq-u{margin:0 0 14px auto;width:fit-content;max-width:82%;background:#F4F4F5;border-radius:18px 18px 6px 18px;padding:10px 15px}
+.aiq-tool{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:500 13px/18px "Inter",system-ui,sans-serif;color:#71717A}
+.aiq-tool svg{width:18px;height:18px;flex:none}
+.aiq-a{margin:0}
+.aiq-jobs{list-style:none;margin:12px 0 14px;padding:0;display:grid;gap:6px}
+.aiq-jobs li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:12px;background:#F4F4F5;border-radius:12px;padding:9px 12px}
+.aiq-jobs img{width:30px;height:30px;border-radius:8px;background:#fff;object-fit:contain}
+.aiq-jobs b{display:block;font-weight:600;font-size:14.5px;line-height:20px}
+.aiq-jobs small{display:block;font-size:13px;line-height:18px;color:#71717A}
+.aiq-jobs em{font:600 13px/1 "Inter",system-ui,sans-serif;font-style:normal;color:#0938D5;background:#E6ECFF;border-radius:99px;padding:6px 9px}
+.aiq-u2{margin:14px 0 0 auto}
+.aiq-cmp{display:flex;align-items:center;justify-content:space-between;margin-top:16px;background:#F4F4F5;border-radius:14px;padding:10px 10px 10px 16px;font-size:14.5px;color:#A1A1AA}
+.aiq-cmp i{width:30px;height:30px;border-radius:99px;background:#0A0A0B;display:grid;place-items:center}
+.aiq-cmp svg{width:15px;height:15px;color:#fff}
+.aiq-cap{margin:16px 2px 0;font:400 14px/20px "Inter",system-ui,sans-serif;color:#DCE4FF}
+html[data-theme="dark"] .aiq{background:var(--bg)}
+html[data-theme="dark"] .aiq-h,html[data-theme="dark"] .aiq-l b{color:#F5F5F7}
+html[data-theme="dark"] .aiq-p{color:#C7C7CC}
+html[data-theme="dark"] .aiq-l li{background:rgba(255,255,255,.06)}
+html[data-theme="dark"] .aiq-l span,html[data-theme="dark"] .aiq-acts small{color:#A1A1AA}
+html[data-theme="dark"] .aiq-btn{background:#F5F5F7;color:#0A0A0B}
+html[data-theme="dark"] .aiq-btn:hover{background:#DCE4FF}
+html[data-theme="dark"] .aiq-art{background:#1d3fd0}
+html[data-theme="dark"] .aiq-win{background:#111526;color:#F5F5F7}
+html[data-theme="dark"] .aiq-u,html[data-theme="dark"] .aiq-jobs li,html[data-theme="dark"] .aiq-cmp{background:rgba(255,255,255,.07)}
+html[data-theme="dark"] .aiq-jobs em{background:#1a2a66;color:#b9c8ff}
+html[data-theme="dark"] .aiq-cmp i{background:#F5F5F7}
+html[data-theme="dark"] .aiq-cmp svg{color:#0A0A0B}
+@media(max-width:900px){.aiq-in{grid-template-columns:minmax(0,1fr);gap:40px}}
+@media(max-width:640px){
+  main#top>.aiq{order:4}
+  .cx-ai{align-self:center;margin:12px auto 0!important;font-size:14px;font-weight:500}
+  html .cx .cx-ai,html:not([data-theme="dark"]) .cx.prism .cx-ai{color:#fff;text-decoration-color:rgba(255,255,255,.6);text-shadow:0 1px 10px rgba(0,58,140,.35)}
+  .aiq{padding:80px 20px 0}
+  .aiq-h{font-size:26px;line-height:32px}
+  .aiq-p{font-size:16px;line-height:24px;margin-top:12px}
+  .aiq-l{margin-top:20px}
+  .aiq-acts{margin-top:20px}
+  .aiq-btn{width:100%;justify-content:center}
+  .aiq-art{padding:16px;border-radius:20px}
+  .aiq-win{padding:16px 14px 14px;font-size:14.5px}
+  .aiq-cap{margin-top:12px}
+}
+</style>
+<section class="aiq" id="claude" aria-labelledby="aiqTitle">
+  <div class="aiq-in">
+    <div>
+      <h2 class="aiq-h" id="aiqTitle">Your job search agent, inside Claude</h2>
+      <p class="aiq-p">Add TrulyPlaced to Claude in about a minute. Then just ask: it finds jobs that fit you, tailors your resume and cover letter, and sends only what you approve.</p>
+      <ol class="aiq-l">
+        <li><b>Add the connector</b><span>In Claude: Settings, Connectors, Add custom connector.</span></li>
+        <li><b>Sign in to TrulyPlaced</b><span>Your own account and credits. Nothing new to set up.</span></li>
+        <li><b>Ask in plain words</b><span>“Show my best job matches and why they fit.”</span></li>
+      </ol>
+      <div class="aiq-acts">
+        <a class="aiq-btn" href="/connector.html">Add TrulyPlaced to Claude<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <small>Free to add · Works in ChatGPT too</small>
+      </div>
+    </div>
+    <figure class="aiq-art" style="margin:0">
+      <div class="aiq-win" data-ui role="img" aria-label="An example chat. The member asks for remote data analyst jobs posted this week that fit them. TrulyPlaced finds three, with fit scores of 92, 91 and 88 percent, and offers to prepare an application, showing everything before anything is sent.">
+        <p class="aiq-u">Find remote data analyst jobs posted this week that fit me</p>
+        <p class="aiq-tool"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="116" fill="#0938D5"/><path d="M256 410C168 314 138 278 138 206c0-64 53-112 118-112s118 48 118 112c0 72-30 108-118 204z" fill="#fff"/><path d="M205 200l37 36 76-88" fill="none" stroke="#0938D5" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg>Searched TrulyPlaced and scored each job against your resume</p>
+        <p class="aiq-a">Three fit you best:</p>
+        <ul class="aiq-jobs">
+          <li><img src="img/co/pega.png" alt="" width="30" height="30" loading="lazy"><span><b>Senior Data Analyst</b><small>Pegasystems · Remote</small></span><em>92%</em></li>
+          <li><img src="img/co/klaviyo.png" alt="" width="30" height="30" loading="lazy"><span><b>BI Analyst</b><small>Klaviyo · Remote</small></span><em>91%</em></li>
+          <li><img src="img/co/workiva.png" alt="" width="30" height="30" loading="lazy"><span><b>Analytics Engineer</b><small>Workiva · Remote</small></span><em>88%</em></li>
+        </ul>
+        <p class="aiq-a">Want me to prepare an application for the first one? I’ll show you the tailored resume, cover letter and every answer before anything is sent.</p>
+        <p class="aiq-u aiq-u2">Yes, prepare it</p>
+        <div class="aiq-cmp" aria-hidden="true"><span>Reply…</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i></div>
+      </div>
+      <figcaption class="aiq-cap">An example chat. You approve every application before it’s sent.</figcaption>
+    </figure>
+  </div>
+</section>
+
 <section class="cos" aria-labelledby="cosTitle">
   <h2 class="cos-h" id="cosTitle"><span class="cos-w">Where</span> <span class="cos-num" data-count="1200" data-suffix="+">1,200+</span> <span class="cos-r">TrulyPlaced users have interviewed</span></h2>
   <ul class="cos-g"><li><img class="wm" src="img/wm/stripe.svg" alt="Stripe" style="height:34px" loading="lazy"></li><li><img class="wm" src="img/wm/airbnb.svg" alt="Airbnb" style="height:30px" loading="lazy"></li><li><img class="wm" src="img/wm/databricks.svg" alt="Databricks" style="height:40px" loading="lazy"></li><li><span class="wmt" style="font-size:24px;font-weight:600"><img src="img/wm/figma-icon.svg" alt="" style="height:26px" loading="lazy">Figma</span></li><li><span class="wmt" style="font-size:21px;font-weight:500"><img src="img/wm/notion-icon.svg" alt="" style="height:28px" loading="lazy">Notion</span></li><li><img class="wm" src="img/wm/coinbase.svg" alt="Coinbase" style="height:23px" loading="lazy"></li><li><img class="wm" src="img/wm/plaid.svg" alt="Plaid" style="height:30px" loading="lazy"></li><li><span class="wmt" style="font-size:27px;font-weight:500;letter-spacing:-.04em">ramp<img class="keep" src="img/co/ramp.png" alt="" style="height:24px;margin-left:2px" loading="lazy"></span></li></ul>
@@ -3200,6 +3303,7 @@ html[data-theme="dark"] body #tpBar .mobnav{border-top-color:rgba(255,255,255,.0
           <h4>Get started</h4>
           <a href="https://app.trulyplaced.com">Open the app</a>
           <a href="https://app.trulyplaced.com/jobs">Browse open jobs</a>
+          <a href="/connector.html">Use in Claude</a>
           <a href="https://calendly.com/hello-trulyplaced/career-hunt-2026" target="_blank" rel="noopener">Strategy call<svg class="ft3-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
           <a href="./login.html">Client login</a>
         </nav>
@@ -3511,6 +3615,7 @@ html[data-theme="dark"] body #tpBar .mobnav{border-top-color:rgba(255,255,255,.0
     {g:'On this page', t:'What a full sprint looks like', k:'process timeline weeks steps resume apply', h:'#process', i:'sec'},
     {g:'On this page', t:'Interview emails from clients', k:'success results testimonials reviews interviews', h:'#success', i:'sec'},
     {g:'On this page', t:'Questions and answers', k:'faq help questions refund', h:'#faq', i:'sec'},
+    {g:'Pages', t:'Use TrulyPlaced in Claude or ChatGPT', k:'claude chatgpt ai assistant agent connector mcp chat prompt', h:'/connector.html', i:'page'},
     {g:'Pages', t:'Done-for-you plans and prices', k:'team service plans prices pricing cost starter growth super saver refund done for you', h:'/done-for-you.html', i:'page'},
     {g:'Pages', t:'Free ATS resume check', k:'ats checker resume score scan', h:'./ats-check.html', i:'page'},
     {g:'Pages', t:'Open jobs', k:'jobs roles openings browse', h:'https://app.trulyplaced.com/jobs', i:'page'},

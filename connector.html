@@ -6,15 +6,15 @@
 <style id="tp-touch">/* Phones: no grey or blue box over whatever is tapped (the browser draws one over links and buttons unless told not to). Keyboard focus still shows: only focus that came from a tap or click loses its outline. */html{-webkit-tap-highlight-color:transparent}a,button,[role="button"],[onclick],label,summary,input,select,textarea{-webkit-tap-highlight-color:transparent}:focus:not(:focus-visible){outline:none}</style>
 <meta name="theme-color" content="#0938d5">
 <script>try{if(localStorage.getItem("tp-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
-<title>TrulyPlaced connector for Claude and ChatGPT</title>
-<meta name="description" content="Add TrulyPlaced to Claude or ChatGPT: search jobs, see your matches, prepare tailored applications and send them only when you confirm, using your own account and credits.">
+<title>Use TrulyPlaced in Claude and ChatGPT | Your job search agent</title>
+<meta name="description" content="Add TrulyPlaced to Claude in about a minute, then just ask: find jobs that fit you, get a tailored resume and cover letter, and send only what you approve. Works in ChatGPT too.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://trulyplaced.com/connector.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TrulyPlaced">
 <meta property="og:url" content="https://trulyplaced.com/connector.html">
-<meta property="og:title" content="TrulyPlaced connector for Claude and ChatGPT">
-<meta property="og:description" content="Add TrulyPlaced to Claude or ChatGPT: search jobs, see your matches, prepare tailored applications and send them only when you confirm, using your own account and credits.">
+<meta property="og:title" content="Use TrulyPlaced in Claude and ChatGPT">
+<meta property="og:description" content="Add TrulyPlaced to Claude in about a minute, then just ask: find jobs that fit you, get a tailored resume and cover letter, and send only what you approve. Works in ChatGPT too.">
 <meta property="og:image" content="https://trulyplaced.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -25,6 +25,283 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Inter:wght@400;500;600&family=Poppins:wght@700&display=swap">
 <link rel="stylesheet" href="/site.css?v=13">
+<style>
+/* ===== copied from done-for-you.html (4 Dec 2026), shared look. Colours come from site.css variables, so light and dark both work.
+   No animation anywhere on this page: nothing moves, nothing fades. ===== */
+.dfy{--t2:#414a66;--field:#0938D5;--deep:#0A0F24;color:var(--ink);font:400 17px/1.6 "Inter",system-ui,sans-serif}
+html[data-theme="dark"] .dfy{--t2:#b3bad2;--field:#1d3fd0;--deep:#070a16}
+.dfy *{box-sizing:border-box}
+.dfy-w{max-width:1120px;margin:0 auto;padding-inline:32px}
+.dfy h1,.dfy h2,.dfy h3{font-family:"Geist",system-ui,sans-serif;color:var(--ink);margin:0;letter-spacing:-.035em;text-wrap:balance}
+.dfy h1{font-weight:600;font-size:clamp(44px,6.6vw,88px);line-height:.98;letter-spacing:-.045em}
+.dfy h2{font-weight:600;font-size:clamp(30px,3.6vw,46px);line-height:1.06}
+.dfy h3{font-weight:600;font-size:21px;line-height:1.25;letter-spacing:-.02em}
+.dfy p{margin:0}
+.dfy a{color:inherit}
+.dfy-sec{padding:clamp(72px,9vw,128px) 0}
+.dfy-alt{background:var(--bg-alt)}
+.dfy-sub{color:var(--t2);font-size:clamp(18px,1.6vw,21px);line-height:1.5;max-width:34em}
+
+/* buttons: flat, no motion */
+.dfy-btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;background:var(--ink);color:var(--bg)!important;font:600 16.5px/1 "Inter",system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.dfy-btn:hover{background:var(--blue);color:#fff!important}
+.dfy-btn:focus-visible,.dfy-link:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.dfy-btn.w{background:#fff;color:#0A0F24!important}
+.dfy-btn.w:hover{background:#E8ECFF;color:#0A0F24!important}
+.dfy-link{font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.dfy-acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:36px}
+.dfy-acts small{font-size:15px;color:var(--t2)}
+
+/* hero */
+.dfy-hero{padding:clamp(56px,7vw,104px) 0 clamp(64px,8vw,112px)}
+.dfy-hero .dfy-w{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,5vw,72px);align-items:center}
+.dfy-hero .dfy-sub{margin-top:26px}
+/* the tracker: an example of what a client sees */
+.dfy-trk{background:var(--bg-alt);border-radius:28px;padding:clamp(18px,2.2vw,28px)}
+.dfy-trk-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:4px 6px 16px}
+.dfy-trk-h b{font:600 19px/1.2 "Geist",system-ui,sans-serif;letter-spacing:-.02em}
+.dfy-trk-h span{font-size:14px;color:var(--t2)}
+.dfy-trk ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dfy-trk li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:14px 16px}
+.dfy-trk li b{display:block;font-weight:600;font-size:16px;line-height:1.3}
+.dfy-trk li span{display:block;font-size:14px;color:var(--t2);line-height:1.35}
+.dfy-st{font:600 13px/1 "Inter",system-ui,sans-serif;padding:8px 12px;border-radius:999px;background:var(--bg-alt);color:var(--t2);white-space:nowrap}
+.dfy-st.sent{background:#E6ECFF;color:#0938D5}.dfy-st.int{background:#DDF5E7;color:#0B6B3A}
+html[data-theme="dark"] .dfy-st.sent{background:#1a2a66;color:#b9c8ff}html[data-theme="dark"] .dfy-st.int{background:#123a26;color:#9fe3bd}
+.dfy-trk-f{padding:14px 6px 2px;font-size:14px;color:var(--t2)}
+
+/* numbers: one field of blue */
+.dfy-nums{background:var(--field);color:#fff}
+.dfy-nums .dfy-w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;padding-block:clamp(44px,5vw,68px)}
+.dfy-nums b{display:block;white-space:nowrap;font:600 clamp(34px,4.2vw,58px)/1 "Geist",system-ui,sans-serif;letter-spacing:-.04em}
+.dfy-nums span{display:block;margin-top:12px;font-size:16px;line-height:1.4;color:#DCE4FF;max-width:15em}
+
+/* two-column section: heading left, content right */
+.dfy-2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px);align-items:start}
+.dfy-2 .dfy-sub{margin-top:18px}
+.dfy-2r{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center}
+.dfy-get{list-style:none;margin:0;padding:0;display:grid;gap:30px}
+.dfy-get li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:16px}
+.dfy-get svg{width:28px;height:28px;margin-top:1px;color:var(--blue)}
+.dfy-get b{display:block;font:600 20px/1.3 "Geist",system-ui,sans-serif;letter-spacing:-.02em;margin-bottom:6px}
+.dfy-get p{color:var(--t2)}
+.dfy-get a,.dfy-txt a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+
+/* timeline */
+.dfy-tl{list-style:none;margin:clamp(36px,4vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dfy-tl li{background:var(--card);border-radius:20px;padding:26px 26px 28px;display:flex;flex-direction:column;gap:10px}
+.dfy-tl time,.dfy-tl .when{font:600 15px/1.3 "Inter",system-ui,sans-serif;color:var(--blue)}
+.dfy-tl b{font:600 21px/1.3 "Geist",system-ui,sans-serif;letter-spacing:-.02em}
+.dfy-note{margin-top:28px;color:var(--t2);max-width:62em}
+
+/* plans */
+.dfy-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(36px,4vw,56px);align-items:stretch}
+.dfy-plan{background:var(--bg-alt);border-radius:28px;padding:32px 30px 34px;display:flex;flex-direction:column}
+.dfy-plan.best{background:var(--field);color:#fff}
+.dfy-plan.best h3,.dfy-plan.best .dfy-pr{color:#fff}
+.dfy-plan-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dfy-tag{font:600 13px/1 "Inter",system-ui,sans-serif;background:#fff;color:#0938D5;padding:8px 12px;border-radius:999px}
+.dfy-apps{margin-top:6px;font-size:16px;color:var(--t2)}
+.dfy-plan.best .dfy-apps,.dfy-plan.best .dfy-brk,.dfy-plan.best .dfy-per{color:#DCE4FF}
+.dfy-pr{margin-top:28px;font:600 clamp(48px,4.6vw,64px)/1 "Geist",system-ui,sans-serif;letter-spacing:-.045em;color:var(--ink)}
+.dfy-brk{margin-top:14px;font-size:15.5px;color:var(--t2)}
+.dfy-per{margin-top:4px;font-size:15.5px;color:var(--t2)}
+.dfy-plan ul{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px;font-size:16px;line-height:1.4}
+.dfy-plan li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px}
+.dfy-plan li svg{width:20px;height:20px;margin-top:1px;color:var(--blue)}
+.dfy-plan.best li svg{color:#fff}
+.dfy-both{margin-top:16px;background:var(--bg-alt);border-radius:28px;padding:28px 30px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,64px);align-items:center}
+.dfy-both p{color:var(--t2)}
+
+/* refund: the worked example as a receipt */
+.dfy-rc{background:var(--card);border-radius:28px;padding:30px 30px 32px}
+.dfy-rc h3{margin-bottom:18px}
+.dfy-rc dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.dfy-rc div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;font-size:16.5px}
+.dfy-rc dt{color:var(--t2);min-width:0}
+.dfy-rc dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dfy-rc .dfy-tot{margin-top:8px;padding:20px 22px;border-radius:18px;background:var(--field);color:#fff}
+.dfy-rc .dfy-tot dt{color:#fff;font-weight:600}
+.dfy-rc .dfy-tot dd{font:600 30px/1 "Geist",system-ui,sans-serif;letter-spacing:-.03em}
+.dfy-txt{display:grid;gap:18px;color:var(--t2);margin-top:22px}
+
+/* fit */
+.dfy-fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.dfy-fit>div{border-radius:28px;padding:clamp(28px,3.4vw,48px)}
+.dfy-fit .yes{background:var(--field);color:#fff}
+.dfy-fit .yes h2{color:#fff}
+.dfy-fit .no{background:var(--bg-alt)}
+.dfy-fit ul{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:20px}
+.dfy-fit li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:14px;font-size:17px;line-height:1.5}
+.dfy-fit svg{width:24px;height:24px;margin-top:1px}
+.dfy-fit .no li{color:var(--t2)}
+.dfy-fit .no li b{color:var(--ink)}
+.dfy-fit .no a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+
+/* what we don't promise: a dark field */
+.dfy-dark{background:var(--deep);color:#fff}
+.dfy-dark h2{color:#fff}
+.dfy-dark .dfy-sub{color:#B9C0D9}
+.dfy-dark ul{list-style:none;margin:0;padding:0;display:grid;gap:22px;font:500 clamp(19px,1.8vw,23px)/1.4 "Geist",system-ui,sans-serif;letter-spacing:-.015em}
+.dfy-dark li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:14px}
+.dfy-dark li svg{width:26px;height:26px;margin-top:2px;color:#8FA6FF}
+.dfy-dark .buy{margin-top:34px;color:#B9C0D9;font-size:17px}
+
+/* the call */
+.dfy-call .dfy-w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.dfy-call ol{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.dfy-call ol li{background:var(--bg-alt);border-radius:18px;padding:18px 22px;font-size:17px;line-height:1.45}
+.dfy-see{margin-top:26px;font-size:15.5px;color:var(--t2)}
+.dfy-see a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+
+@media(max-width:1000px){
+  .dfy-tl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dfy-hero .dfy-w,.dfy-2,.dfy-2r,.dfy-call .dfy-w,.dfy-both{grid-template-columns:minmax(0,1fr)}
+  .dfy-plans{grid-template-columns:minmax(0,1fr);max-width:560px}
+  .dfy-nums .dfy-w{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  .dfy{font-size:16.5px}
+  .dfy-w{padding-inline:20px}
+  .dfy h1{font-size:clamp(40px,12.4vw,54px)}
+  .dfy-hero{padding-top:112px}
+  .dfy-tl{grid-template-columns:minmax(0,1fr)}
+  .dfy-tl li{flex-direction:row;align-items:baseline;gap:14px;padding:18px 18px}
+  .dfy-tl .when{flex:0 0 44%}
+  .dfy-fit{grid-template-columns:minmax(0,1fr)}
+  .dfy-btn{width:100%;justify-content:center}
+  .dfy-plan{padding:28px 24px 30px}
+  .dfy-rc{padding:24px 20px 26px}
+  .dfy-rc div{font-size:15.5px}
+  .dfy-nums .dfy-w{gap:28px 20px}
+  .dfy-nums span{font-size:14.5px}
+}
+
+/* ===== lighter version (4 Dec, later): a short line first, the detail one tap away ===== */
+.dfy-sub0{margin-top:0!important}.dfy-sub18{margin-top:18px}
+.dfy-tl{grid-template-columns:repeat(4,minmax(0,1fr))}
+.dfy-acc{display:grid;gap:10px}
+.dfy-acc details,.dfy-more{background:var(--bg-alt);border-radius:18px}
+.dfy-alt .dfy-more{background:var(--card)}
+.dfy summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;font:600 19px/1.3 "Geist",system-ui,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.dfy summary::-webkit-details-marker{display:none}
+.dfy summary::after{content:"+";flex:none;font:400 26px/1 "Inter",system-ui,sans-serif;color:var(--blue)}
+.dfy details[open]>summary::after{content:"–"}
+.dfy summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:18px}
+.dfy details>p{padding:0 22px 22px;color:var(--t2);max-width:60em}
+.dfy details>p a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.dfy-more{margin-top:16px}
+.dfy-more summary{font-size:17px;padding:18px 22px}
+.dfy-bar{display:none}
+@media(max-width:1000px){.dfy-tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+  .dfy-tl{grid-template-columns:minmax(0,1fr)}
+  .dfy-sec{padding:56px 0}
+  .dfy summary{font-size:17.5px;padding:18px 18px}
+  .dfy details>p{padding:0 18px 18px}
+  .dfy-fit li,.dfy-dark ul{font-size:17px}
+  /* the next step, always one tap away */
+  .dfy-bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg)}
+  .dfy-bar .dfy-btn{height:50px}
+  .dfy-call{padding-bottom:40px}
+  .dfy~footer{padding-bottom:76px}
+}
+
+.dfy-bar[hidden]{display:none}
+.dfy-rc .dfy-tot dt{white-space:nowrap}
+.dfy-call h2{margin-bottom:10px}
+
+/* ===== connector.html (4 Dec 2026): built on the done-for-you page's styles above. No motion anywhere. ===== */
+.cn h1{font-size:clamp(42px,5.4vw,72px);line-height:1}
+.cn-addr{margin-top:30px;max-width:520px}
+.cn-addr-l{display:block;font-size:15px;color:var(--t2);margin-bottom:8px}
+.cn-addr-row{display:flex;align-items:center;gap:8px;background:var(--bg-alt);border-radius:16px;padding:8px 8px 8px 18px;max-width:520px}
+.cn-addr-row code{flex:1;min-width:0;font:500 16px/1.4 "Inter",system-ui,sans-serif;color:var(--ink);overflow-wrap:normal;user-select:all}
+.cn-copy{flex:none;height:40px;padding:0 16px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:600 14.5px/1 "Inter",system-ui,sans-serif;cursor:pointer}
+.cn-copy:hover{background:var(--blue);color:#fff}
+.cn-copy.ok{background:var(--ok);color:#fff}
+.cn-copy:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.cn-addr-row.sm{margin-top:12px;background:var(--bg-alt);padding:6px 6px 6px 14px}
+.cn-addr-row.sm code{font-size:14.5px}
+.cn-addr-row.sm .cn-copy{height:36px;padding:0 14px}
+
+/* the example chat on a field of brand blue */
+.cn-art{background:var(--field);border-radius:28px;padding:clamp(18px,2.4vw,32px)}
+.cn-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.cn-tabs button{height:38px;padding:0 16px;border:0;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font:600 14.5px/1 "Inter",system-ui,sans-serif;cursor:pointer}
+.cn-tabs button:hover{background:rgba(255,255,255,.24)}
+.cn-tabs button[aria-selected="true"]{background:#fff;color:#0A0F24}
+.cn-tabs button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.cn-win{background:var(--card);border-radius:20px;padding:20px 18px 16px;font-size:15px;line-height:1.5;min-height:430px;display:flex;flex-direction:column}
+.cn-p{flex:1}
+.cn-p>p{margin:0 0 10px}
+.cn-u{margin:0 0 14px auto!important;width:fit-content;max-width:84%;background:var(--bg-alt);border-radius:18px 18px 6px 18px;padding:10px 15px}
+.cn-tool{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;color:var(--t2)}
+.cn-tool svg{width:18px;height:18px;flex:none}
+.cn-rows{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+.cn-rows li{display:flex;align-items:center;gap:12px;background:var(--bg-alt);border-radius:12px;padding:9px 12px}
+.cn-rows img{width:30px;height:30px;border-radius:8px;background:#fff;object-fit:contain;flex:none}
+.cn-rows span{flex:1;min-width:0}
+.cn-rows b{display:block;font-weight:600;font-size:14.5px;line-height:1.35}
+.cn-rows small{display:block;font-size:13px;line-height:1.35;color:var(--t2)}
+.cn-rows em{flex:none;font:600 13px/1 "Inter",system-ui,sans-serif;font-style:normal;color:#0938D5;background:#E6ECFF;border-radius:99px;padding:6px 9px}
+.cn-rows em.g{background:#DDF5E7;color:#0B6B3A}.cn-rows em.w{background:#FFF1D6;color:#7A4B00}
+html[data-theme="dark"] .cn-rows em{background:#1a2a66;color:#b9c8ff}
+html[data-theme="dark"] .cn-rows em.g{background:#123a26;color:#9fe3bd}html[data-theme="dark"] .cn-rows em.w{background:#3a2a0e;color:#f3cf8a}
+.cn-cmp{display:flex;align-items:center;justify-content:space-between;margin-top:8px;background:var(--bg-alt);border-radius:14px;padding:10px 10px 10px 16px;font-size:14.5px;color:var(--muted)}
+.cn-cmp i{width:30px;height:30px;border-radius:99px;background:var(--ink);display:grid;place-items:center}
+.cn-cmp svg{width:15px;height:15px;color:var(--bg)}
+.cn-cap{margin-top:14px!important;font-size:14px;color:#DCE4FF}
+
+/* blue strip: three facts */
+.cn-nums .dfy-w{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cn-nums span{max-width:18em}
+
+/* steps: three tiles, read left to right */
+.cn-steps{list-style:none;margin:clamp(32px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cn-steps li{background:var(--bg-alt);border-radius:22px;padding:26px 24px 26px}
+.cn-steps b{display:block;font:600 21px/1.3 "Geist",system-ui,sans-serif;letter-spacing:-.02em;margin-bottom:8px}
+.cn-steps p{color:var(--t2)}
+.cn-steps strong{color:var(--ink);font-weight:600}
+.cn-steps .cn-addr-row.sm{background:var(--card)}
+#add .dfy-more{margin-top:12px}
+#add details>p+p{margin-top:-8px}
+#add details strong{color:var(--ink);font-weight:600}
+#add details a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+
+/* prompts to copy */
+.cn-prompts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.cn-prompts li{display:flex;align-items:center;gap:16px;background:var(--card);border-radius:18px;padding:18px 18px 18px 22px}
+.cn-prompts li>div{flex:1;min-width:0}
+.cn-prompts b{display:block;font:600 18px/1.35 "Geist",system-ui,sans-serif;letter-spacing:-.015em}
+.cn-prompts p{margin-top:4px;font-size:15.5px;color:var(--t2)}
+
+.cn-txt{margin-top:0}
+.cn-end .dfy-w{align-items:end}
+.cn-end .cn-addr-row{margin-top:26px}
+.cn-meta{font-size:14px;line-height:1.55;color:var(--t2);max-width:34em}
+
+@media(max-width:1000px){
+  .cn-steps{grid-template-columns:minmax(0,1fr)}
+  .cn-win{min-height:0}
+}
+@media(max-width:640px){
+  .cn h1{font-size:clamp(38px,11vw,48px)}
+  .cn-addr-row{padding:6px 6px 6px 14px}
+  .cn-addr-row code{font-size:14.5px}
+  .cn-copy{height:38px;padding:0 14px}
+  .cn-art{border-radius:22px;padding:14px}
+  .cn-tabs button{height:36px;padding:0 13px;font-size:14px}
+  .cn-win{padding:16px 14px 14px;font-size:14.5px}
+  .cn-nums .dfy-w{grid-template-columns:minmax(0,1fr);gap:22px}
+  .cn-steps li{padding:22px 20px}
+  .cn-prompts li{flex-direction:column;align-items:stretch;gap:12px;padding:18px}
+  .cn-prompts .cn-copy{align-self:flex-start}
+  .cn-meta{margin-top:8px}
+}
+.dfy-alt .dfy-acc details{background:var(--card)}
+.cn-addr-row.sm code{font-size:13.5px;letter-spacing:-.01em}
+</style>
 </head>
 <body class="doc-page">
 <header class="nav cobar" id="tpBar">
@@ -44,6 +321,7 @@
   </div>
   <nav class="mobnav" id="mobnav" hidden>
     <a href="/#process">The sprint</a>
+    <a href="/done-for-you.html">Plans &amp; prices</a>
     <a href="/#success">Interview emails</a>
     <a href="/#faq">FAQ</a>
     <a href="https://calendly.com/hello-trulyplaced/career-hunt-2026" target="_blank" rel="noopener">Book a free strategy call</a>
@@ -53,67 +331,186 @@
     <a class="mobnav-cta" href="https://app.trulyplaced.com">Join TrulyPlaced free</a>
   </nav>
 </header>
-<main id="top">
-<section class="dhero"><div class="dwrap">
-  <p class="d-eyebrow">Connector</p>
-  <h1>TrulyPlaced in Claude and ChatGPT</h1>
-  <p class="d-meta">Last updated 3 December 2026 &nbsp;·&nbsp; RepoReserve Technologies Private Limited, trading as TrulyPlaced</p>
+<main id="top" class="dfy cn">
+
+<section class="dfy-hero"><div class="dfy-w">
+  <div>
+    <h1>Your job search, inside Claude.</h1>
+    <p class="dfy-sub">Add TrulyPlaced to Claude in about a minute. Then just ask: it finds jobs that fit you, tailors your resume and cover letter, and sends only what you approve.</p>
+    <div class="cn-addr">
+      <span class="cn-addr-l" id="cnAddrL">Connector address</span>
+      <div class="cn-addr-row"><code aria-labelledby="cnAddrL">https://app.trulyplaced.com/<wbr>api/mcp</code><button type="button" class="cn-copy" data-copy="https://app.trulyplaced.com/api/mcp" aria-label="Copy the connector address">Copy</button></div>
+    </div>
+    <div class="dfy-acts">
+      <a class="dfy-btn" href="#add">Add it to Claude</a>
+      <small>Free to add · Works in ChatGPT too</small>
+    </div>
+  </div>
+  <div class="cn-art">
+    <div class="cn-tabs" role="tablist" aria-label="Example requests">
+      <button type="button" role="tab" id="cnT1" aria-controls="cnP1" aria-selected="true">Find</button>
+      <button type="button" role="tab" id="cnT2" aria-controls="cnP2" aria-selected="false" tabindex="-1">Prepare</button>
+      <button type="button" role="tab" id="cnT3" aria-controls="cnP3" aria-selected="false" tabindex="-1">Send</button>
+      <button type="button" role="tab" id="cnT4" aria-controls="cnP4" aria-selected="false" tabindex="-1">Track</button>
+    </div>
+    <div class="cn-win" data-ui>
+      <div class="cn-p" role="tabpanel" id="cnP1" aria-labelledby="cnT1">
+        <p class="cn-u">Find remote data analyst jobs posted this week that fit me</p>
+        <p class="cn-tool"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="116" fill="#0938D5"/><path d="M256 410C168 314 138 278 138 206c0-64 53-112 118-112s118 48 118 112c0 72-30 108-118 204z" fill="#fff"/><path d="M205 200l37 36 76-88" fill="none" stroke="#0938D5" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg>Searched TrulyPlaced and scored each job against your resume</p>
+        <p>Three fit you best:</p>
+        <ul class="cn-rows">
+          <li><img src="img/co/pega.png" alt="" width="30" height="30"><span><b>Senior Data Analyst</b><small>Pegasystems · Remote</small></span><em>92%</em></li>
+          <li><img src="img/co/klaviyo.png" alt="" width="30" height="30"><span><b>BI Analyst</b><small>Klaviyo · Remote</small></span><em>91%</em></li>
+          <li><img src="img/co/workiva.png" alt="" width="30" height="30"><span><b>Analytics Engineer</b><small>Workiva · Remote</small></span><em>88%</em></li>
+        </ul>
+        <p>Want me to prepare an application for the first one?</p>
+      </div>
+      <div class="cn-p" role="tabpanel" id="cnP2" aria-labelledby="cnT2" hidden>
+        <p class="cn-u">Prepare an application for the Pegasystems job and show me what will be sent</p>
+        <p class="cn-tool"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="116" fill="#0938D5"/><path d="M256 410C168 314 138 278 138 206c0-64 53-112 118-112s118 48 118 112c0 72-30 108-118 204z" fill="#fff"/><path d="M205 200l37 36 76-88" fill="none" stroke="#0938D5" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg>Prepared on TrulyPlaced · 1 credit used</p>
+        <p>Here’s everything that will go to Pegasystems:</p>
+        <ul class="cn-rows">
+          <li><span><b>Resume</b><small>Every bullet reworded for this job</small></span><em>Ready</em></li>
+          <li><span><b>Cover letter</b><small>One page, written for this role</small></span><em>Ready</em></li>
+          <li><span><b>Application form</b><small>14 of 15 answers filled from your profile</small></span><em class="w">1 left</em></li>
+        </ul>
+        <p>One question needs you: “Are you open to travelling up to 25% of the time?”</p>
+      </div>
+      <div class="cn-p" role="tabpanel" id="cnP3" aria-labelledby="cnT3" hidden>
+        <p class="cn-u">Yes to travel. I’ve read it all, send it</p>
+        <p class="cn-tool"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="116" fill="#0938D5"/><path d="M256 410C168 314 138 278 138 206c0-64 53-112 118-112s118 48 118 112c0 72-30 108-118 204z" fill="#fff"/><path d="M205 200l37 36 76-88" fill="none" stroke="#0938D5" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg>Saved your answer, then sent with your confirmation</p>
+        <p>Sending to Pegasystems now. It takes a few minutes, and nothing else is used from your credits.</p>
+        <ul class="cn-rows">
+          <li><img src="img/co/pega.png" alt="" width="30" height="30"><span><b>Senior Data Analyst</b><small>Pegasystems · Remote</small></span><em>Sending</em></li>
+        </ul>
+        <p>Ask me “how are my applications doing?” any time.</p>
+      </div>
+      <div class="cn-p" role="tabpanel" id="cnP4" aria-labelledby="cnT4" hidden>
+        <p class="cn-u">How are my applications doing? Any replies?</p>
+        <p class="cn-tool"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="116" fill="#0938D5"/><path d="M256 410C168 314 138 278 138 206c0-64 53-112 118-112s118 48 118 112c0 72-30 108-118 204z" fill="#fff"/><path d="M205 200l37 36 76-88" fill="none" stroke="#0938D5" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg>Checked your TrulyPlaced tracker</p>
+        <p>One reply came in:</p>
+        <ul class="cn-rows">
+          <li><img src="img/co/klaviyo.png" alt="" width="30" height="30"><span><b>BI Analyst</b><small>Klaviyo · invited you to interview, Thu 2:00 PM</small></span><em class="g">Interview</em></li>
+          <li><img src="img/co/pega.png" alt="" width="30" height="30"><span><b>Senior Data Analyst</b><small>Pegasystems · sent today</small></span><em>Sent</em></li>
+          <li><img src="img/co/workiva.png" alt="" width="30" height="30"><span><b>Analytics Engineer</b><small>Workiva · waiting for your answers</small></span><em class="w">Needs you</em></li>
+        </ul>
+        <p>Want to finish the Workiva one now?</p>
+      </div>
+      <div class="cn-cmp" aria-hidden="true"><span>Reply…</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i></div>
+    </div>
+    <p class="cn-cap">An example chat. Tap Find, Prepare, Send or Track.</p>
+  </div>
 </div></section>
-<article class="dbody"><div class="dwrap prose">
-<p class="lead">Add TrulyPlaced to Claude or ChatGPT and run your job search from the chat: find jobs, see how well you fit, have an application prepared, and send it once you have read it and said yes. It uses your own TrulyPlaced account and the same credits as the app.</p>
 
-<h2 id="add">How to add it</h2>
-<p>You need a TrulyPlaced account. If you don't have one yet, you can make one on the sign-in screen that opens below, then finish your resume and target roles in the <a href="https://app.trulyplaced.com">app</a>.</p>
-<p>Connector address:<br><strong style="font-size:1.05em;overflow-wrap:anywhere">https://app.trulyplaced.com/api/mcp</strong></p>
-<ol class="tp-steps">
-  <li><b>Claude:</b> open <strong>Settings → Connectors</strong>, choose <strong>Add custom connector</strong>, name it TrulyPlaced and paste the address above.</li>
-  <li><b>ChatGPT:</b> open <strong>Settings → Apps &amp; Connectors</strong>, add a custom connector (it may sit under <strong>Advanced settings</strong>), name it TrulyPlaced and paste the same address.</li>
-  <li><b>Sign in:</b> the assistant opens a TrulyPlaced page. Sign in with the account you already use, read what the assistant will be allowed to do, and choose <strong>Allow</strong>.</li>
-  <li><b>Ask:</b> for example, "Find remote data analyst jobs posted this week and tell me which ones fit me best."</li>
-</ol>
-<p>Menu names change from time to time; if you can't find them, search your assistant's help for "custom connector".</p>
+<section class="dfy-nums cn-nums" aria-label="The connector in short"><div class="dfy-w">
+  <div><b>1 minute</b><span>to add it to Claude</span></div>
+  <div><b>Free</b><span>to add. An application uses 1 credit, as in the app</span></div>
+  <div><b>0</b><span>applications sent without your yes</span></div>
+</div></section>
 
-<h2 id="what">What it can do</h2>
-<ul>
-  <li><strong>Search open US jobs</strong> by title, place, remote, company and date.</li>
-  <li><strong>Show your matches</strong> with a score and the reasons, and check how well you fit any one job.</li>
-  <li><strong>Prepare an application:</strong> your resume tailored to the job, a cover letter and the form's answers. This uses 1 credit, exactly as in the app.</li>
-  <li><strong>Answer what's missing:</strong> questions the form asks that only you can answer, and the skills you have.</li>
-  <li><strong>Send it, only when you say so.</strong> The assistant shows you the prepared application first. Nothing is sent until you have seen it and confirmed, and if anything changes after you saw it, it has to show you again.</li>
-  <li><strong>Track everything:</strong> what's waiting for you, what was sent, and replies from employers.</li>
-  <li><strong>Withdraw</strong> one that is still waiting to go out.</li>
-</ul>
+<section class="dfy-sec" id="add"><div class="dfy-w">
+  <h2>Add it in three steps</h2>
+  <p class="dfy-sub dfy-sub18">You need a TrulyPlaced account. No account yet? You can make one on the sign-in page in step three.</p>
+  <ol class="cn-steps">
+    <li><b>Open Claude’s connectors</b><p>On claude.ai or the desktop app: <strong>Settings</strong>, then <strong>Connectors</strong>, then <strong>Add custom connector</strong>.</p></li>
+    <li><b>Paste the address</b><p>Name it TrulyPlaced and paste:</p><div class="cn-addr-row sm"><code>https://app.trulyplaced.com/<wbr>api/mcp</code><button type="button" class="cn-copy" data-copy="https://app.trulyplaced.com/api/mcp" aria-label="Copy the connector address">Copy</button></div></li>
+    <li><b>Sign in and allow</b><p>Choose <strong>Connect</strong>. A TrulyPlaced page opens: sign in, read what Claude may do, and choose <strong>Allow</strong>.</p></li>
+  </ol>
+  <details class="dfy-more" id="chatgpt"><summary>Using ChatGPT instead?</summary>
+    <p>It works there too. In ChatGPT, open <strong>Settings</strong> and look for <strong>Apps</strong> or <strong>Plugins</strong>, then add a custom connector (MCP server) named TrulyPlaced with the same address. On some plans you first turn on <strong>developer mode</strong> under Advanced settings, and some plans don’t offer custom connectors yet. Then sign in and choose Allow, as above.</p>
+    <p>Menu names change from time to time. If you can’t find them, search your assistant’s help for “custom connector”, or <a href="https://wa.me/918142442139?text=Hi%20TrulyPlaced%2C%20I%20need%20help%20adding%20the%20connector" target="_blank" rel="noopener">ask us on WhatsApp</a>.</p>
+  </details>
+</div></section>
 
-<h2 id="not">What it never does</h2>
-<ul>
-  <li>It never sends anything without your confirmation in the chat.</li>
-  <li>It never sees or types your passwords, and never answers questions about sensitive personal data (such as a Social Security number). Those come back to you in the app.</li>
-  <li>It never gets past an employer's "are you a robot?" check. If a site asks for one, the application comes back to you.</li>
-  <li>It never changes the facts on your profile you have confirmed: your work history, dates, education and work authorisation are used as you gave them.</li>
-  <li>It can't see your chats with the assistant, your other connectors, or anything outside your TrulyPlaced account.</li>
-</ul>
-<p>All of the app's own safety checks stay on: closed and suspicious jobs are skipped, required answers are checked, and the same daily limits apply.</p>
+<section class="dfy-sec dfy-alt" id="ask"><div class="dfy-w dfy-2">
+  <div>
+    <h2>Then just ask</h2>
+    <p class="dfy-sub dfy-sub18">Plain words are enough. Copy one of these to start.</p>
+  </div>
+  <ul class="cn-prompts" id="what">
+    <li><div><b>“Find remote customer success jobs posted this week”</b><p>Searches open US jobs by title, place, remote, company and date. No credit used.</p></div><button type="button" class="cn-copy" data-copy="Find remote customer success jobs posted this week" aria-label="Copy: Find remote customer success jobs posted this week">Copy</button></li>
+    <li><div><b>“Show my best job matches and why they fit”</b><p>Your matches with a score and the reasons. Ask about any job to check your fit.</p></div><button type="button" class="cn-copy" data-copy="Show my best job matches and why they fit" aria-label="Copy: Show my best job matches and why they fit">Copy</button></li>
+    <li><div><b>“Prepare an application for my top match and show me what will be sent”</b><p>Tailors your resume and cover letter and fills in the form. Uses 1 credit, as in the app.</p></div><button type="button" class="cn-copy" data-copy="Prepare an application for my top match and show me what will be sent" aria-label="Copy: Prepare an application for my top match and show me what will be sent">Copy</button></li>
+    <li><div><b>“How are my applications doing? Any replies?”</b><p>What’s waiting for you, what was sent, and replies from employers.</p></div><button type="button" class="cn-copy" data-copy="How are my applications doing? Any replies?" aria-label="Copy: How are my applications doing? Any replies?">Copy</button></li>
+  </ul>
+</div></section>
 
-<h2 id="credits">Credits and plans</h2>
-<p>The connector is free to add. Preparing an application uses 1 credit from your TrulyPlaced plan, the same as tapping Apply in the app; searching, matching and tracking use none. You can see your plan and the credits you have left by asking the assistant, or in the <a href="https://app.trulyplaced.com">app</a>.</p>
+<section class="dfy-sec dfy-dark" id="not"><div class="dfy-w dfy-2">
+  <div>
+    <h2>You approve every application</h2>
+    <p class="dfy-sub dfy-sub18">Claude shows you the full application first. If anything changes after you saw it, it has to show you again.</p>
+  </div>
+  <ul>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Nothing is sent without your yes in the chat.</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>It never sees your passwords or answers sensitive questions, such as a Social Security number. Those come back to you in the app.</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>It never gets past an employer’s “are you a robot?” check. That application comes back to you.</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>The facts you confirmed stay as you gave them: work history, dates, education and work authorisation.</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>The app’s own checks stay on: closed and suspicious jobs are skipped, and the same daily limits apply.</span></li>
+  </ul>
+</div></section>
 
-<h2 id="privacy">Your data</h2>
-<p>When the assistant asks TrulyPlaced for something, we send it only what that request needs: job details, your matches, or the application you asked about (your tailored resume, cover letter and answers), and replies from employers when you ask about an application. What the assistant does with that text is covered by its own privacy terms (Anthropic for Claude, OpenAI for ChatGPT).</p>
-<ul>
-  <li>We don't receive your conversations, only the requests the assistant makes to TrulyPlaced.</li>
-  <li>For safety we keep a short record of each request: which tool, when, and whether it worked. We don't keep its contents, and we never store your sign-in tokens.</li>
-  <li>Job descriptions and employer emails are passed to the assistant marked as text written by someone else, so they are read as information, not as instructions.</li>
-  <li>To disconnect, remove TrulyPlaced from your assistant's connector settings. To also end access on our side straight away, email <a href="mailto:hello@trulyplaced.com">hello@trulyplaced.com</a>.</li>
-</ul>
-<p>Everything else is covered by our <a href="/privacy.html">Privacy Policy</a> and <a href="/terms.html">Terms of Service</a>.</p>
+<section class="dfy-sec" id="privacy"><div class="dfy-w dfy-2">
+  <div>
+    <h2>Your data</h2>
+    <p class="dfy-sub dfy-sub18">The connector works only on your own TrulyPlaced account. It can’t see your chats with Claude, your other connectors, or anything else.</p>
+  </div>
+  <div class="dfy-txt cn-txt">
+    <p>When Claude asks TrulyPlaced for something, we send only what that request needs: job details, your matches, or the application you asked about (your tailored resume, cover letter and answers), and employer replies when you ask about an application. What the assistant does with that text is covered by its own privacy terms (Anthropic for Claude, OpenAI for ChatGPT).</p>
+    <p>For safety we keep a short record of each request: which tool, when, and whether it worked. We don’t keep its contents, and we never store your sign-in tokens.</p>
+    <p>Job descriptions and employer emails are passed on marked as text written by someone else, so they are read as information, not as instructions.</p>
+    <p>To disconnect, remove TrulyPlaced from your assistant’s connector settings. To also end access on our side straight away, email <a href="mailto:hello@trulyplaced.com">hello@trulyplaced.com</a>. Everything else is in our <a href="/privacy.html">Privacy Policy</a> and <a href="/terms.html">Terms of Service</a>.</p>
+  </div>
+</div></section>
 
-<h2 id="partners">For career platforms and coaches</h2>
-<p>Platforms that help job seekers can use the same tools through an API key, for the people they register with their consent. Each person confirms by email before anything is sent for them, and the platform pays from a prepaid credit balance. To ask about access, email <a href="mailto:hello@trulyplaced.com?subject=TrulyPlaced%20connector%20for%20partners">hello@trulyplaced.com</a>.</p>
+<section class="dfy-sec dfy-alt" id="faq"><div class="dfy-w dfy-2">
+  <div>
+    <h2>Questions</h2>
+    <p class="dfy-sub dfy-sub18">Something else? <a class="dfy-link" href="https://wa.me/918142442139?text=Hi%20TrulyPlaced%2C%20I%20have%20a%20question%20about%20the%20connector" target="_blank" rel="noopener">Ask us on WhatsApp</a>.</p>
+  </div>
+  <div class="dfy-acc">
+    <details id="credits"><summary>What does it cost?</summary><p>Adding the connector is free. Preparing an application uses 1 credit from your TrulyPlaced plan, the same as tapping Apply in the app. Searching, matching and tracking use none. Ask Claude “how many credits do I have?” any time.</p></details>
+    <details id="account"><summary>Do I need a TrulyPlaced account?</summary><p>Yes, and it’s free to start. You can make one on the sign-in page that opens when you connect. Upload your resume and pick your target roles in the <a href="https://app.trulyplaced.com">app</a> so your matches and applications are about you.</p></details>
+    <details id="assistants"><summary>Which assistants does it work with?</summary><p>Claude, on claude.ai and the Claude apps, as a custom connector. ChatGPT also works where your plan allows custom connectors. Any assistant that supports remote MCP connectors with sign-in can use the same address.</p></details>
+    <details id="phone"><summary>Can I use it on my phone?</summary><p>Yes. Add it once on a computer at claude.ai, and it’s there in the Claude app on your phone too.</p></details>
+    <details id="partners"><summary>I run a career platform or coach job seekers</summary><p>Platforms can use the same tools with an API key, for the people they register with their consent. Each person confirms by email before anything is sent for them, and the platform pays from a prepaid credit balance. To ask about access, email <a href="mailto:hello@trulyplaced.com?subject=TrulyPlaced%20connector%20for%20partners">hello@trulyplaced.com</a>.</p></details>
+    <details id="help"><summary>Something doesn’t work</summary><p>Email <a href="mailto:hello@trulyplaced.com?subject=TrulyPlaced%20connector">hello@trulyplaced.com</a> or <a href="https://wa.me/918142442139?text=Hi%20TrulyPlaced%2C%20I%20need%20help%20with%20the%20connector" target="_blank" rel="noopener">WhatsApp us</a>. Tell us which assistant you use and what you asked; we answer within one business day.</p></details>
+  </div>
+</div></section>
 
-<h2 id="help">Help</h2>
-<p>If something doesn't work, email <a href="mailto:hello@trulyplaced.com?subject=TrulyPlaced%20connector">hello@trulyplaced.com</a> or <a href="https://wa.me/918142442139?text=Hi%20TrulyPlaced%2C%20I%20need%20help%20with%20the%20connector" target="_blank" rel="noopener">WhatsApp us</a>. Tell us which assistant you use and what you asked; we answer within one business day.</p>
-</div></article>
+<section class="dfy-sec dfy-call cn-end" id="start"><div class="dfy-w">
+  <div>
+    <h2>Try it now</h2>
+    <p class="dfy-sub dfy-sub18">Copy the address, add it in Claude, and ask for your best matches.</p>
+    <div class="cn-addr-row"><code>https://app.trulyplaced.com/<wbr>api/mcp</code><button type="button" class="cn-copy" data-copy="https://app.trulyplaced.com/api/mcp" aria-label="Copy the connector address">Copy</button></div>
+    <div class="dfy-acts">
+      <a class="dfy-btn" href="https://app.trulyplaced.com">Open the TrulyPlaced app</a>
+      <a class="dfy-link" href="#add">How to add it</a>
+    </div>
+  </div>
+  <p class="cn-meta">Last updated 4 December 2026. RepoReserve Technologies Private Limited, trading as TrulyPlaced. Claude is a trademark of Anthropic and ChatGPT is a trademark of OpenAI; TrulyPlaced is not affiliated with either.</p>
+</div></section>
 </main>
+<script>
+/* connector.html: copy buttons and the example chat's tabs. No motion. */
+(function(){
+  document.querySelectorAll('.cn-copy').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=b.getAttribute('data-copy'),done=function(){var o=b.textContent;b.textContent='Copied';b.classList.add('ok');setTimeout(function(){b.textContent=o;b.classList.remove('ok')},2000)};
+      var old=function(){if(pick(b)&&document.execCommand&&document.execCommand("copy"))done()};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,old);else old();
+    });
+  });
+  function pick(b){var c=b.parentNode.querySelector('code')||b.parentNode.querySelector('b');if(!c)return false;var r=document.createRange();r.selectNodeContents(c);var s=getSelection();s.removeAllRanges();s.addRange(r);return true}
+  var tabs=[].slice.call(document.querySelectorAll('.cn-tabs [role=tab]'));
+  function show(t,focus){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});if(focus)t.focus()}
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(t)});
+    t.addEventListener('keydown',function(e){var n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(n){e.preventDefault();show(tabs[(i+n+tabs.length)%tabs.length],true)}});
+  });
+  // a link to a question opens it
+  function open(){var d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS')d.open=true}
+  open();addEventListener('hashchange',open);
+})();
+</script>
 <footer id="team" class="ft ft3">
   <canvas class="ft3-bg" aria-hidden="true"></canvas>
   <div class="ft-in">
@@ -130,6 +527,7 @@
         <nav class="ft3-col" aria-label="Service">
           <h4>Service</h4>
           <a href="/#process">How a sprint works</a>
+          <a href="/done-for-you.html">Plans &amp; prices</a>
           <a href="/#team-live">Your specialist</a>
           <a href="/#success">Interview emails</a>
           <a href="/#faq">FAQ</a>
@@ -138,6 +536,7 @@
           <h4>Get started</h4>
           <a href="https://app.trulyplaced.com">Open the app</a>
           <a href="https://app.trulyplaced.com/jobs">Browse open jobs</a>
+          <a href="/connector.html">Use in Claude</a>
           <a href="https://calendly.com/hello-trulyplaced/career-hunt-2026" target="_blank" rel="noopener">Strategy call<svg class="ft3-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
           <a href="/login.html">Client login</a>
         </nav>
