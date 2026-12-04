@@ -4656,6 +4656,33 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
   html[data-theme="dark"] .hx-pane{background:linear-gradient(180deg,#2A2C33 0%,#202228 100%)}
 }
 @media(max-width:380px){.hx-job{gap:10px;padding:13px 12px}.hx-job img{width:38px;height:38px}.hx-job b{font-size:14.5px}.hx-job em{padding:0 8px;font-size:13px}}
+/* phones, How Autopilot works (4 Dec): the three cards read as one set in the brand blues. Each says which step it is;
+   the middle card is a pale-blue card holding a white resume sheet. Colours and type only: every animation is as it was. */
+@media(max-width:640px){
+  .hx-t::before{content:"Step 1 of 3";display:block;margin:0 0 16px;font:600 13px/1 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:.01em;color:rgba(255,255,255,.78)}
+  .hx-2 .hx-t::before{content:"Step 2 of 3";color:#0938D5}
+  .hx-3 .hx-t::before{content:"Step 3 of 3"}
+  .hx-2{color:#0B1533;background:radial-gradient(120% 64% at 100% 0%,#fff 0%,rgba(255,255,255,0) 62%),linear-gradient(180deg,#EEF3FF 0%,#D5E1FF 100%);box-shadow:inset 0 0 0 1px #D2DDFA,0 26px 50px -38px rgba(9,56,213,.55)}
+  .hx-2 .hx-p{color:#48546F}
+  .hx-2 .hx-pill{background:#0938D5;color:#fff;box-shadow:0 8px 16px -8px rgba(9,56,213,.65)}
+  .hx-pane{color:#0B1533;background:#fff;box-shadow:0 0 0 1px rgba(9,56,213,.08),0 26px 44px -28px rgba(9,40,150,.5)}
+  .hx-for{margin:0 0 16px;padding-bottom:14px;border-bottom:1px solid #E9EEFA;color:#0938D5;font-weight:600}
+  .hx-for i{background:#0938D5}
+  .hx-ln .o{color:#8C95AB}
+  .hx-ln mark{color:#0938D5;background:linear-gradient(transparent 60%,rgba(9,56,213,.15) 60%)}
+  .hx-sk span{background:#F1F5FF;color:#0B1533;box-shadow:inset 0 0 0 1px #DAE4FB}
+  .hx-sk svg{color:#fff}
+  html[data-theme="dark"] .hx-2{color:#F5F7FF;background:radial-gradient(120% 64% at 100% 0%,rgba(47,91,255,.32) 0%,rgba(47,91,255,0) 62%),linear-gradient(180deg,#131C3D 0%,#0D1430 100%);box-shadow:inset 0 0 0 1px rgba(125,162,255,.2)}
+  html[data-theme="dark"] .hx-2 .hx-t::before{color:#9DB4FF}
+  html[data-theme="dark"] .hx-2 .hx-p{color:#B3BDD9}
+  html[data-theme="dark"] .hx-2 .hx-pill{background:#2F5BFF;color:#fff;box-shadow:0 8px 16px -8px rgba(47,91,255,.7)}
+  html[data-theme="dark"] .hx-pane{color:#F5F7FF;background:linear-gradient(180deg,#1E2950 0%,#182144 100%);box-shadow:inset 0 0 0 1px rgba(125,162,255,.18),0 26px 44px -28px rgba(0,0,0,.8)}
+  html[data-theme="dark"] .hx-for{color:#9DB4FF;border-bottom-color:rgba(255,255,255,.1)}
+  html[data-theme="dark"] .hx-for i{background:#7DA2FF}
+  html[data-theme="dark"] .hx-ln .o{color:rgba(255,255,255,.5)}
+  html[data-theme="dark"] .hx-ln mark{color:#C3D1FF;background:linear-gradient(transparent 60%,rgba(125,162,255,.35) 60%)}
+  html[data-theme="dark"] .hx-sk span{background:rgba(255,255,255,.08);color:#F5F7FF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+}
 @keyframes hxPulse{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:none}}
 @keyframes hxRow{0%{opacity:0;transform:translateY(22px) scale(.97)}9%,90%{opacity:1;transform:none}97%,100%{opacity:0;transform:translateY(-8px)}}
 @keyframes hxRow2{0%,7%{opacity:0;transform:translateY(22px) scale(.97)}16%,90%{opacity:1;transform:none}97%,100%{opacity:0;transform:translateY(-8px)}}
