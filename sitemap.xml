@@ -25,6 +25,12 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://trulyplaced.com/connector.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://trulyplaced.com/privacy.html</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>yearly</changefreq>
