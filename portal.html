@@ -162,6 +162,16 @@ body{background:#fff}
 .appcard .aci{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:#eff6ff;color:#1d4ed8}
 .appcard .aci svg{width:22px;height:22px}.appcard p{margin:0;font-size:14px;color:#525252;max-width:64ch}.appcard p.fine{margin-top:6px;font-size:12.5px;color:#737373}
 .appcard .acb{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-left:54px}.appcard .btn svg{width:16px;height:16px}
+.appnav-wrap{padding:14px 0 0}
+.appnav{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 10px;border-radius:12px;background:#0938d5;color:#fff;text-decoration:none;box-shadow:0 1px 2px rgba(9,56,213,.25),0 6px 16px -8px rgba(9,56,213,.55)}
+.appnav:hover{background:#0730b8}
+.appnav:focus-visible{outline:2px solid #0938d5;outline-offset:2px}
+.appnav .ai{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:8px;background:#fff}
+.appnav .ai svg{width:22px;height:22px}
+.appnav .at{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.appnav .at b{font-size:13.5px;font-weight:600;color:#fff}
+.appnav .at small{font-size:12px;color:rgba(255,255,255,.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appnav .x{display:inline-flex;margin-left:auto;color:rgba(255,255,255,.8)}.appnav .x svg{width:14px;height:14px}
 .appslim{display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px 16px;border:1px solid var(--edge);border-radius:12px;background:#fff;color:inherit;text-decoration:none;font-size:14px;font-weight:500}
 .appslim svg{width:18px;height:18px;color:#1d4ed8}.appslim:hover{border-color:#cbd5e1}
 @media (max-width:600px){.appcard .acb{padding-left:0}.appcard .ach{gap:12px}}
@@ -403,6 +413,7 @@ body{background:#fff}
   <aside class="sb" aria-label="Your TrulyPlaced workspace">
     <a class="brand" href="/portal.html" data-go><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="116" fill="#0938d5"/><path d="M256 410C168 314 138 278 138 206 138 142 191 94 256 94s118 48 118 112c0 72-30 108-118 204z" fill="#fff"/><path d="M205 200l37 36 76-88" fill="none" stroke="#0938d5" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg><span>TrulyPlaced<small>Client portal</small></span></a>
     <nav class="nav" id="nav" aria-label="Sections"></nav>
+    <div class="appnav-wrap" id="appNav"></div>
     <div class="grow"></div>
     <div class="plancard" id="planCard" hidden></div>
     <div class="sb-foot" id="sideFoot"></div>
@@ -453,9 +464,11 @@ var IC = {
    comes back here; the app has its own sign-in
    (the same email, a code once). ---------- */
 var APP_URL = 'https://app.trulyplaced.com/app/jobs';
+// The sidebar's way into the app (owner, 2026-12-05): its own blue tile under the sections, named for the app, not "Find jobs".
+var TP_PIN = '<svg viewBox="0 0 512 512" aria-hidden="true"><path d="M256 410C168 314 138 278 138 206 138 142 191 94 256 94s118 48 118 112c0 72-30 108-118 204z" fill="#0938d5"/><path d="M205 200l37 36 76-88" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function appLinkHTML(){
-  return '<a href="' + APP_URL + '" class="ext" title="Browse jobs and send them to your specialist — opens the TrulyPlaced app">' +
-    IC.jobs + '<span>Find jobs</span><i class="x">' + IC.out + '</i></a>';
+  return '<a href="' + APP_URL + '" class="appnav" title="Browse jobs and send them to your specialist — opens the TrulyPlaced app">' +
+    '<span class="ai">' + TP_PIN + '</span><span class="at"><b>TrulyPlaced app</b><small>Find jobs · Apply for me</small></span><i class="x">' + IC.out + '</i></a>';
 }
 var APPCARD_KEY = function(){ return 'tp_appcard_' + (ME ? ME.id : ''); };
 function appCardHTML(){
@@ -543,7 +556,8 @@ function chrome(){   // the sidebar, the phone tab bar, the page title and the p
   var items = [['home', 'Dashboard', IC.dash, '#'], ['apps', 'Applications', IC.apps, '#applications'], ['resume', 'Resume', IC.res, '#resume'], ['profile', 'Profile', IC.user, '#profile'], ['settings', 'Settings', IC.set, '#settings']];
   var link = function(n, tab){ return '<a href="' + n[3] + '" data-go class="' + (cur === n[0] ? 'on' : '') + '"' + (cur === n[0] ? ' aria-current="page"' : '') + '>' + n[2] + '<span>' + n[1] + '</span>' +
     (!tab && n[0] === 'apps' && PROG && PROG.done ? '<em>' + PROG.done.toLocaleString() + '</em>' : '') + '</a>'; };
-  $('#nav').innerHTML = items.slice(0, 2).map(function(n){ return link(n); }).join('') + appLinkHTML() + items.slice(2).map(function(n){ return link(n); }).join('');
+  $('#nav').innerHTML = items.map(function(n){ return link(n); }).join('');
+  $('#appNav').innerHTML = appLinkHTML();
   $('#tabbar').innerHTML = items.map(function(n){ return link(n, true); }).join('');
   $('#pageTitle').textContent = TITLES[v] || 'Dashboard';
   var done = PROG.done || 0, tot = CL.plan_total || 0, pct = tot ? Math.min(100, Math.round(done / tot * 100)) : 0, pc = $('#planCard');
