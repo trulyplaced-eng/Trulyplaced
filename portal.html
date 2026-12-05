@@ -272,7 +272,7 @@ body{background:#fff}
   .twa svg{width:21px;height:21px}
   .rgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"sum" "view" "vers" "req";grid-template-rows:none}
   .rview{position:static;height:72vh;min-height:440px}
-  .savebar{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  .savebar{bottom:calc(102px + env(safe-area-inset-bottom,0px))}
   .ws{display:block;background:none}
   .sb{display:none}
 
@@ -303,12 +303,12 @@ body{background:#fff}
   .tabbar a.on svg{color:var(--blue)}
   .tabbar svg{width:22px;height:22px}
   .tabbar a.apply{color:#0938d5;font-weight:600}
-  .tabbar a.apply .ab{display:grid;place-items:center;width:52px;height:52px;margin:-26px 0 -3px;border-radius:999px;background:#0938d5;box-shadow:0 0 0 4px #fff,0 6px 16px -6px rgba(9,56,213,.6)}
+  .tabbar a.apply .ab{display:grid;place-items:center;width:52px;height:52px;margin:-34px 0 4px;border-radius:999px;background:#0938d5;box-shadow:0 0 0 3px #fff,0 4px 12px -6px rgba(9,56,213,.55)}
   .tabbar a.apply .ab svg{width:30px;height:30px}
   .tabbar a.apply:focus-visible{outline:2px solid #0938d5;outline-offset:2px}
   .appslim{display:none}
   .pfback{display:inline-flex!important;margin-bottom:12px}
-  .toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+  .toast{bottom:calc(108px + env(safe-area-inset-bottom,0px))}
 }
 @media (max-width:760px){ .pfgrid{grid-template-columns:minmax(0,1fr)} .qa{grid-template-columns:minmax(0,1fr) auto} .qa textarea.inp{grid-column:1} .qa .xb{grid-row:1;grid-column:2} }
 @media (max-width:420px){ .ring{display:none} }
@@ -402,6 +402,7 @@ body{background:#fff}
   .kpi:nth-child(odd){border-left:0}
   .greet h2{font-size:20px}
   .tabbar{background:#fff;box-shadow:none}
+  .view{padding-bottom:calc(124px + env(safe-area-inset-bottom,0px))}   /* the page's end clears the tab bar and the raised Apply circle */
 }
 /* ===== Requested (2026-11-24): the jobs the client asked their specialist for in the app, until each is sent (my_requests in
    sql/supabase-my-requests.sql). A strip of small cards at the top of Applications, a line on the Dashboard. ===== */
