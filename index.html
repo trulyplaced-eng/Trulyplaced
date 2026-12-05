@@ -2635,6 +2635,723 @@ html[data-theme="dark"] body #tpBar .mobnav{border-top-color:rgba(255,255,255,.0
 @media(max-width:900px){html[data-theme="dark"] body #tpBar .cb-search{background:transparent;border-color:transparent}html[data-theme="dark"] body #tpBar .cb-search svg{color:#FAFAFA}}
 
 </style>
+<!-- Styles for the sections below, kept in the head so a slow phone never draws a section before its styles arrive (5 Dec 2026). -->
+<style>
+/* hero: one quiet line with the three assistants' icons (headline untouched: A/B test headline-1) */
+.cx-ai{display:inline-flex;align-items:center;gap:9px;flex-basis:100%;width:fit-content;max-width:fit-content;margin:4px 0 0 2px;font:500 14px/20px "Inter",system-ui,sans-serif;color:rgba(255,255,255,.94);text-decoration:none;text-shadow:0 1px 8px rgba(10,30,70,.35)}
+.cx-ai-i{display:inline-flex}
+.cx-ai-i i{display:grid;place-items:center;width:26px;height:26px;border-radius:99px;background:#fff;color:#0A0A0B;box-shadow:0 0 0 2px rgba(255,255,255,.55),0 2px 8px rgba(10,30,70,.18)}
+.cx-ai-i i+i{margin-left:-7px}
+.cx-ai-i svg{width:15px;height:15px;fill:currentColor}
+.cx-ai-i svg.claude{color:#D97757}
+.cx-ai>svg{width:15px;height:15px;flex:none}
+.cx-ai span.cx-ai-t{text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);text-underline-offset:4px}
+html:not([data-theme="dark"]) .cx.prism .cx-ai{color:#0A0A0B;text-shadow:none}
+html:not([data-theme="dark"]) .cx.prism .cx-ai span.cx-ai-t{text-decoration-color:rgba(10,10,11,.3)}
+.cx-ai:focus-visible{outline:2px solid #0938D5;outline-offset:3px;border-radius:6px}
+
+.aiq{background:#fff;padding:128px 32px 0}
+html[data-theme="dark"] .aiq{background:var(--bg)}
+.aiq-stage{--deep:#070A16;--panel:#0F1530;--panel2:#161E45;--edge:rgba(255,255,255,.09);--sub:#AEB6D4;position:relative;isolation:isolate;overflow:hidden;max-width:1120px;margin:0 auto;border-radius:36px;background:var(--deep);color:#fff;text-align:center;padding:64px 40px 0;font-family:"Inter",system-ui,sans-serif}
+html[data-theme="dark"] .aiq-stage{--deep:#0B1024;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.aiq-stage::before{content:"";position:absolute;inset:0;z-index:-2;background-image:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1.4px);background-size:24px 24px;-webkit-mask-image:radial-gradient(ellipse 75% 60% at 50% 25%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 75% 60% at 50% 25%,#000 20%,transparent 75%)}
+.aiq-stage::after{content:"";position:absolute;z-index:-1;left:50%;bottom:-330px;width:1200px;height:700px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(28,78,255,.85),rgba(9,56,213,.35) 55%,rgba(9,56,213,0))}
+.aiq .ico{width:1em;height:1em;flex:none;fill:currentColor}
+.aiq .ico.claude{color:#D97757}
+.aiq-hub{display:flex;align-items:center;justify-content:center;gap:10px}
+.aiq-tile{display:inline-grid;place-items:center;width:60px;height:60px;border-radius:18px;background:#fff;color:#0A0A0B}
+.aiq-tile .ico{width:32px;height:32px}
+.aiq-tile.tp{background:#0938D5}.aiq-tile.tp .ico{width:60px;height:60px}
+.aiq-line{width:72px;height:2px;margin:0 6px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.75) 0 6px,transparent 6px 14px);animation:aiqFlow 1s linear infinite}
+@keyframes aiqFlow{to{background-position:14px 0}}
+.aiq-h{margin:36px 0 0;font:600 64px/1.02 "Geist",system-ui,sans-serif;letter-spacing:-.045em;color:#fff;text-wrap:balance}
+.aiq-p{margin:20px auto 0;max-width:30em;font:400 19px/28px "Inter",system-ui,sans-serif;color:var(--sub)}
+.aiq-acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin-top:30px}
+.aiq-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;background:#fff;color:#0A0F24;font:600 16.5px/1 "Inter",system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.aiq-btn .ico{width:20px;height:20px}
+.aiq-btn:hover{background:#E4E9FF}
+.aiq-btn.ghost{background:rgba(255,255,255,.1);color:#fff}
+.aiq-btn.ghost:hover{background:rgba(255,255,255,.18)}
+.aiq-btn:focus-visible{outline:3px solid #7C97FF;outline-offset:3px}
+.dm2{margin:52px auto 0;max-width:820px;text-align:left;background:var(--panel);border:1px solid var(--edge);border-bottom:0;border-radius:28px 28px 0 0;padding:22px 22px 0;font:400 16px/1.45 "Inter",system-ui,sans-serif;color:#fff}
+.dm2 p{margin:0}
+.dm2-u{margin:0 0 0 auto!important;width:fit-content;max-width:84%;min-height:46px;background:var(--panel2);border-radius:18px 18px 6px 18px;padding:12px 16px}
+.dm2-c{display:inline-block;width:2px;height:1.05em;margin-left:2px;background:#fff;vertical-align:-.16em;animation:dm2Blink 1s steps(1) infinite}
+@keyframes dm2Blink{50%{opacity:0}}
+.dm2-tool{display:flex;align-items:center;gap:10px;margin:18px 0 14px!important;font-size:14.5px;color:var(--sub)}
+.dm2-tool .ico{width:22px;height:22px;border-radius:6px}
+.dm2-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dm2-card{background:var(--panel2);border-radius:18px 18px 0 0;padding:16px 16px 26px}
+.dm2-card img{display:block;width:38px;height:38px;border-radius:10px;background:#fff;object-fit:contain}
+.dm2-card b{display:block;margin-top:14px;font:600 16.5px/1.3 "Geist",system-ui,sans-serif;letter-spacing:-.015em}
+.dm2-card small{display:block;margin-top:2px;font-size:13.5px;color:var(--sub)}
+.dm2-card em{display:block;margin-top:16px;font:600 34px/1 "Geist",system-ui,sans-serif;font-style:normal;letter-spacing:-.04em;color:#8FA6FF}
+.dm2-card em i{font:500 13.5px/1 "Inter",system-ui,sans-serif;font-style:normal;letter-spacing:0;color:var(--sub);margin-left:6px}
+.dm2.play .dm2-r{opacity:0;transform:translateY(12px)}
+.dm2.play .dm2-r.on{opacity:1;transform:none;transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+@media(prefers-reduced-motion:reduce){.dm2-c,.aiq-line{animation:none}}
+@media(max-width:900px){.aiq-h{font-size:48px}}
+@media(max-width:640px){
+  main#top>.aiq{order:4}
+  .cx-ai{align-self:center;margin:14px auto 0!important;font-size:14px}
+  html .cx .cx-ai,html:not([data-theme="dark"]) .cx.prism .cx-ai{color:#fff;text-shadow:0 1px 10px rgba(0,58,140,.35)}
+  html:not([data-theme="dark"]) .cx.prism .cx-ai span.cx-ai-t{text-decoration-color:rgba(255,255,255,.6)}
+  .aiq{padding:72px 12px 0}
+  .aiq-stage{border-radius:28px;padding:44px 16px 0}
+  .aiq-tile{width:50px;height:50px;border-radius:15px}.aiq-tile .ico{width:27px;height:27px}.aiq-tile.tp .ico{width:50px;height:50px}
+  .aiq-hub{gap:8px}.aiq-line{width:30px;margin:0 2px}
+  .aiq-h{margin-top:28px;font-size:36px;line-height:1.04}
+  .aiq-p{margin-top:14px;font-size:16px;line-height:24px}
+  .aiq-acts{flex-direction:column;align-items:stretch;margin-top:24px}
+  .dm2{margin-top:36px;padding:14px 14px 0;border-radius:22px 22px 0 0;font-size:15px}
+  .dm2-cards{grid-template-columns:minmax(0,1fr);gap:8px}
+  .dm2-card{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:0 12px;border-radius:16px;padding:12px 14px}
+  .dm2-card:last-child{border-radius:16px 16px 0 0;padding-bottom:20px}
+  .dm2-card img{grid-row:1/3}
+  .dm2-card b{margin:0;font-size:15px}.dm2-card small{grid-column:2;margin:0}
+  .dm2-card em{grid-column:3;grid-row:1/3;margin:0;font-size:22px}.dm2-card em i{display:none}
+}
+</style>
+<style>
+/* The name beside the mark wipes in left to right behind a soft edge (and back out), like a word being written:
+   on the homepage once its big "TrulyPlaced" has scrolled away, on other pages as they open (site.js / below). */
+#tpBar .cb-name{display:inline-block!important;font:700 20px/1 "Poppins","Geist",system-ui,sans-serif;letter-spacing:-.02em;color:#121a33;
+  -webkit-mask-image:linear-gradient(90deg,#000 0 40%,transparent 60% 100%);mask-image:linear-gradient(90deg,#000 0 40%,transparent 60% 100%);
+  -webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-position:100% 0;mask-position:100% 0;transition:-webkit-mask-position .6s cubic-bezier(.65,0,.35,1),mask-position .6s cubic-bezier(.65,0,.35,1)}
+#tpBar.cb-named .cb-name{-webkit-mask-position:0 0;mask-position:0 0}
+/* room for the y's tail inside the wipe's mask (the mask covers only the box) */
+#tpBar .cb-name{padding:.2em 0 .28em;margin:-.2em 0 -.28em}
+html[data-theme="dark"] #tpBar .cb-name{color:#F5F5F7}
+@media(max-width:380px){#tpBar .cb-name{font-size:18px}}
+@media(prefers-reduced-motion:reduce){#tpBar .cb-name{transition:none}}
+</style>
+<style>
+/* Phones: "Try it free" in the bar grows in and out instead of popping. It opens to its width while it fades and
+   settles in (so "Client login" glides across rather than jumping), over 0.8s. */
+@media(max-width:640px){
+  #tpBar .cb-pill.cb-app{display:inline-flex!important;max-width:124px;overflow:hidden;opacity:1;transform:none;visibility:visible;
+    transition:max-width .8s cubic-bezier(.65,0,.35,1),padding .8s cubic-bezier(.65,0,.35,1),margin .8s cubic-bezier(.65,0,.35,1),opacity .55s ease .3s,transform .7s cubic-bezier(.2,.8,.2,1) .2s,visibility 0s linear 0s!important}
+  #tpBar.cb-named .cb-pill.cb-app{display:inline-flex!important;max-width:0!important;padding-left:0!important;padding-right:0!important;margin-left:-6px!important;
+    opacity:0;transform:scale(.88);visibility:hidden;pointer-events:none;
+    transition:max-width .8s cubic-bezier(.65,0,.35,1),padding .8s cubic-bezier(.65,0,.35,1),margin .8s cubic-bezier(.65,0,.35,1),opacity .25s ease,transform .3s ease,visibility 0s linear .8s!important}
+  #tpBar .cb-pill.cb-login{transition:transform .8s cubic-bezier(.65,0,.35,1)}
+}
+@media(max-width:640px) and (prefers-reduced-motion:reduce){
+  #tpBar .cb-pill.cb-app,#tpBar.cb-named .cb-pill.cb-app{transition:none!important}
+}
+</style>
+<style>
+/* the one verified tick on the site: under "Real interview emails", where it vouches for what it sits on */
+.emx-verified{display:flex;width:fit-content;align-items:center;gap:7px;margin:18px auto 0;padding:6px 12px 6px 8px;border-radius:999px;background:#fff;border:1px solid rgba(10,10,11,.08);box-shadow:0 6px 18px -12px rgba(18,26,51,.3);font:500 13px/1 "Inter",ui-sans-serif,system-ui,sans-serif;color:#52525B}
+.emx-verified b{font-weight:600;color:#0A0A0B}
+.emx-tick{width:18px;height:18px;flex:none}
+@media(max-width:640px){.emx-verified{margin:14px 0 0}}
+html[data-theme="dark"] .emx-verified{background:#141418;border-color:rgba(255,255,255,.1);box-shadow:none;color:#A1A1AA}
+html[data-theme="dark"] .emx-verified b{color:#F5F5F7}
+</style>
+<style>
+/* cos-theme: the companies' marks in the page's own ink (not each brand's colours), so the row reads as part of the page;
+   a mark shows its real colours while the pointer is on it. Dark mode: white, as before. */
+.cos-g li{filter:grayscale(1) brightness(0) opacity(.62);transition:filter .25s ease}
+@media(hover:hover){.cos-g li:hover{filter:none}}
+html[data-theme="dark"] .cos-g li{filter:grayscale(1) brightness(0) invert(1) opacity(.7)}
+@media(hover:hover){html[data-theme="dark"] .cos-g li:hover{filter:grayscale(1) brightness(0) invert(1)}}
+html[data-theme="dark"] .cos-g img,html[data-theme="dark"] .cos-g .wmt img{filter:none}
+@media(prefers-reduced-motion:reduce){.cos-g li{transition:none}}
+</style>
+<style>
+/* ta-full: the hero's app window shows the whole screen (it was a fixed 736px, slicing its last row, the account row and
+   the last similar job): as tall as its contents, with room under the list. */
+.ta-app{height:auto!important;min-height:736px}
+.ta-main{padding-bottom:28px!important}
+</style>
+<style>
+/* cta-pill: one main button across the page: a black pill that says what you get ("Start free now") and opens the app;
+   the strategy call is a text link beside it. The hero keeps its own two buttons. */
+.cx-btn.p.emx-btn,.fqh-btn.p,.cx-btn.p.ft3-btn{height:46px!important;padding:0 26px!important;border-radius:999px!important;gap:0!important;
+  font:500 15.5px/1 "Inter",ui-sans-serif,system-ui,sans-serif!important;letter-spacing:-.005em!important}
+#tpBar .mobnav .mobnav-cta{border-radius:999px!important;justify-content:center;text-align:center}
+
+/* phone menu: one button, a short list, two contact tiles, appearance. No new motion. */
+.mobnav .mn-lab,.mobnav .mn-ch{display:none}
+@media(max-width:900px){
+  #tpBar .mobnav{padding:14px 20px 16px!important;max-height:calc(100dvh - 60px);overflow-y:auto;overscroll-behavior:contain}
+  #tpBar .mobnav .mobnav-cta{margin:0!important;height:52px;font-size:16px!important}
+  #tpBar .mobnav .mn-lab{display:block;margin:22px 0 4px;font:600 12px/1 "Inter",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8A8F9C}
+  #tpBar .mobnav a.mn-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0;min-height:50px;font-size:17px;font-weight:500;letter-spacing:-.01em;border-bottom:1px solid #EEF0F4}
+  #tpBar .mobnav a.mn-row:last-of-type{border-bottom:1px solid #EEF0F4}
+  #tpBar .mobnav .mn-lab+a.mn-row~a.mn-row:nth-of-type(7){border-bottom:0}
+  #tpBar .mobnav .mn-ch{display:block;width:18px;height:18px;flex:none;color:#B4B8C2}
+  #tpBar .mobnav .mn-duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:8px}
+  #tpBar .mobnav a.mn-tile{display:flex;align-items:center;gap:10px;padding:12px;min-height:60px;border:0;border-radius:14px;background:#F4F5FA}
+  #tpBar .mobnav a.mn-tile svg{width:22px;height:22px;flex:none;color:#0938D5}
+  #tpBar .mobnav a.mn-wa svg{color:#1DA851}
+  #tpBar .mobnav a.mn-tile span{display:block;min-width:0}
+  #tpBar .mobnav a.mn-tile b{display:block;font:600 14px/1.2 "Inter",system-ui,sans-serif;color:var(--ink)}
+  #tpBar .mobnav a.mn-tile i{display:block;margin-top:3px;font:400 12.5px/1.2 "Inter",system-ui,sans-serif;color:#6B7180}
+  #tpBar .mobnav .mobnav-theme{margin-top:16px;padding:14px 0 0!important;border-top:1px solid #EEF0F4}
+  #tpBar .mobnav .mobnav-theme span{font-size:15px;font-weight:500}
+  html[data-theme="dark"] #tpBar .mobnav a.mn-row,html[data-theme="dark"] #tpBar .mobnav a.mn-row:last-of-type{border-bottom-color:rgba(255,255,255,.08)}
+  html[data-theme="dark"] #tpBar .mobnav .mn-ch{color:rgba(255,255,255,.35)}
+  html[data-theme="dark"] #tpBar .mobnav a.mn-tile{background:rgba(255,255,255,.07)}
+  html[data-theme="dark"] #tpBar .mobnav a.mn-tile svg{color:#8FA6FF}
+  html[data-theme="dark"] #tpBar .mobnav a.mn-wa svg{color:#3DDC84}
+  html[data-theme="dark"] #tpBar .mobnav a.mn-tile i{color:#A3A8B8}
+  html[data-theme="dark"] #tpBar .mobnav .mobnav-theme{border-top-color:rgba(255,255,255,.08)}
+}
+.cx-fine a{color:inherit;text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:3px}
+.cx-fine a:hover{opacity:.8}
+@media(max-width:640px){.cx-btn.p.emx-btn,.fqh-btn.p{height:48px!important}}
+/* hero on desktop: "Start free in the app" is the filled button, the strategy call the outlined one (phones already lead with the app) */
+@media(min-width:641px){
+  .cx-cta .cx-btn.s{background:#fff;color:#0F1733;border-color:transparent;box-shadow:0 10px 26px -14px rgba(10,30,70,.55)}
+  .cx-cta .cx-btn.s:hover{background:#fff;border-color:transparent}
+  .cx-cta .cx-btn.p{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.7);box-shadow:none}
+  .cx-cta .cx-btn.p:hover{border-color:#fff;background:rgba(255,255,255,.14)}
+  html:not([data-theme="dark"]) .cx.prism .cx-cta .cx-btn.s{background:#0A0A0B;color:#fff;border-color:transparent;box-shadow:0 10px 26px -14px rgba(0,0,0,.5)}
+  html:not([data-theme="dark"]) .cx.prism .cx-cta .cx-btn.s:hover{background:#27272A}
+  html:not([data-theme="dark"]) .cx.prism .cx-cta .cx-btn.p{background:rgba(255,255,255,.55);color:#0A0A0B;border:1px solid rgba(10,10,11,.28);box-shadow:none;text-shadow:none}
+  html:not([data-theme="dark"]) .cx.prism .cx-cta .cx-btn.p:hover{border-color:#0A0A0B;background:rgba(255,255,255,.8)}
+}
+/* interview emails: the button sits in a bar the width of the inbox, with a line that says why to press it */
+@media(min-width:641px){
+  .emx .emx-cta{max-width:1056px;margin:20px auto 0;padding:16px 16px 16px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px;text-align:left;
+    border-radius:16px;background:#FAFAFA;border:1px solid rgba(10,10,11,.07)}
+  .emx-next{margin:0;font:400 16px/24px "Inter",system-ui,sans-serif;letter-spacing:-.01em;color:#52525B}
+  .emx-next b{font-weight:600;color:#0A0A0B}
+  html[data-theme="dark"] .emx .emx-cta{background:#141416;border-color:rgba(255,255,255,.09)}
+  html[data-theme="dark"] .emx-next{color:#A1A1AA}
+  html[data-theme="dark"] .emx-next b{color:#F5F5F7}
+}
+@media(max-width:640px){.emx-next{display:none}}
+
+/* ===== how Autopilot works: an ElevenLabs-style bento. Centred heading, two tabs, picture cards with a caption on a
+   dark fade, and two small number tiles that stagger the grid. ===== */
+.hw{background:#fff;padding:112px 32px 0}
+.hw-in{max-width:1120px;margin:0 auto}
+.hw-h{margin:0 auto;text-align:center;font:500 40px/46px "Geist",system-ui,sans-serif;letter-spacing:-.034em;color:#0A0A0B}
+.hb-tabs{display:flex;width:max-content;margin:24px auto 0;padding:3px;border-radius:99px;border:1px solid #E7E7EA;background:#FAFAFA}
+.hb-tabs button{height:40px;padding:0 20px;border:0;border-radius:99px;background:none;font:500 15px/1 "Inter",system-ui,sans-serif;letter-spacing:-.01em;color:#71717A;cursor:pointer;transition:background-color .2s ease,color .2s ease,box-shadow .2s ease}
+.hb-tabs button[aria-selected="true"]{background:#fff;color:#0A0A0B;box-shadow:0 1px 2px rgba(10,10,11,.08),0 0 0 1px rgba(10,10,11,.06)}
+.hb-tabs button:focus-visible{outline:2px solid #0938D5;outline-offset:2px}
+.hb-p{margin-top:36px}
+.hb-p:not([hidden]){animation:hbIn .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes hbIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hb-g{display:grid;grid-template-columns:1fr 1.52fr 1fr;gap:14px;align-items:stretch}
+.hb-col{display:flex;flex-direction:column;gap:14px}
+.hb-c{position:relative;overflow:hidden;margin:0;border-radius:18px;background:#0A0A0B;isolation:isolate}
+.hb-a,.hb-c3{aspect-ratio:1}
+.hb-b{min-height:100%}
+.hb-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.hb-c:has(.hb-mail){background:radial-gradient(120% 90% at 100% 0%,#2453D8 0%,#0F1733 60%)}
+.hb-c .hb-mail{inset:auto;left:20px;top:64px;width:calc(100% + 60px);height:auto;max-height:none;object-fit:initial;border-radius:12px;box-shadow:0 18px 40px -18px rgba(0,0,0,.6);transform-origin:0 0}
+.hb-c:hover .hb-mail{transform:translateY(-4px)}
+.hb-c.hb-c:has(.hb-mail)::after{background:linear-gradient(180deg,rgba(15,23,51,0) 40%,rgba(15,23,51,.88) 70%,#0F1733 92%)}
+.hb-c.hb-b::after{background:linear-gradient(180deg,rgba(6,24,96,0) 42%,rgba(6,24,96,.86) 74%,#061860 100%)}
+.hb-c::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,10,11,0) 38%,rgba(10,10,11,.78) 100%)}
+.hb-c:hover .hb-bg{transform:scale(1.03)}
+.hb-cap{position:absolute;left:22px;right:22px;bottom:20px;margin:0;font:500 17px/24px "Inter",system-ui,sans-serif;letter-spacing:-.015em;color:#fff;text-wrap:pretty}
+.hb-chips{position:absolute;left:20px;top:20px;display:flex;flex-wrap:wrap;gap:6px}
+.hb-chip{display:inline-flex;align-items:center;justify-content:center;height:30px;min-width:30px;padding:0 6px;border-radius:9px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.hb-chip img{width:18px;height:18px;object-fit:contain}
+.hb-txt{padding:0 10px;font:500 12.5px/1 "Inter",system-ui,sans-serif;color:#0A0A0B;letter-spacing:-.005em}
+.hb-sky{position:absolute;inset:0;z-index:-3;background:radial-gradient(90% 70% at 50% 0%,#9CCBFF 0%,#4C8DF6 45%,#0938D5 100%)}
+.hb-ph{position:absolute;left:50%;top:34px;width:56%;transform:translateX(-50%);z-index:-2;padding:5px;border-radius:38px;background:#050506;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.hb-ph img{display:block;width:100%;height:auto;border-radius:33px}
+.hb-b:hover .hb-ph{transform:translateX(-50%) translateY(-4px)}
+.hb-ph{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.hb-t{width:calc(50% - 7px);aspect-ratio:1;border-radius:18px;background:#F4F4F5;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:16px}
+.hb-tr{align-self:flex-end}
+.hb-tl{align-self:flex-start}
+.hb-t b{font:600 30px/1 "Geist",system-ui,sans-serif;letter-spacing:-.035em;color:#0A0A0B}
+.hb-t span{font:400 13px/17px "Inter",system-ui,sans-serif;color:#71717A}
+html[data-theme="dark"] .hw{background:var(--bg)}
+html[data-theme="dark"] .hw-h{color:#F5F5F7}
+html[data-theme="dark"] .hb-tabs{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)}
+html[data-theme="dark"] .hb-tabs button{color:#A1A1AA}
+html[data-theme="dark"] .hb-tabs button[aria-selected="true"]{background:#F5F5F7;color:#0A0A0B;box-shadow:none}
+html[data-theme="dark"] .hb-t{background:rgba(255,255,255,.06)}
+html[data-theme="dark"] .hb-t b{color:#F5F5F7}
+html[data-theme="dark"] .hb-t span{color:#98989D}
+@media(max-width:900px){
+  .hb-g{grid-template-columns:1fr 1fr}
+  .hb-b{grid-column:1/-1;grid-row:1;min-height:0;aspect-ratio:4/3.4}
+  .hb-ph{width:44%}
+}
+@media(max-width:640px){
+  .hw{padding:80px 20px 0}
+  .hw-h{font-size:26px;line-height:32px}.hw-br{display:none}
+  .hb-tabs button{height:36px;padding:0 15px;font-size:14px}
+  .hb-p{margin-top:24px}
+  .hb-g{grid-template-columns:1fr 1fr;gap:12px}
+  .hb-col{display:contents}
+  .hb-b{grid-column:1/-1;grid-row:auto;order:1;aspect-ratio:4/5}
+  .hb-a{grid-column:1/-1;order:2}
+  .hb-tr{order:3}.hb-tl{order:4}
+  .hb-c3{grid-column:1/-1;order:5}
+  .hb-ph{width:62%}
+  .hb-a,.hb-c3{aspect-ratio:5/4}
+  .hb-t{width:auto;aspect-ratio:auto;min-height:0;padding:18px 16px 16px;justify-content:flex-start}
+  .hb-cap{font-size:16px;line-height:22px;left:18px;right:18px;bottom:16px}
+}
+@supports (animation-timeline:view()){
+  @media(prefers-reduced-motion:no-preference){
+    .hw-h{animation:hwInk linear both;animation-timeline:view();animation-range:entry 10% cover 35%}
+    html[data-theme="dark"] .hw-h{animation-name:hwInkD}
+  }
+}
+
+/* logo chips: an outline ring a few pixels out from the tile (like an app icon being picked). A row of chips takes
+   turns: the picked one is in colour with its ring, the rest go grey; a single chip just breathes its ring. */
+.hb-chip{position:relative}
+.hb-lg{width:36px;height:36px;min-width:0;padding:0;border-radius:10px}
+.hb-lg img{width:22px;height:22px}
+.hb-chips{gap:12px}
+.hb-chip::after{content:"";position:absolute;inset:-5px;border-radius:14px;border:2px solid var(--rc,#fff);opacity:0;transform:scale(.86);pointer-events:none}
+.hb-chips:not(.hb-cyc) .hb-chip::after{animation:hbRing 3.2s cubic-bezier(.2,.7,.2,1) infinite}
+.hb-cyc .hb-chip{animation:hbPick 6.4s linear infinite}
+.hb-cyc .hb-chip::after{animation:hbPickRing 6.4s cubic-bezier(.2,.7,.2,1) infinite}
+.hb-cyc .hb-chip:nth-child(2),.hb-cyc .hb-chip:nth-child(2)::after{animation-delay:-4.8s}
+.hb-cyc .hb-chip:nth-child(3),.hb-cyc .hb-chip:nth-child(3)::after{animation-delay:-3.2s}
+.hb-cyc .hb-chip:nth-child(4),.hb-cyc .hb-chip:nth-child(4)::after{animation-delay:-1.6s}
+@keyframes hbRing{0%{opacity:0;transform:scale(.86)}18%,62%{opacity:1;transform:none}80%,100%{opacity:0;transform:scale(1.04)}}
+@keyframes hbPickRing{0%{opacity:0;transform:scale(.86)}4%,21%{opacity:1;transform:none}25%,100%{opacity:0;transform:scale(1.04)}}
+@keyframes hbPick{0%,24%{filter:none;opacity:1}28%,96%{filter:grayscale(1);opacity:.55}100%{filter:none;opacity:1}}
+@media(max-width:640px){.hb-lg{width:34px;height:34px}.hb-chips{gap:11px}}
+@media(prefers-reduced-motion:reduce){.hb-chip,.hb-chip::after{animation:none!important}.hb-chips:not(.hb-cyc) .hb-chip::after{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.hb-p:not([hidden]){animation:none}.hb-bg,.hb-ph{transition:none}}
+@keyframes hwInk{from{color:#B4B7C2}to{color:#0A0A0B}}
+@keyframes hwInkD{from{color:#4A4D57}to{color:#F5F5F7}}
+
+/* ===== phone polish (13 Nov): one rhythm between sections, every section starts the same way (left heading, 21/28),
+   the logo row is an even grid that fits, and each closing block has a real button. ===== */
+@media(max-width:640px){
+  /* rhythm: 72px between sections instead of 96 */
+  .tm,.emx,.spx-sec{padding-top:72px!important}
+  .hw{padding:72px 20px 0}
+  .fqh{padding:72px 0 64px!important}
+  footer.ft3{margin-top:0!important}
+
+  /* How Autopilot works: the same left heading as the other sections; the tabs are a full-width switch */
+  .hw-h{margin:0;text-align:left;font:600 21px/28px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:-.022em;color:#1D1D1F}
+  html[data-theme="dark"] .hw-h{color:#F5F5F7}
+  .hb-tabs{width:100%;margin:16px 0 0}
+  .hb-tabs button{flex:1;height:40px;padding:0 8px;font-size:14.5px}
+  .hb-p{margin-top:16px}
+
+  /* logos: four equal columns, two rows; every mark centred in its cell, in the page's ink like on computers */
+  .cos{padding:64px 20px 0!important}
+  .cos-g{grid-template-columns:repeat(4,minmax(0,1fr))!important;justify-content:normal!important;justify-items:center!important;gap:26px 6px!important;margin:24px 0 0!important}
+  .cos-g li{width:100%;display:flex!important;justify-content:center!important;align-items:center!important;filter:grayscale(1) brightness(0) opacity(.62)!important}
+
+  /* interview emails: a real button, not a line of text */
+  .emx-cta .emx-btn{display:flex!important;width:100%!important;height:48px!important;padding:0 20px!important;border-radius:999px!important;background:#0A0A0B!important;color:#fff!important;
+    justify-content:center!important;font:600 15px/1 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important}
+  html[data-theme="dark"] .emx .emx-cta .emx-btn{background:#fff!important;color:#0A0A0B!important}
+  .emx-cta{margin-top:20px!important}
+
+  /* footer: its headline gets its button back */
+  .ft3 .ft3-cta{display:flex;flex-direction:column;align-items:stretch;gap:14px;margin-top:20px}
+  .ft3 .ft3-cta .ft3-btn{width:100%;height:48px!important;justify-content:center}
+  .ft3 .ft3-ghost{align-self:center;font-size:14px}
+  .ft3-cols{margin-top:36px!important}
+
+  /* FAQ rows run the full width, like everything else */
+  .fqh .faq-list{width:100%!important;align-self:stretch!important}
+
+  /* easy to tap: at least 44px tall for the hero's text link and the sprint's step tabs */
+  .cx-cta{gap:6px!important}
+  .cx-cta .cx-btn.p{padding:11px 0!important}
+  .spx-tabs button{padding:13px 0 4px}
+}
+/* narrow phones: Client login on one line */
+@media(max-width:380px){#tpBar .cb-pill.cb-login{padding:0 14px!important;white-space:nowrap}#tpBar .cb-mark{width:32px;height:32px}}
+
+/* ===== phones: How Autopilot works as three large cards, each with a live visual. A card is nearly a screen tall, so
+   one idea is in view at a time; its animation runs only while the card is on screen. ===== */
+.hx{display:none}
+@media(max-width:640px){
+  #hbP1{display:none!important}
+  .hw-h{font:600 28px/34px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:-.03em}
+  .hx{display:grid;gap:14px;margin-top:20px}
+  .hx-c{position:relative;overflow:hidden;isolation:isolate;margin:0;padding:32px 24px 26px;border-radius:32px;color:#fff;min-height:520px;display:flex;flex-direction:column}
+  .hx-t{margin:0;font:600 28px/36px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:-.025em;color:inherit;text-wrap:balance}
+  .hx-p{margin:12px 0 0;font:400 16px/24px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:rgba(255,255,255,.86)}
+  .hx-pill{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px 0 10px;margin:0 2px;border-radius:99px;vertical-align:3px;white-space:nowrap;
+    font-size:.86em;background:rgba(255,255,255,.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),inset 0 1px 6px rgba(255,255,255,.18)}
+  .hx-pill svg{width:17px;height:17px;flex:none}
+  .hx-v{position:relative;margin-top:auto;padding-top:28px}
+
+  /* 1 · finds: blue sky card; matched jobs arrive one by one */
+  .hx-1{background:linear-gradient(165deg,#6E9BFF 0%,#3A72FF 42%,#0938D5 100%);box-shadow:inset 1.5px 1.5px 8px rgba(255,255,255,.18),0 26px 50px -36px rgba(9,56,213,.8)}
+  .hx-1::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(110% 60% at 85% 0%,rgba(255,255,255,.28),transparent 60%)}
+  .hx-st{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 14px;font:500 13.5px/18px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:rgba(255,255,255,.9)}
+  .hx-st i{width:8px;height:8px;border-radius:9px;background:#fff;animation:hxPulse 1.6s ease-in-out infinite}
+  .hx-job{display:flex;align-items:center;gap:12px;margin-top:12px;padding:15px 14px;border-radius:20px;background:#fff;color:#0A0A0B;box-shadow:0 14px 28px -18px rgba(3,20,80,.55);
+    animation:hxRow 7s cubic-bezier(.2,.75,.2,1) infinite both}
+  .hx-job:nth-of-type(2){animation-name:hxRow2}
+  .hx-job:nth-of-type(3){animation-name:hxRow3}
+  .hx-job img{width:44px;height:44px;padding:4px;flex:none;border-radius:11px;border:1px solid #EDEDF0;object-fit:contain;background:#fff}
+  .hx-job>span{flex:1;min-width:0}
+  .hx-job b{display:block;font:600 16px/22px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hx-job small{display:block;font:400 13px/18px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#6E6E73;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hx-job em{flex:none;height:30px;padding:0 11px;border-radius:99px;display:grid;place-items:center;background:#EAF0FF;color:#0938D5;font:600 13.5px/1 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-style:normal}
+
+  /* 2 · tailors: light card with a dark glass pane; two resume lines rewrite themselves, the job's skills tick on */
+  .hx-2{color:#263043;background:radial-gradient(92% 124% at 50% 99%,rgba(221,226,238,.75) 55%,rgba(187,197,221,.55) 100%),#F4F6FA;box-shadow:inset 0 0 0 1px #E3E7EF,inset 0 2px 10px rgba(255,255,255,.9)}
+  .hx-2 .hx-p{color:#8C929D}
+  .hx-2 .hx-pill{background:#fff;color:#0938D5;box-shadow:inset 0 0 0 1px #E3E7EF,0 4px 10px -6px rgba(15,23,51,.25)}
+  .hx-pane{padding:22px 20px 20px;border-radius:22px;color:#fff;background:linear-gradient(180deg,#4A4B52 0%,#3A3B41 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 22px 40px -26px rgba(15,23,51,.7)}
+  .hx-for{display:flex;align-items:center;gap:8px;margin:0 0 14px;font:500 12.5px/16px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:rgba(255,255,255,.7)}
+  .hx-for i{width:7px;height:7px;border-radius:9px;background:#7DA2FF;animation:hxPulse 1.6s ease-in-out infinite}
+  .hx-ln{position:relative;height:52px;margin:0 0 12px;font:400 16px/26px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em}
+  .hx-ln span{position:absolute;inset:0}
+  .hx-ln .o{color:rgba(255,255,255,.55);opacity:0;animation:hxOld 8s ease infinite both}
+  .hx-ln .n{animation:hxNew 8s cubic-bezier(.2,.75,.2,1) infinite both}
+  .hx-ln.l2 .o{animation-name:hxOld2}.hx-ln.l2 .n{animation-name:hxNew2}
+  .hx-ln mark{color:inherit;background:linear-gradient(transparent 58%,rgba(125,162,255,.5) 58%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .hx-sk{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+  .hx-sk span{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px 0 9px;border-radius:99px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);font:500 13px/1 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    animation:hxSk 8s cubic-bezier(.2,.9,.3,1.2) infinite both}
+  .hx-sk span:nth-child(2){animation-name:hxSk2}.hx-sk span:nth-child(3){animation-name:hxSk3}
+  .hx-sk svg{width:14px;height:14px;padding:2px;border-radius:99px;background:#22A55A}
+
+  /* 3 · applies: navy card; the form fills row by row, it is sent, and an interview invite drops in */
+  .hx-3{background:radial-gradient(120% 80% at 100% 0%,#2453D8 0%,#0F1733 62%);box-shadow:inset 1.5px 1.5px 8px rgba(255,255,255,.1)}
+  .hx-3 .hx-v{padding-top:98px}
+  .hx-3 .hx-toast{top:24px}
+  .hx-toast{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:99px;background:#000;box-shadow:0 14px 30px -14px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.1);
+    animation:hxToast 9s cubic-bezier(.32,.72,0,1) infinite both}
+  .hx-toast i{width:40px;height:40px;flex:none;border-radius:99px;display:grid;place-items:center;background:#2F5BFF}
+  .hx-toast svg{width:20px;height:20px}
+  .hx-toast b{display:block;font:600 15px/20px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em}
+  .hx-toast small{display:block;font:400 13px/18px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#A1A1A6}
+  .hx-form{padding:6px 16px 16px;border-radius:22px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+  .hx-row{display:grid;grid-template-columns:1fr 22px;align-items:center;gap:9px 10px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+  .hx-row span{font:500 14.5px/20px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  .hx-bar{grid-column:1;display:block;height:5px;border-radius:9px;background:rgba(255,255,255,.16);overflow:hidden}
+  .hx-bar s{display:block;height:100%;border-radius:inherit;background:#7DA2FF;transform-origin:0 50%}
+  .hx-tk{grid-column:2;grid-row:1/3;width:22px;height:22px;border-radius:99px;display:grid;place-items:center;background:#22A55A}
+  .hx-tk svg{width:13px;height:13px}
+  .hx-row.r1 .hx-bar s{animation:hxF1 9s cubic-bezier(.4,0,.2,1) infinite both}.hx-row.r1 .hx-tk{animation:hxK1 9s cubic-bezier(.2,.9,.3,1.3) infinite both}
+  .hx-row.r2 .hx-bar s{animation:hxF2 9s cubic-bezier(.4,0,.2,1) infinite both}.hx-row.r2 .hx-tk{animation:hxK2 9s cubic-bezier(.2,.9,.3,1.3) infinite both}
+  .hx-row.r3 .hx-bar s{animation:hxF3 9s cubic-bezier(.4,0,.2,1) infinite both}.hx-row.r3 .hx-tk{animation:hxK3 9s cubic-bezier(.2,.9,.3,1.3) infinite both}
+  .hx-send{position:relative;margin:14px 0 0;height:46px;border-radius:99px;background:rgba(255,255,255,.12);display:grid;place-items:center;font:600 15px/1 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:rgba(255,255,255,.8);overflow:hidden}
+  .hx-send b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:7px;background:#22A55A;color:#fff;animation:hxSent 9s ease infinite both}
+  .hx-send svg{width:15px;height:15px}
+
+  /* run only while a card is on screen */
+  .hx.io .hx-c:not(.on) *{animation-play-state:paused!important}
+
+  html[data-theme="dark"] .hx-2{color:#F5F5F7;background:radial-gradient(92% 124% at 50% 99%,rgba(47,91,255,.16) 40%,rgba(255,255,255,.03) 100%),#14161C;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+  html[data-theme="dark"] .hx-2 .hx-p{color:#98989D}
+  html[data-theme="dark"] .hx-2 .hx-pill{background:rgba(255,255,255,.1);color:#AFC2FF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+  html[data-theme="dark"] .hx-pane{background:linear-gradient(180deg,#2A2C33 0%,#202228 100%)}
+}
+@media(max-width:380px){.hx-job{gap:10px;padding:13px 12px}.hx-job img{width:38px;height:38px}.hx-job b{font-size:14.5px}.hx-job em{padding:0 8px;font-size:13px}}
+/* Applying a lot, hearing nothing (4 Dec): computers and tablets only; phones carry the same message in the .pn card. No motion. */
+.ap{display:none}
+@media(min-width:641px){
+  .ap{display:block;background:#fff;padding:112px 32px 0}
+  .ap-in{max-width:1120px;margin:0 auto}
+  .ap-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+  .ap-h{margin:0;font:500 44px/50px "Geist",system-ui,sans-serif;letter-spacing:-.036em;color:#0A0A0B;text-wrap:balance}
+  .ap-p{margin:18px 0 0;max-width:30em;font:400 18px/28px "Inter",system-ui,sans-serif;color:#52525B}
+  .ap-a{display:flex;align-items:center;flex-wrap:wrap;gap:14px 22px;margin:30px 0 0}
+  .ap-btn{display:inline-flex;align-items:center;height:50px;padding:0 24px;border-radius:99px;background:#0A0A0B;color:#fff;font:600 15px/1 "Inter",system-ui,sans-serif;text-decoration:none}
+  .ap-alt{font:500 15px/1 "Inter",system-ui,sans-serif;color:#0938D5;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(9,56,213,.35)}
+  .ap-card{padding:22px;border-radius:28px;background:#F4F6FB;box-shadow:inset 0 0 0 1px #E8ECF5}
+  .ap-ch{display:flex;justify-content:space-between;align-items:center;margin:0 4px;font:600 15px/1 "Inter",system-ui,sans-serif;color:#0A0A0B}
+  .ap-ch em{font:500 12.5px/1 "Inter",system-ui,sans-serif;font-style:normal;color:#8A8F9C}
+  .ap-nums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 10px}
+  .ap-nums p{margin:0;padding:18px 18px 16px;border-radius:18px;background:#fff}
+  .ap-nums b{display:block;font:500 44px/1 "Geist",system-ui,sans-serif;letter-spacing:-.04em;color:#0A0A0B}
+  .ap-nums p:last-child b{color:#0938D5}
+  .ap-nums span{display:block;margin-top:8px;font:400 14px/1.3 "Inter",system-ui,sans-serif;color:#6B7180}
+  .ap-row{display:flex;align-items:center;gap:13px;margin-top:8px;padding:14px 16px;border-radius:16px;background:#fff}
+  .ap-row svg{width:22px;height:22px;flex:none;color:#8A8F9C}
+  .ap-row>span{flex:1;min-width:0}
+  .ap-row b{display:block;font:600 14.5px/20px "Inter",system-ui,sans-serif;color:#0A0A0B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ap-row small{display:block;font:400 13px/18px "Inter",system-ui,sans-serif;color:#7A8090;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ap-row em{flex:none;height:26px;padding:0 10px;border-radius:99px;display:grid;place-items:center;background:#EEF0F5;color:#5F6675;font:500 12px/1 "Inter",system-ui,sans-serif;font-style:normal}
+  .ap-g{list-style:none;margin:64px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .ap-g li{padding:28px 26px 26px;border-radius:24px;box-shadow:inset 0 0 0 1px #E8ECF5}
+  .ap-g li>svg{width:28px;height:28px;color:#0938D5}
+  .ap-g h3{margin:18px 0 0;font:600 19px/26px "Inter",system-ui,sans-serif;letter-spacing:-.015em;color:#0A0A0B}
+  .ap-g p{margin:6px 0 0;font:400 15px/23px "Inter",system-ui,sans-serif;color:#5F6675}
+  .ap-g li>b{display:flex;align-items:center;gap:9px;margin-top:20px;padding-top:18px;border-top:1px solid #EEF0F5;font:600 15px/20px "Inter",system-ui,sans-serif;color:#0938D5}
+  .ap-g li>b svg{width:20px;height:20px;flex:none;padding:4px;border-radius:99px;background:#0938D5;color:#fff}
+  html[data-theme="dark"] .ap{background:var(--bg)}
+  html[data-theme="dark"] .ap-h,html[data-theme="dark"] .ap-ch,html[data-theme="dark"] .ap-nums b,html[data-theme="dark"] .ap-row b,html[data-theme="dark"] .ap-g h3{color:#F5F5F7}
+  html[data-theme="dark"] .ap-p,html[data-theme="dark"] .ap-g p,html[data-theme="dark"] .ap-nums span,html[data-theme="dark"] .ap-row small{color:#A1A1AA}
+  html[data-theme="dark"] .ap-btn{background:#F5F5F7;color:#0A0A0B}
+  html[data-theme="dark"] .ap-alt,html[data-theme="dark"] .ap-g li>b,html[data-theme="dark"] .ap-g li>svg,html[data-theme="dark"] .ap-nums p:last-child b{color:#8FA6FF}
+  html[data-theme="dark"] .ap-card{background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+  html[data-theme="dark"] .ap-nums p,html[data-theme="dark"] .ap-row{background:rgba(255,255,255,.06)}
+  html[data-theme="dark"] .ap-row em{background:rgba(255,255,255,.1);color:#C4C7D0}
+  html[data-theme="dark"] .ap-g li{box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+  html[data-theme="dark"] .ap-g li>b{border-top-color:rgba(255,255,255,.1)}
+  html[data-theme="dark"] .ap-g li>b svg{background:#2F5BFF;color:#fff}
+}
+@media(min-width:641px) and (max-width:900px){
+  .ap{padding:80px 24px 0}
+  .ap-top{grid-template-columns:minmax(0,1fr);gap:36px}
+  .ap-h{font-size:36px;line-height:42px}
+  .ap-g{grid-template-columns:minmax(0,1fr);margin-top:36px;gap:14px}
+}
+/* phones, How Autopilot works (4 Dec): the three cards read as one set in the brand blues. Each says which step it is;
+   the middle card is a pale-blue card holding a white resume sheet. Colours and type only: every animation is as it was. */
+@media(max-width:640px){
+  .hx-t::before{content:"Step 1 of 3";display:block;margin:0 0 16px;font:600 13px/1 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:.01em;color:rgba(255,255,255,.78)}
+  .hx-2 .hx-t::before{content:"Step 2 of 3";color:#0938D5}
+  .hx-3 .hx-t::before{content:"Step 3 of 3"}
+  .hx-2{color:#0B1533;background:radial-gradient(120% 64% at 100% 0%,#fff 0%,rgba(255,255,255,0) 62%),linear-gradient(180deg,#EEF3FF 0%,#D5E1FF 100%);box-shadow:inset 0 0 0 1px #D2DDFA,0 26px 50px -38px rgba(9,56,213,.55)}
+  .hx-2 .hx-p{color:#48546F}
+  .hx-2 .hx-pill{background:#0938D5;color:#fff;box-shadow:0 8px 16px -8px rgba(9,56,213,.65)}
+  .hx-pane{color:#0B1533;background:#fff;box-shadow:0 0 0 1px rgba(9,56,213,.08),0 26px 44px -28px rgba(9,40,150,.5)}
+  .hx-for{margin:0 0 16px;padding-bottom:14px;border-bottom:1px solid #E9EEFA;color:#0938D5;font-weight:600}
+  .hx-for i{background:#0938D5}
+  .hx-ln .o{color:#8C95AB}
+  .hx-ln mark{color:#0938D5;background:linear-gradient(transparent 60%,rgba(9,56,213,.15) 60%)}
+  .hx-sk span{background:#F1F5FF;color:#0B1533;box-shadow:inset 0 0 0 1px #DAE4FB}
+  .hx-sk svg{color:#fff}
+  html[data-theme="dark"] .hx-2{color:#F5F7FF;background:radial-gradient(120% 64% at 100% 0%,rgba(47,91,255,.32) 0%,rgba(47,91,255,0) 62%),linear-gradient(180deg,#131C3D 0%,#0D1430 100%);box-shadow:inset 0 0 0 1px rgba(125,162,255,.2)}
+  html[data-theme="dark"] .hx-2 .hx-t::before{color:#9DB4FF}
+  html[data-theme="dark"] .hx-2 .hx-p{color:#B3BDD9}
+  html[data-theme="dark"] .hx-2 .hx-pill{background:#2F5BFF;color:#fff;box-shadow:0 8px 16px -8px rgba(47,91,255,.7)}
+  html[data-theme="dark"] .hx-pane{color:#F5F7FF;background:linear-gradient(180deg,#1E2950 0%,#182144 100%);box-shadow:inset 0 0 0 1px rgba(125,162,255,.18),0 26px 44px -28px rgba(0,0,0,.8)}
+  html[data-theme="dark"] .hx-for{color:#9DB4FF;border-bottom-color:rgba(255,255,255,.1)}
+  html[data-theme="dark"] .hx-for i{background:#7DA2FF}
+  html[data-theme="dark"] .hx-ln .o{color:rgba(255,255,255,.5)}
+  html[data-theme="dark"] .hx-ln mark{color:#C3D1FF;background:linear-gradient(transparent 60%,rgba(125,162,255,.35) 60%)}
+  html[data-theme="dark"] .hx-sk span{background:rgba(255,255,255,.08);color:#F5F7FF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+}
+@keyframes hxPulse{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:none}}
+@keyframes hxRow{0%{opacity:0;transform:translateY(22px) scale(.97)}9%,90%{opacity:1;transform:none}97%,100%{opacity:0;transform:translateY(-8px)}}
+@keyframes hxRow2{0%,7%{opacity:0;transform:translateY(22px) scale(.97)}16%,90%{opacity:1;transform:none}97%,100%{opacity:0;transform:translateY(-8px)}}
+@keyframes hxRow3{0%,14%{opacity:0;transform:translateY(22px) scale(.97)}23%,90%{opacity:1;transform:none}97%,100%{opacity:0;transform:translateY(-8px)}}
+@keyframes hxOld{0%,16%{opacity:1;transform:none}23%,100%{opacity:0;transform:translateY(-6px)}}
+@keyframes hxNew{0%,23%{opacity:0;transform:translateY(8px)}31%,93%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes hxOld2{0%,30%{opacity:1;transform:none}37%,100%{opacity:0;transform:translateY(-6px)}}
+@keyframes hxNew2{0%,37%{opacity:0;transform:translateY(8px)}45%,93%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes hxSk{0%,48%{opacity:0;transform:scale(.7)}53%,93%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes hxSk2{0%,52%{opacity:0;transform:scale(.7)}57%,93%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes hxSk3{0%,56%{opacity:0;transform:scale(.7)}61%,93%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes hxF1{0%,4.4%{transform:scaleX(0)}16.7%,95%{transform:none}100%{transform:scaleX(0)}}
+@keyframes hxK1{0%,16.7%{opacity:0;transform:scale(.5)}20.0%,95%{opacity:1;transform:none}100%{opacity:0;transform:scale(.5)}}
+@keyframes hxF2{0%,18.9%{transform:scaleX(0)}31.1%,95%{transform:none}100%{transform:scaleX(0)}}
+@keyframes hxK2{0%,31.1%{opacity:0;transform:scale(.5)}34.4%,95%{opacity:1;transform:none}100%{opacity:0;transform:scale(.5)}}
+@keyframes hxF3{0%,33.3%{transform:scaleX(0)}45.6%,95%{transform:none}100%{transform:scaleX(0)}}
+@keyframes hxK3{0%,45.6%{opacity:0;transform:scale(.5)}48.9%,95%{opacity:1;transform:none}100%{opacity:0;transform:scale(.5)}}
+@keyframes hxSent{0%,51.1%{opacity:0}55.6%,95%{opacity:1}100%{opacity:0}}
+@keyframes hxToast{0%,61.1%{opacity:0;transform:translateY(-16px) scale(.94)}67.8%,94%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){.hx *{animation:none!important}}
+
+/* ===== phone logos card (13 Nov): the trust line as one large card under the hero. A big counting number, then the
+   companies in two rows that drift opposite ways. The rows are built on phones from the same list computers show. ===== */
+.cq{display:none}
+@media(max-width:640px){
+  .cos{padding:28px 20px 0!important}
+  .cos{position:relative}
+  .cos::before{content:"";display:block;position:absolute;left:20px;right:20px;top:28px;bottom:0;border-radius:32px;z-index:0;
+    background:radial-gradient(92% 124% at 50% 99%,rgba(221,226,238,.75) 55%,rgba(187,197,221,.55) 100%),#F4F6FA;box-shadow:inset 0 0 0 1px #E3E7EF,inset 0 2px 10px rgba(255,255,255,.9)}
+  html[data-theme="dark"] .cos::before{background:radial-gradient(92% 124% at 50% 99%,rgba(47,91,255,.16) 40%,rgba(255,255,255,.03) 100%),#14161C;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+  .cos>*{position:relative;z-index:1}
+  .cos .cos-h{display:flex!important;flex-direction:column;align-items:center;gap:2px;max-width:none!important;margin:0!important;padding:34px 24px 0;text-align:center;
+    font:500 16px/24px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;letter-spacing:-.01em!important;color:#6B7280!important}
+  /* "Real results" as a pill badge, in the style of the Verified badge */
+  .cos .cos-w{display:inline-flex!important;align-items:center;gap:7px;align-self:center;height:34px;padding:0 14px 0 8px;margin-bottom:14px;border-radius:99px;font-size:0;line-height:0;
+    background:#fff;box-shadow:0 0 0 1px rgba(15,23,51,.08),0 6px 16px -10px rgba(15,23,51,.35)}
+  .cos .cos-w::after{content:"";order:-1;width:20px;height:20px;border-radius:99px;background:#1D9BF0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+  .cos .cos-w::before{content:"Real results";font:600 14px/1 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:-.005em;color:#0A0A0B}
+  html[data-theme="dark"] .cos .cos-w{background:rgba(255,255,255,.06);box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+  html[data-theme="dark"] .cos .cos-w::before{color:#F5F5F7}
+  .cos .cos-r::after{content:" at"}
+  .cos .cos-num{display:block;font:700 64px/1.05 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;letter-spacing:-.05em;color:#0F1733!important}
+  .cos .cos-r{display:block;font:600 19px/26px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:-.02em;color:#263043}
+  html[data-theme="dark"] .cos .cos-h{color:#98989D!important}
+  html[data-theme="dark"] .cos .cos-w{color:#7DA2FF}
+  html[data-theme="dark"] .cos .cos-num,html[data-theme="dark"] .cos .cos-r{color:#F5F5F7!important}
+  .cos.cq-on .cos-g{display:none!important}
+  .cos .cos-g{padding:0 16px 30px}
+  .cq{display:block;margin:26px 0 0;padding:0 0 34px;overflow:hidden;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 44px,#000 calc(100% - 44px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 44px,#000 calc(100% - 44px),transparent 100%)}
+  .cq ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:44px;width:max-content;zoom:.74;animation:cqRun 30s linear infinite}
+  .cq ul+ul{margin-top:34px;animation-direction:reverse;animation-duration:36s}
+  .cq li{flex:none;height:40px;display:flex;align-items:center;filter:grayscale(1) brightness(0) opacity(.6)}
+  .cq li img.wm{width:auto;max-width:none}
+  html[data-theme="dark"] .cq li{filter:brightness(0) invert(1) opacity(.82)}
+  html[data-theme="dark"] .cq li img,html[data-theme="dark"] .cq .wmt img{filter:none}
+  html[data-theme="dark"] .cq .wmt{color:#000}
+}
+@keyframes cqRun{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.cq ul{animation:none!important;flex-wrap:wrap;justify-content:center;width:auto;gap:22px 34px;padding:0 20px}}
+
+/* ===== phone pain card (13 Nov): one large dark card. Each frustration is struck through, then its fix lands under it,
+   one row after another, once, when the card comes into view. Base styles are the finished state. ===== */
+@media(max-width:640px){
+  .pn{padding:14px 20px 0!important}
+  .pn-in{position:relative;overflow:hidden;isolation:isolate;padding:32px 22px 24px;border-radius:32px;color:#fff;
+    background:radial-gradient(120% 70% at 0% 0%,#26304F 0%,#0C0E16 62%);box-shadow:inset 1.5px 1.5px 8px rgba(255,255,255,.08),0 26px 50px -36px rgba(10,14,30,.9)}
+  .pn-in::before{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;z-index:-1;background:radial-gradient(circle,rgba(47,91,255,.5),transparent 68%)}
+  html[data-theme="dark"] .pn-in{box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+  .pn .pn-h{font:600 28px/36px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:-.03em;color:#fff;text-wrap:balance}
+  .pn .pn-l{margin-top:24px;gap:12px}
+  .pn .pn-l li{gap:8px;padding:18px 18px 18px;border-radius:20px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+  html[data-theme="dark"] .pn .pn-l li{background:rgba(255,255,255,.06)}
+  .pn .pn-l s{align-self:flex-start;font:400 15px/22px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:rgba(255,255,255,.5);text-decoration:none;
+    background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)) 0 56%/100% 1.5px no-repeat}
+  .pn .pn-l b{gap:10px;font:600 19px/26px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:-.015em;color:#fff}
+  .pn .pn-l svg{width:24px;height:24px;padding:5px;background:#2F5BFF;box-shadow:0 0 0 4px rgba(47,91,255,.22)}
+
+  .pn-in.io:not(.go) .pn-l li{opacity:0}
+  .pn-in.io:not(.go) .pn-h{opacity:0}
+  .pn-in.go .pn-h{animation:tpFadeUp .6s cubic-bezier(.2,.75,.2,1) both}
+  .pn-in.go .pn-l li{animation:tpFadeUp .55s cubic-bezier(.2,.75,.2,1) both;animation-delay:calc(.25s + var(--i) * .75s)}
+  .pn-in.go .pn-l s{animation:pnStrike .45s cubic-bezier(.4,0,.2,1) both;animation-delay:calc(.6s + var(--i) * .75s)}
+  .pn-in.go .pn-l b{animation:pnFix .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.9s + var(--i) * .75s)}
+  .pn-in.go .pn-l svg{animation:pnPop .4s cubic-bezier(.2,.9,.3,1.4) both;animation-delay:calc(1s + var(--i) * .75s)}
+  .pn-l li:nth-child(1){--i:0}.pn-l li:nth-child(2){--i:1}.pn-l li:nth-child(3){--i:2}
+}
+@keyframes pnStrike{from{background-size:0% 1.5px}to{background-size:100% 1.5px}}
+@keyframes pnFix{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pnPop{from{transform:scale(.3)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.pn-in *{animation:none!important}.pn-in.io:not(.go) .pn-l li,.pn-in.io:not(.go) .pn-h{opacity:1}}
+
+/* ===== phone emails card (13 Nov): the interview emails inside one large sky-blue card. The heading and the Verified
+   pill sit in the card; the real emails drift across inside it (tap one to read it), fading at the card's edges. ===== */
+@media(max-width:640px){
+  .emx{position:relative;padding-top:14px!important}
+  .emx::before{content:"";position:absolute;left:20px;right:20px;top:14px;bottom:0;border-radius:32px;z-index:0;
+    background:radial-gradient(110% 60% at 85% 0%,rgba(255,255,255,.9),transparent 60%),linear-gradient(180deg,#E6EEFF 0%,#CBDcFF 100%);box-shadow:inset 0 0 0 1px #C6D6FB,inset 0 2px 10px rgba(255,255,255,.9)}
+  html[data-theme="dark"] .emx::before{background:radial-gradient(110% 60% at 85% 0%,rgba(47,91,255,.35),transparent 60%),linear-gradient(180deg,#131B36 0%,#0D1226 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+  .emx>*{position:relative;z-index:1}
+  .emx>.emx-in:first-child{padding:32px 44px 0!important}
+  .emx .emx-h{font:600 28px/36px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;letter-spacing:-.03em!important;color:#0F1733!important;text-wrap:balance}
+  html[data-theme="dark"] .emx .emx-h{color:#F5F5F7!important}
+  .emx .emx-verified{margin-top:16px!important;box-shadow:0 6px 16px -10px rgba(15,23,51,.35)}
+  .emx .emx-wide{margin-top:22px!important}
+  .emx .ibd{margin:0!important;border-radius:0 0 0 0}
+  .emx .ibd-view{padding:4px 0 16px;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%)}
+  .emx .ibd-track{padding-left:24px}
+  .emx .ibd .ibb-slide{width:calc(100vw - 112px)}
+  .emx .ibb-card{border-radius:22px;border-color:rgba(15,23,51,.08);box-shadow:0 18px 34px -22px rgba(15,23,51,.45)!important}
+  .emx .ibl-note{margin:4px 24px 0!important;padding-bottom:28px;text-align:center;color:#5B6785!important}
+  html[data-theme="dark"] .emx .ibl-note{color:#98989D!important}
+}
+@media(max-width:380px){.emx>.emx-in:first-child{padding:32px 38px 0!important}.emx .emx-verified,.emx .emx-verified *{font-size:12px!important;white-space:nowrap}.emx .emx-verified{padding-left:10px;padding-right:12px;gap:6px}}
+
+/* ===== phone FAQ card (13 Nov): the questions inside one large light card. Each question is its own white tile that
+   opens smoothly (where the browser can animate it); the two buttons close the card. ===== */
+@media(max-width:640px){
+  .fqh{position:relative;padding:14px 0 44px!important;interpolate-size:allow-keywords}
+  .fqh::before{content:"";position:absolute;left:20px;right:20px;top:14px;bottom:44px;border-radius:32px;z-index:0;
+    background:radial-gradient(92% 124% at 50% 99%,rgba(221,226,238,.75) 55%,rgba(187,197,221,.55) 100%),#F4F6FA;box-shadow:inset 0 0 0 1px #E3E7EF,inset 0 2px 10px rgba(255,255,255,.9)}
+  html[data-theme="dark"] .fqh::before{background:radial-gradient(92% 124% at 50% 99%,rgba(47,91,255,.16) 40%,rgba(255,255,255,.03) 100%),#14161C;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+  .fqh>*{position:relative;z-index:1}
+  .fqh .fqh-in{padding:32px 36px 28px!important}
+  .fqh .fqh-h{font:600 28px/36px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;letter-spacing:-.03em!important;color:#263043!important}
+  .fqh .fqh-p{margin-top:10px!important;font:400 16px/24px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;color:#8C929D!important}
+  html[data-theme="dark"] .fqh .fqh-h{color:#F5F5F7!important}
+  html[data-theme="dark"] .fqh .fqh-p{color:#98989D!important}
+  .fqh .faq-list{margin-top:22px!important;border-top:0!important;display:grid;gap:10px}
+  .fqh .faq-item{border:0!important;border-radius:18px;background:#fff;box-shadow:0 1px 2px rgba(15,23,51,.05),0 10px 22px -18px rgba(15,23,51,.35);overflow:hidden}
+  html[data-theme="dark"] .fqh .faq-item{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+  .fqh .faq-q{padding:18px 14px 18px 18px!important;gap:12px!important;font:600 15.5px/22px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;letter-spacing:-.012em!important;min-height:60px}
+  .fqh .faq-a{padding:0 18px 18px!important;font:400 15px/24px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important}
+  .fqh .faq-item::details-content{height:0;overflow:hidden;opacity:0;transition:height .38s cubic-bezier(.3,.7,.2,1),opacity .3s ease,content-visibility .38s allow-discrete}
+  .fqh .faq-item[open]::details-content{height:auto;opacity:1}
+  .fqh .fqh-cta{margin-top:26px!important;gap:10px!important}
+  .fqh .fqh-cta::before{font:600 18px/26px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;letter-spacing:-.015em;color:#263043!important;margin-bottom:8px!important;text-align:center}
+  html[data-theme="dark"] .fqh .fqh-cta::before{color:#F5F5F7!important}
+  .fqh .fqh-btn{height:52px!important;border-radius:999px!important;font:600 16px/1 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important}
+  .fqh .fqh-btn.s{background:#fff!important;border-color:#E3E7EF!important;box-shadow:0 6px 16px -12px rgba(15,23,51,.4)}
+  html[data-theme="dark"] .fqh .fqh-btn.s{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.14)!important;color:#F5F5F7!important}
+}
+@media(prefers-reduced-motion:reduce){.fqh .faq-item::details-content{transition:none}}
+
+/* ===== phone footer card (13 Nov): the page closes on one large blue card (the line, the button, the strategy call),
+   with a soft light that drifts across it. The legal links sit in two columns beneath, then the name. ===== */
+@media(max-width:640px){
+  footer.ft3{padding-top:0!important}
+  .ft3 .ft3-lead{position:relative;overflow:hidden;isolation:isolate;padding:34px 24px 28px;border-radius:32px;color:#fff;
+    background:linear-gradient(165deg,#6E9BFF 0%,#3A72FF 42%,#0938D5 100%);box-shadow:inset 1.5px 1.5px 8px rgba(255,255,255,.18),0 26px 50px -36px rgba(9,56,213,.8)}
+  .ft3 .ft3-lead::before{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;z-index:-1;
+    background:radial-gradient(circle,rgba(255,255,255,.42),transparent 66%);animation:ftGlow 9s ease-in-out infinite alternate}
+  .ft3 .ft3-lead .ft3-h{font:600 28px/36px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;letter-spacing:-.03em!important;color:#fff!important}
+  .ft3 .ft3-lead .ft3-cta{margin-top:24px;gap:16px}
+  .ft3 .ft3-lead .ft3-btn{height:54px!important;background:#fff!important;color:#0A0A0B!important;font:600 16.5px/1 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;box-shadow:0 16px 30px -16px rgba(3,20,80,.7)!important}
+  .ft3 .ft3-lead .ft3-ghost{color:#fff!important;border-bottom-color:rgba(255,255,255,.45)!important;font:500 15px/20px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  .ft3 .ft3-more{margin-top:18px}
+  .ft3:not(.more) .ft3-keep{display:grid!important;grid-column:1/-1;grid-template-columns:1fr 1fr;gap:2px 16px}
+  .ft3 .ft3-keep a{padding:9px 0}
+  .ft3 .ft3-word{margin-top:26px}
+}
+@keyframes ftGlow{from{transform:translate(0,0)}to{transform:translate(-150px,90px)}}
+@media(prefers-reduced-motion:reduce){.ft3 .ft3-lead::before{animation:none}}
+
+/* ===== phone rhythm and variety (13 Nov): one spacing rule (80px between sections, 12px inside a group, 20px from a
+   heading to its content) and a different layout per section, so the page is not a stack of identical cards:
+   logos = open strip · pain = full-width dark band · how it works = cards that stack as you scroll ·
+   emails = tinted full-width band · three steps = open · FAQ = open list · footer = the one closing card. ===== */
+@media(max-width:640px){
+  /* logos: open, no card; the rows run edge to edge */
+  .cos{padding:72px 0 0!important}
+  .cos::before{display:none!important}
+  .cos .cos-h{padding:0 24px!important}
+  .cos .cos-num{color:#0A0A0B!important}
+  .cos .cos-r{color:#1D1D1F}
+  .cq{padding-bottom:0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 36px,#000 calc(100% - 36px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 36px,#000 calc(100% - 36px),transparent 100%)}
+
+  /* pain: a dark band across the whole screen */
+  .pn{padding:72px 0 0!important}
+  .pn-in{border-radius:0;padding:60px 24px 60px;box-shadow:none!important;background:radial-gradient(120% 60% at 0% 0%,#26304F 0%,#0C0E16 62%)}
+
+  /* how it works: the three cards stack over one another as you scroll */
+  .hw{padding:80px 20px 0}
+  .hx{gap:12px;margin-top:20px}
+  .hx-c{position:sticky;top:68px}
+  .hx-2,.hx-3{box-shadow:0 -14px 30px -20px rgba(15,23,51,.45),inset 0 0 0 1px rgba(255,255,255,.1)}
+  .hx-2{box-shadow:0 -14px 30px -20px rgba(15,23,51,.35),inset 0 0 0 1px #E3E7EF,inset 0 2px 10px rgba(255,255,255,.9)}
+
+  /* emails: a soft tinted band, the emails edge to edge */
+  .emx{margin-top:80px;padding:64px 0 60px!important;background:#F1F5FE}
+  html[data-theme="dark"] .emx{background:#0D1222}
+  .emx::before{display:none!important}
+  .emx>.emx-in:first-child{padding:0 20px!important}
+  .emx .emx-wide{margin-top:24px!important}
+  .emx .ibd{margin:0 -20px!important}
+  .emx .ibd-view{-webkit-mask-image:none;mask-image:none}
+  .emx .ibd-track{padding-left:20px}
+  .emx .ibd .ibb-slide{width:calc(100vw - 72px)}
+  .emx .ibl-note{margin:6px 0 0!important;padding-bottom:0;text-align:left}
+
+  /* three steps: open */
+  .st{padding:80px 20px 0!important}
+  .st-h{font-size:24px!important;line-height:30px!important}
+  .st-l{margin-top:24px}
+  .st-b{margin-top:14px}
+
+  /* FAQ: an open list on the page, no outer card; one button (the bar and the footer carry Try it free) */
+  .fqh{padding:80px 0 72px!important}
+  .fqh::before{display:none!important}
+  .fqh .fqh-in{padding:0 20px!important}
+  .fqh .fqh-h{color:#1D1D1F!important;font-size:24px!important;line-height:30px!important}
+  .fqh .fqh-p{color:#6E6E73!important;font-size:15px!important;line-height:23px!important}
+  .fqh .faq-item{background:#F4F6FA;box-shadow:none}
+  .fqh .fqh-cta::before{text-align:left;color:#1D1D1F!important}
+  .fqh .fqh-btn.p{display:none!important}
+  .fqh .fqh-btn.s{border-color:#DCDFE7!important;box-shadow:none}
+  html[data-theme="dark"] .fqh .fqh-h,html[data-theme="dark"] .fqh .fqh-cta::before{color:#F5F5F7!important}
+
+  /* footer: room around the closing card */
+  .ft3 .ft3-more{margin-top:28px}
+  .ft3 .ft3-word{margin-top:32px}
+}
+
+</style>
 </head>
 <body>
 <!-- ================= NAV ================= -->
@@ -2988,82 +3705,6 @@ html[data-theme="dark"] body #tpBar .mobnav{border-top-color:rgba(255,255,255,.0
 <!-- ================= YOUR TEAM, LIVE (presence section) ================= -->
 <!-- ================= IN YOUR ASSISTANT (4 Dec 2026, second design): the connector on a dark stage. No image files added. ================= -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-claude" viewBox="0 0 24 24"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></symbol><symbol id="i-openai" viewBox="0 0 24 24"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></symbol><symbol id="i-codex" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M8.086.457a6.105 6.105 0 013.046-.415c1.333.153 2.521.72 3.564 1.7a.117.117 0 00.107.029c1.408-.346 2.762-.224 4.061.366l.063.03.154.076c1.357.703 2.33 1.77 2.918 3.198.278.679.418 1.388.421 2.126a5.655 5.655 0 01-.18 1.631.167.167 0 00.04.155 5.982 5.982 0 011.578 2.891c.385 1.901-.01 3.615-1.183 5.14l-.182.22a6.063 6.063 0 01-2.934 1.851.162.162 0 00-.108.102c-.255.736-.511 1.364-.987 1.992-1.199 1.582-2.962 2.462-4.948 2.451-1.583-.008-2.986-.587-4.21-1.736a.145.145 0 00-.14-.032c-.518.167-1.04.191-1.604.185a5.924 5.924 0 01-2.595-.622 6.058 6.058 0 01-2.146-1.781c-.203-.269-.404-.522-.551-.821a7.74 7.74 0 01-.495-1.283 6.11 6.11 0 01-.017-3.064.166.166 0 00.008-.074.115.115 0 00-.037-.064 5.958 5.958 0 01-1.38-2.202 5.196 5.196 0 01-.333-1.589 6.915 6.915 0 01.188-2.132c.45-1.484 1.309-2.648 2.577-3.493.282-.188.55-.334.802-.438.286-.12.573-.22.861-.304a.129.129 0 00.087-.087A6.016 6.016 0 015.635 2.31C6.315 1.464 7.132.846 8.086.457zm-.804 7.85a.848.848 0 00-1.473.842l1.694 2.965-1.688 2.848a.849.849 0 001.46.864l1.94-3.272a.849.849 0 00.007-.854l-1.94-3.393zm5.446 6.24a.849.849 0 000 1.695h4.848a.849.849 0 000-1.696h-4.848z"/></symbol><symbol id="i-tp" viewBox="0 0 512 512"><rect width="512" height="512" rx="116" fill="#0938D5"/><path d="M256 410C168 314 138 278 138 206c0-64 53-112 118-112s118 48 118 112c0 72-30 108-118 204z" fill="#fff"/><path d="M205 200l37 36 76-88" fill="none" stroke="#0938D5" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
-<style>
-/* hero: one quiet line with the three assistants' icons (headline untouched: A/B test headline-1) */
-.cx-ai{display:inline-flex;align-items:center;gap:9px;flex-basis:100%;width:fit-content;max-width:fit-content;margin:4px 0 0 2px;font:500 14px/20px "Inter",system-ui,sans-serif;color:rgba(255,255,255,.94);text-decoration:none;text-shadow:0 1px 8px rgba(10,30,70,.35)}
-.cx-ai-i{display:inline-flex}
-.cx-ai-i i{display:grid;place-items:center;width:26px;height:26px;border-radius:99px;background:#fff;color:#0A0A0B;box-shadow:0 0 0 2px rgba(255,255,255,.55),0 2px 8px rgba(10,30,70,.18)}
-.cx-ai-i i+i{margin-left:-7px}
-.cx-ai-i svg{width:15px;height:15px;fill:currentColor}
-.cx-ai-i svg.claude{color:#D97757}
-.cx-ai>svg{width:15px;height:15px;flex:none}
-.cx-ai span.cx-ai-t{text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);text-underline-offset:4px}
-html:not([data-theme="dark"]) .cx.prism .cx-ai{color:#0A0A0B;text-shadow:none}
-html:not([data-theme="dark"]) .cx.prism .cx-ai span.cx-ai-t{text-decoration-color:rgba(10,10,11,.3)}
-.cx-ai:focus-visible{outline:2px solid #0938D5;outline-offset:3px;border-radius:6px}
-
-.aiq{background:#fff;padding:128px 32px 0}
-html[data-theme="dark"] .aiq{background:var(--bg)}
-.aiq-stage{--deep:#070A16;--panel:#0F1530;--panel2:#161E45;--edge:rgba(255,255,255,.09);--sub:#AEB6D4;position:relative;isolation:isolate;overflow:hidden;max-width:1120px;margin:0 auto;border-radius:36px;background:var(--deep);color:#fff;text-align:center;padding:64px 40px 0;font-family:"Inter",system-ui,sans-serif}
-html[data-theme="dark"] .aiq-stage{--deep:#0B1024;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
-.aiq-stage::before{content:"";position:absolute;inset:0;z-index:-2;background-image:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1.4px);background-size:24px 24px;-webkit-mask-image:radial-gradient(ellipse 75% 60% at 50% 25%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 75% 60% at 50% 25%,#000 20%,transparent 75%)}
-.aiq-stage::after{content:"";position:absolute;z-index:-1;left:50%;bottom:-330px;width:1200px;height:700px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(28,78,255,.85),rgba(9,56,213,.35) 55%,rgba(9,56,213,0))}
-.aiq .ico{width:1em;height:1em;flex:none;fill:currentColor}
-.aiq .ico.claude{color:#D97757}
-.aiq-hub{display:flex;align-items:center;justify-content:center;gap:10px}
-.aiq-tile{display:inline-grid;place-items:center;width:60px;height:60px;border-radius:18px;background:#fff;color:#0A0A0B}
-.aiq-tile .ico{width:32px;height:32px}
-.aiq-tile.tp{background:#0938D5}.aiq-tile.tp .ico{width:60px;height:60px}
-.aiq-line{width:72px;height:2px;margin:0 6px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.75) 0 6px,transparent 6px 14px);animation:aiqFlow 1s linear infinite}
-@keyframes aiqFlow{to{background-position:14px 0}}
-.aiq-h{margin:36px 0 0;font:600 64px/1.02 "Geist",system-ui,sans-serif;letter-spacing:-.045em;color:#fff;text-wrap:balance}
-.aiq-p{margin:20px auto 0;max-width:30em;font:400 19px/28px "Inter",system-ui,sans-serif;color:var(--sub)}
-.aiq-acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin-top:30px}
-.aiq-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;background:#fff;color:#0A0F24;font:600 16.5px/1 "Inter",system-ui,sans-serif;text-decoration:none;white-space:nowrap}
-.aiq-btn .ico{width:20px;height:20px}
-.aiq-btn:hover{background:#E4E9FF}
-.aiq-btn.ghost{background:rgba(255,255,255,.1);color:#fff}
-.aiq-btn.ghost:hover{background:rgba(255,255,255,.18)}
-.aiq-btn:focus-visible{outline:3px solid #7C97FF;outline-offset:3px}
-.dm2{margin:52px auto 0;max-width:820px;text-align:left;background:var(--panel);border:1px solid var(--edge);border-bottom:0;border-radius:28px 28px 0 0;padding:22px 22px 0;font:400 16px/1.45 "Inter",system-ui,sans-serif;color:#fff}
-.dm2 p{margin:0}
-.dm2-u{margin:0 0 0 auto!important;width:fit-content;max-width:84%;min-height:46px;background:var(--panel2);border-radius:18px 18px 6px 18px;padding:12px 16px}
-.dm2-c{display:inline-block;width:2px;height:1.05em;margin-left:2px;background:#fff;vertical-align:-.16em;animation:dm2Blink 1s steps(1) infinite}
-@keyframes dm2Blink{50%{opacity:0}}
-.dm2-tool{display:flex;align-items:center;gap:10px;margin:18px 0 14px!important;font-size:14.5px;color:var(--sub)}
-.dm2-tool .ico{width:22px;height:22px;border-radius:6px}
-.dm2-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.dm2-card{background:var(--panel2);border-radius:18px 18px 0 0;padding:16px 16px 26px}
-.dm2-card img{display:block;width:38px;height:38px;border-radius:10px;background:#fff;object-fit:contain}
-.dm2-card b{display:block;margin-top:14px;font:600 16.5px/1.3 "Geist",system-ui,sans-serif;letter-spacing:-.015em}
-.dm2-card small{display:block;margin-top:2px;font-size:13.5px;color:var(--sub)}
-.dm2-card em{display:block;margin-top:16px;font:600 34px/1 "Geist",system-ui,sans-serif;font-style:normal;letter-spacing:-.04em;color:#8FA6FF}
-.dm2-card em i{font:500 13.5px/1 "Inter",system-ui,sans-serif;font-style:normal;letter-spacing:0;color:var(--sub);margin-left:6px}
-.dm2.play .dm2-r{opacity:0;transform:translateY(12px)}
-.dm2.play .dm2-r.on{opacity:1;transform:none;transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
-@media(prefers-reduced-motion:reduce){.dm2-c,.aiq-line{animation:none}}
-@media(max-width:900px){.aiq-h{font-size:48px}}
-@media(max-width:640px){
-  main#top>.aiq{order:4}
-  .cx-ai{align-self:center;margin:14px auto 0!important;font-size:14px}
-  html .cx .cx-ai,html:not([data-theme="dark"]) .cx.prism .cx-ai{color:#fff;text-shadow:0 1px 10px rgba(0,58,140,.35)}
-  html:not([data-theme="dark"]) .cx.prism .cx-ai span.cx-ai-t{text-decoration-color:rgba(255,255,255,.6)}
-  .aiq{padding:72px 12px 0}
-  .aiq-stage{border-radius:28px;padding:44px 16px 0}
-  .aiq-tile{width:50px;height:50px;border-radius:15px}.aiq-tile .ico{width:27px;height:27px}.aiq-tile.tp .ico{width:50px;height:50px}
-  .aiq-hub{gap:8px}.aiq-line{width:30px;margin:0 2px}
-  .aiq-h{margin-top:28px;font-size:36px;line-height:1.04}
-  .aiq-p{margin-top:14px;font-size:16px;line-height:24px}
-  .aiq-acts{flex-direction:column;align-items:stretch;margin-top:24px}
-  .dm2{margin-top:36px;padding:14px 14px 0;border-radius:22px 22px 0 0;font-size:15px}
-  .dm2-cards{grid-template-columns:minmax(0,1fr);gap:8px}
-  .dm2-card{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:0 12px;border-radius:16px;padding:12px 14px}
-  .dm2-card:last-child{border-radius:16px 16px 0 0;padding-bottom:20px}
-  .dm2-card img{grid-row:1/3}
-  .dm2-card b{margin:0;font-size:15px}.dm2-card small{grid-column:2;margin:0}
-  .dm2-card em{grid-column:3;grid-row:1/3;margin:0;font-size:22px}.dm2-card em i{display:none}
-}
-</style>
 <section class="aiq" id="claude" aria-labelledby="aiqTitle">
   <div class="aiq-stage">
     <div class="aiq-hub" role="img" aria-label="Claude, ChatGPT and Codex connect to TrulyPlaced"><span class="aiq-tile"><svg class="ico claude" aria-hidden="true"><use href="#i-claude"/></svg></span><span class="aiq-tile"><svg class="ico" aria-hidden="true"><use href="#i-openai"/></svg></span><span class="aiq-tile"><svg class="ico" aria-hidden="true"><use href="#i-codex"/></svg></span><i class="aiq-line"></i><span class="aiq-tile tp"><svg class="ico" aria-hidden="true"><use href="#i-tp"/></svg></span></div>
@@ -4442,20 +5083,6 @@ var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.
   btns.forEach(function(b){b.addEventListener("click",function(){var t=b.getAttribute("data-set-theme");apply(t);try{localStorage.setItem("tp-theme",t)}catch(e){}})});
 })();
 </script>
-<style>
-/* The name beside the mark wipes in left to right behind a soft edge (and back out), like a word being written:
-   on the homepage once its big "TrulyPlaced" has scrolled away, on other pages as they open (site.js / below). */
-#tpBar .cb-name{display:inline-block!important;font:700 20px/1 "Poppins","Geist",system-ui,sans-serif;letter-spacing:-.02em;color:#121a33;
-  -webkit-mask-image:linear-gradient(90deg,#000 0 40%,transparent 60% 100%);mask-image:linear-gradient(90deg,#000 0 40%,transparent 60% 100%);
-  -webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
-  -webkit-mask-position:100% 0;mask-position:100% 0;transition:-webkit-mask-position .6s cubic-bezier(.65,0,.35,1),mask-position .6s cubic-bezier(.65,0,.35,1)}
-#tpBar.cb-named .cb-name{-webkit-mask-position:0 0;mask-position:0 0}
-/* room for the y's tail inside the wipe's mask (the mask covers only the box) */
-#tpBar .cb-name{padding:.2em 0 .28em;margin:-.2em 0 -.28em}
-html[data-theme="dark"] #tpBar .cb-name{color:#F5F5F7}
-@media(max-width:380px){#tpBar .cb-name{font-size:18px}}
-@media(prefers-reduced-motion:reduce){#tpBar .cb-name{transition:none}}
-</style>
 <script>
 /* The bar's name: shown once the page's own big "TrulyPlaced" (the homepage's .cx-word) is out of view, hidden while
    it's in view; on pages without one, shown as the page opens. */
@@ -4466,632 +5093,6 @@ html[data-theme="dark"] #tpBar .cb-name{color:#F5F5F7}
   new IntersectionObserver(function(es){bar.classList.toggle('cb-named',!es[0].isIntersecting)},{rootMargin:'-72px 0px 0px 0px'}).observe(word);
 })();
 </script>
-<style>
-/* Phones: "Try it free" in the bar grows in and out instead of popping. It opens to its width while it fades and
-   settles in (so "Client login" glides across rather than jumping), over 0.8s. */
-@media(max-width:640px){
-  #tpBar .cb-pill.cb-app{display:inline-flex!important;max-width:124px;overflow:hidden;opacity:1;transform:none;visibility:visible;
-    transition:max-width .8s cubic-bezier(.65,0,.35,1),padding .8s cubic-bezier(.65,0,.35,1),margin .8s cubic-bezier(.65,0,.35,1),opacity .55s ease .3s,transform .7s cubic-bezier(.2,.8,.2,1) .2s,visibility 0s linear 0s!important}
-  #tpBar.cb-named .cb-pill.cb-app{display:inline-flex!important;max-width:0!important;padding-left:0!important;padding-right:0!important;margin-left:-6px!important;
-    opacity:0;transform:scale(.88);visibility:hidden;pointer-events:none;
-    transition:max-width .8s cubic-bezier(.65,0,.35,1),padding .8s cubic-bezier(.65,0,.35,1),margin .8s cubic-bezier(.65,0,.35,1),opacity .25s ease,transform .3s ease,visibility 0s linear .8s!important}
-  #tpBar .cb-pill.cb-login{transition:transform .8s cubic-bezier(.65,0,.35,1)}
-}
-@media(max-width:640px) and (prefers-reduced-motion:reduce){
-  #tpBar .cb-pill.cb-app,#tpBar.cb-named .cb-pill.cb-app{transition:none!important}
-}
-</style>
-<style>
-/* the one verified tick on the site: under "Real interview emails", where it vouches for what it sits on */
-.emx-verified{display:flex;width:fit-content;align-items:center;gap:7px;margin:18px auto 0;padding:6px 12px 6px 8px;border-radius:999px;background:#fff;border:1px solid rgba(10,10,11,.08);box-shadow:0 6px 18px -12px rgba(18,26,51,.3);font:500 13px/1 "Inter",ui-sans-serif,system-ui,sans-serif;color:#52525B}
-.emx-verified b{font-weight:600;color:#0A0A0B}
-.emx-tick{width:18px;height:18px;flex:none}
-@media(max-width:640px){.emx-verified{margin:14px 0 0}}
-html[data-theme="dark"] .emx-verified{background:#141418;border-color:rgba(255,255,255,.1);box-shadow:none;color:#A1A1AA}
-html[data-theme="dark"] .emx-verified b{color:#F5F5F7}
-</style>
-<style>
-/* cos-theme: the companies' marks in the page's own ink (not each brand's colours), so the row reads as part of the page;
-   a mark shows its real colours while the pointer is on it. Dark mode: white, as before. */
-.cos-g li{filter:grayscale(1) brightness(0) opacity(.62);transition:filter .25s ease}
-@media(hover:hover){.cos-g li:hover{filter:none}}
-html[data-theme="dark"] .cos-g li{filter:grayscale(1) brightness(0) invert(1) opacity(.7)}
-@media(hover:hover){html[data-theme="dark"] .cos-g li:hover{filter:grayscale(1) brightness(0) invert(1)}}
-html[data-theme="dark"] .cos-g img,html[data-theme="dark"] .cos-g .wmt img{filter:none}
-@media(prefers-reduced-motion:reduce){.cos-g li{transition:none}}
-</style>
-<style>
-/* ta-full: the hero's app window shows the whole screen (it was a fixed 736px, slicing its last row, the account row and
-   the last similar job): as tall as its contents, with room under the list. */
-.ta-app{height:auto!important;min-height:736px}
-.ta-main{padding-bottom:28px!important}
-</style>
-<style>
-/* cta-pill: one main button across the page: a black pill that says what you get ("Start free now") and opens the app;
-   the strategy call is a text link beside it. The hero keeps its own two buttons. */
-.cx-btn.p.emx-btn,.fqh-btn.p,.cx-btn.p.ft3-btn{height:46px!important;padding:0 26px!important;border-radius:999px!important;gap:0!important;
-  font:500 15.5px/1 "Inter",ui-sans-serif,system-ui,sans-serif!important;letter-spacing:-.005em!important}
-#tpBar .mobnav .mobnav-cta{border-radius:999px!important;justify-content:center;text-align:center}
-
-/* phone menu: one button, a short list, two contact tiles, appearance. No new motion. */
-.mobnav .mn-lab,.mobnav .mn-ch{display:none}
-@media(max-width:900px){
-  #tpBar .mobnav{padding:14px 20px 16px!important;max-height:calc(100dvh - 60px);overflow-y:auto;overscroll-behavior:contain}
-  #tpBar .mobnav .mobnav-cta{margin:0!important;height:52px;font-size:16px!important}
-  #tpBar .mobnav .mn-lab{display:block;margin:22px 0 4px;font:600 12px/1 "Inter",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8A8F9C}
-  #tpBar .mobnav a.mn-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0;min-height:50px;font-size:17px;font-weight:500;letter-spacing:-.01em;border-bottom:1px solid #EEF0F4}
-  #tpBar .mobnav a.mn-row:last-of-type{border-bottom:1px solid #EEF0F4}
-  #tpBar .mobnav .mn-lab+a.mn-row~a.mn-row:nth-of-type(7){border-bottom:0}
-  #tpBar .mobnav .mn-ch{display:block;width:18px;height:18px;flex:none;color:#B4B8C2}
-  #tpBar .mobnav .mn-duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:8px}
-  #tpBar .mobnav a.mn-tile{display:flex;align-items:center;gap:10px;padding:12px;min-height:60px;border:0;border-radius:14px;background:#F4F5FA}
-  #tpBar .mobnav a.mn-tile svg{width:22px;height:22px;flex:none;color:#0938D5}
-  #tpBar .mobnav a.mn-wa svg{color:#1DA851}
-  #tpBar .mobnav a.mn-tile span{display:block;min-width:0}
-  #tpBar .mobnav a.mn-tile b{display:block;font:600 14px/1.2 "Inter",system-ui,sans-serif;color:var(--ink)}
-  #tpBar .mobnav a.mn-tile i{display:block;margin-top:3px;font:400 12.5px/1.2 "Inter",system-ui,sans-serif;color:#6B7180}
-  #tpBar .mobnav .mobnav-theme{margin-top:16px;padding:14px 0 0!important;border-top:1px solid #EEF0F4}
-  #tpBar .mobnav .mobnav-theme span{font-size:15px;font-weight:500}
-  html[data-theme="dark"] #tpBar .mobnav a.mn-row,html[data-theme="dark"] #tpBar .mobnav a.mn-row:last-of-type{border-bottom-color:rgba(255,255,255,.08)}
-  html[data-theme="dark"] #tpBar .mobnav .mn-ch{color:rgba(255,255,255,.35)}
-  html[data-theme="dark"] #tpBar .mobnav a.mn-tile{background:rgba(255,255,255,.07)}
-  html[data-theme="dark"] #tpBar .mobnav a.mn-tile svg{color:#8FA6FF}
-  html[data-theme="dark"] #tpBar .mobnav a.mn-wa svg{color:#3DDC84}
-  html[data-theme="dark"] #tpBar .mobnav a.mn-tile i{color:#A3A8B8}
-  html[data-theme="dark"] #tpBar .mobnav .mobnav-theme{border-top-color:rgba(255,255,255,.08)}
-}
-.cx-fine a{color:inherit;text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:3px}
-.cx-fine a:hover{opacity:.8}
-@media(max-width:640px){.cx-btn.p.emx-btn,.fqh-btn.p{height:48px!important}}
-/* hero on desktop: "Start free in the app" is the filled button, the strategy call the outlined one (phones already lead with the app) */
-@media(min-width:641px){
-  .cx-cta .cx-btn.s{background:#fff;color:#0F1733;border-color:transparent;box-shadow:0 10px 26px -14px rgba(10,30,70,.55)}
-  .cx-cta .cx-btn.s:hover{background:#fff;border-color:transparent}
-  .cx-cta .cx-btn.p{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.7);box-shadow:none}
-  .cx-cta .cx-btn.p:hover{border-color:#fff;background:rgba(255,255,255,.14)}
-  html:not([data-theme="dark"]) .cx.prism .cx-cta .cx-btn.s{background:#0A0A0B;color:#fff;border-color:transparent;box-shadow:0 10px 26px -14px rgba(0,0,0,.5)}
-  html:not([data-theme="dark"]) .cx.prism .cx-cta .cx-btn.s:hover{background:#27272A}
-  html:not([data-theme="dark"]) .cx.prism .cx-cta .cx-btn.p{background:rgba(255,255,255,.55);color:#0A0A0B;border:1px solid rgba(10,10,11,.28);box-shadow:none;text-shadow:none}
-  html:not([data-theme="dark"]) .cx.prism .cx-cta .cx-btn.p:hover{border-color:#0A0A0B;background:rgba(255,255,255,.8)}
-}
-/* interview emails: the button sits in a bar the width of the inbox, with a line that says why to press it */
-@media(min-width:641px){
-  .emx .emx-cta{max-width:1056px;margin:20px auto 0;padding:16px 16px 16px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px;text-align:left;
-    border-radius:16px;background:#FAFAFA;border:1px solid rgba(10,10,11,.07)}
-  .emx-next{margin:0;font:400 16px/24px "Inter",system-ui,sans-serif;letter-spacing:-.01em;color:#52525B}
-  .emx-next b{font-weight:600;color:#0A0A0B}
-  html[data-theme="dark"] .emx .emx-cta{background:#141416;border-color:rgba(255,255,255,.09)}
-  html[data-theme="dark"] .emx-next{color:#A1A1AA}
-  html[data-theme="dark"] .emx-next b{color:#F5F5F7}
-}
-@media(max-width:640px){.emx-next{display:none}}
-
-/* ===== how Autopilot works: an ElevenLabs-style bento. Centred heading, two tabs, picture cards with a caption on a
-   dark fade, and two small number tiles that stagger the grid. ===== */
-.hw{background:#fff;padding:112px 32px 0}
-.hw-in{max-width:1120px;margin:0 auto}
-.hw-h{margin:0 auto;text-align:center;font:500 40px/46px "Geist",system-ui,sans-serif;letter-spacing:-.034em;color:#0A0A0B}
-.hb-tabs{display:flex;width:max-content;margin:24px auto 0;padding:3px;border-radius:99px;border:1px solid #E7E7EA;background:#FAFAFA}
-.hb-tabs button{height:40px;padding:0 20px;border:0;border-radius:99px;background:none;font:500 15px/1 "Inter",system-ui,sans-serif;letter-spacing:-.01em;color:#71717A;cursor:pointer;transition:background-color .2s ease,color .2s ease,box-shadow .2s ease}
-.hb-tabs button[aria-selected="true"]{background:#fff;color:#0A0A0B;box-shadow:0 1px 2px rgba(10,10,11,.08),0 0 0 1px rgba(10,10,11,.06)}
-.hb-tabs button:focus-visible{outline:2px solid #0938D5;outline-offset:2px}
-.hb-p{margin-top:36px}
-.hb-p:not([hidden]){animation:hbIn .45s cubic-bezier(.2,.7,.2,1)}
-@keyframes hbIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.hb-g{display:grid;grid-template-columns:1fr 1.52fr 1fr;gap:14px;align-items:stretch}
-.hb-col{display:flex;flex-direction:column;gap:14px}
-.hb-c{position:relative;overflow:hidden;margin:0;border-radius:18px;background:#0A0A0B;isolation:isolate}
-.hb-a,.hb-c3{aspect-ratio:1}
-.hb-b{min-height:100%}
-.hb-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.hb-c:has(.hb-mail){background:radial-gradient(120% 90% at 100% 0%,#2453D8 0%,#0F1733 60%)}
-.hb-c .hb-mail{inset:auto;left:20px;top:64px;width:calc(100% + 60px);height:auto;max-height:none;object-fit:initial;border-radius:12px;box-shadow:0 18px 40px -18px rgba(0,0,0,.6);transform-origin:0 0}
-.hb-c:hover .hb-mail{transform:translateY(-4px)}
-.hb-c.hb-c:has(.hb-mail)::after{background:linear-gradient(180deg,rgba(15,23,51,0) 40%,rgba(15,23,51,.88) 70%,#0F1733 92%)}
-.hb-c.hb-b::after{background:linear-gradient(180deg,rgba(6,24,96,0) 42%,rgba(6,24,96,.86) 74%,#061860 100%)}
-.hb-c::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,10,11,0) 38%,rgba(10,10,11,.78) 100%)}
-.hb-c:hover .hb-bg{transform:scale(1.03)}
-.hb-cap{position:absolute;left:22px;right:22px;bottom:20px;margin:0;font:500 17px/24px "Inter",system-ui,sans-serif;letter-spacing:-.015em;color:#fff;text-wrap:pretty}
-.hb-chips{position:absolute;left:20px;top:20px;display:flex;flex-wrap:wrap;gap:6px}
-.hb-chip{display:inline-flex;align-items:center;justify-content:center;height:30px;min-width:30px;padding:0 6px;border-radius:9px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18)}
-.hb-chip img{width:18px;height:18px;object-fit:contain}
-.hb-txt{padding:0 10px;font:500 12.5px/1 "Inter",system-ui,sans-serif;color:#0A0A0B;letter-spacing:-.005em}
-.hb-sky{position:absolute;inset:0;z-index:-3;background:radial-gradient(90% 70% at 50% 0%,#9CCBFF 0%,#4C8DF6 45%,#0938D5 100%)}
-.hb-ph{position:absolute;left:50%;top:34px;width:56%;transform:translateX(-50%);z-index:-2;padding:5px;border-radius:38px;background:#050506;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
-.hb-ph img{display:block;width:100%;height:auto;border-radius:33px}
-.hb-b:hover .hb-ph{transform:translateX(-50%) translateY(-4px)}
-.hb-ph{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.hb-t{width:calc(50% - 7px);aspect-ratio:1;border-radius:18px;background:#F4F4F5;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:16px}
-.hb-tr{align-self:flex-end}
-.hb-tl{align-self:flex-start}
-.hb-t b{font:600 30px/1 "Geist",system-ui,sans-serif;letter-spacing:-.035em;color:#0A0A0B}
-.hb-t span{font:400 13px/17px "Inter",system-ui,sans-serif;color:#71717A}
-html[data-theme="dark"] .hw{background:var(--bg)}
-html[data-theme="dark"] .hw-h{color:#F5F5F7}
-html[data-theme="dark"] .hb-tabs{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)}
-html[data-theme="dark"] .hb-tabs button{color:#A1A1AA}
-html[data-theme="dark"] .hb-tabs button[aria-selected="true"]{background:#F5F5F7;color:#0A0A0B;box-shadow:none}
-html[data-theme="dark"] .hb-t{background:rgba(255,255,255,.06)}
-html[data-theme="dark"] .hb-t b{color:#F5F5F7}
-html[data-theme="dark"] .hb-t span{color:#98989D}
-@media(max-width:900px){
-  .hb-g{grid-template-columns:1fr 1fr}
-  .hb-b{grid-column:1/-1;grid-row:1;min-height:0;aspect-ratio:4/3.4}
-  .hb-ph{width:44%}
-}
-@media(max-width:640px){
-  .hw{padding:80px 20px 0}
-  .hw-h{font-size:26px;line-height:32px}.hw-br{display:none}
-  .hb-tabs button{height:36px;padding:0 15px;font-size:14px}
-  .hb-p{margin-top:24px}
-  .hb-g{grid-template-columns:1fr 1fr;gap:12px}
-  .hb-col{display:contents}
-  .hb-b{grid-column:1/-1;grid-row:auto;order:1;aspect-ratio:4/5}
-  .hb-a{grid-column:1/-1;order:2}
-  .hb-tr{order:3}.hb-tl{order:4}
-  .hb-c3{grid-column:1/-1;order:5}
-  .hb-ph{width:62%}
-  .hb-a,.hb-c3{aspect-ratio:5/4}
-  .hb-t{width:auto;aspect-ratio:auto;min-height:0;padding:18px 16px 16px;justify-content:flex-start}
-  .hb-cap{font-size:16px;line-height:22px;left:18px;right:18px;bottom:16px}
-}
-@supports (animation-timeline:view()){
-  @media(prefers-reduced-motion:no-preference){
-    .hw-h{animation:hwInk linear both;animation-timeline:view();animation-range:entry 10% cover 35%}
-    html[data-theme="dark"] .hw-h{animation-name:hwInkD}
-  }
-}
-
-/* logo chips: an outline ring a few pixels out from the tile (like an app icon being picked). A row of chips takes
-   turns: the picked one is in colour with its ring, the rest go grey; a single chip just breathes its ring. */
-.hb-chip{position:relative}
-.hb-lg{width:36px;height:36px;min-width:0;padding:0;border-radius:10px}
-.hb-lg img{width:22px;height:22px}
-.hb-chips{gap:12px}
-.hb-chip::after{content:"";position:absolute;inset:-5px;border-radius:14px;border:2px solid var(--rc,#fff);opacity:0;transform:scale(.86);pointer-events:none}
-.hb-chips:not(.hb-cyc) .hb-chip::after{animation:hbRing 3.2s cubic-bezier(.2,.7,.2,1) infinite}
-.hb-cyc .hb-chip{animation:hbPick 6.4s linear infinite}
-.hb-cyc .hb-chip::after{animation:hbPickRing 6.4s cubic-bezier(.2,.7,.2,1) infinite}
-.hb-cyc .hb-chip:nth-child(2),.hb-cyc .hb-chip:nth-child(2)::after{animation-delay:-4.8s}
-.hb-cyc .hb-chip:nth-child(3),.hb-cyc .hb-chip:nth-child(3)::after{animation-delay:-3.2s}
-.hb-cyc .hb-chip:nth-child(4),.hb-cyc .hb-chip:nth-child(4)::after{animation-delay:-1.6s}
-@keyframes hbRing{0%{opacity:0;transform:scale(.86)}18%,62%{opacity:1;transform:none}80%,100%{opacity:0;transform:scale(1.04)}}
-@keyframes hbPickRing{0%{opacity:0;transform:scale(.86)}4%,21%{opacity:1;transform:none}25%,100%{opacity:0;transform:scale(1.04)}}
-@keyframes hbPick{0%,24%{filter:none;opacity:1}28%,96%{filter:grayscale(1);opacity:.55}100%{filter:none;opacity:1}}
-@media(max-width:640px){.hb-lg{width:34px;height:34px}.hb-chips{gap:11px}}
-@media(prefers-reduced-motion:reduce){.hb-chip,.hb-chip::after{animation:none!important}.hb-chips:not(.hb-cyc) .hb-chip::after{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.hb-p:not([hidden]){animation:none}.hb-bg,.hb-ph{transition:none}}
-@keyframes hwInk{from{color:#B4B7C2}to{color:#0A0A0B}}
-@keyframes hwInkD{from{color:#4A4D57}to{color:#F5F5F7}}
-
-/* ===== phone polish (13 Nov): one rhythm between sections, every section starts the same way (left heading, 21/28),
-   the logo row is an even grid that fits, and each closing block has a real button. ===== */
-@media(max-width:640px){
-  /* rhythm: 72px between sections instead of 96 */
-  .tm,.emx,.spx-sec{padding-top:72px!important}
-  .hw{padding:72px 20px 0}
-  .fqh{padding:72px 0 64px!important}
-  footer.ft3{margin-top:0!important}
-
-  /* How Autopilot works: the same left heading as the other sections; the tabs are a full-width switch */
-  .hw-h{margin:0;text-align:left;font:600 21px/28px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:-.022em;color:#1D1D1F}
-  html[data-theme="dark"] .hw-h{color:#F5F5F7}
-  .hb-tabs{width:100%;margin:16px 0 0}
-  .hb-tabs button{flex:1;height:40px;padding:0 8px;font-size:14.5px}
-  .hb-p{margin-top:16px}
-
-  /* logos: four equal columns, two rows; every mark centred in its cell, in the page's ink like on computers */
-  .cos{padding:64px 20px 0!important}
-  .cos-g{grid-template-columns:repeat(4,minmax(0,1fr))!important;justify-content:normal!important;justify-items:center!important;gap:26px 6px!important;margin:24px 0 0!important}
-  .cos-g li{width:100%;display:flex!important;justify-content:center!important;align-items:center!important;filter:grayscale(1) brightness(0) opacity(.62)!important}
-
-  /* interview emails: a real button, not a line of text */
-  .emx-cta .emx-btn{display:flex!important;width:100%!important;height:48px!important;padding:0 20px!important;border-radius:999px!important;background:#0A0A0B!important;color:#fff!important;
-    justify-content:center!important;font:600 15px/1 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important}
-  html[data-theme="dark"] .emx .emx-cta .emx-btn{background:#fff!important;color:#0A0A0B!important}
-  .emx-cta{margin-top:20px!important}
-
-  /* footer: its headline gets its button back */
-  .ft3 .ft3-cta{display:flex;flex-direction:column;align-items:stretch;gap:14px;margin-top:20px}
-  .ft3 .ft3-cta .ft3-btn{width:100%;height:48px!important;justify-content:center}
-  .ft3 .ft3-ghost{align-self:center;font-size:14px}
-  .ft3-cols{margin-top:36px!important}
-
-  /* FAQ rows run the full width, like everything else */
-  .fqh .faq-list{width:100%!important;align-self:stretch!important}
-
-  /* easy to tap: at least 44px tall for the hero's text link and the sprint's step tabs */
-  .cx-cta{gap:6px!important}
-  .cx-cta .cx-btn.p{padding:11px 0!important}
-  .spx-tabs button{padding:13px 0 4px}
-}
-/* narrow phones: Client login on one line */
-@media(max-width:380px){#tpBar .cb-pill.cb-login{padding:0 14px!important;white-space:nowrap}#tpBar .cb-mark{width:32px;height:32px}}
-
-/* ===== phones: How Autopilot works as three large cards, each with a live visual. A card is nearly a screen tall, so
-   one idea is in view at a time; its animation runs only while the card is on screen. ===== */
-.hx{display:none}
-@media(max-width:640px){
-  #hbP1{display:none!important}
-  .hw-h{font:600 28px/34px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:-.03em}
-  .hx{display:grid;gap:14px;margin-top:20px}
-  .hx-c{position:relative;overflow:hidden;isolation:isolate;margin:0;padding:32px 24px 26px;border-radius:32px;color:#fff;min-height:520px;display:flex;flex-direction:column}
-  .hx-t{margin:0;font:600 28px/36px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:-.025em;color:inherit;text-wrap:balance}
-  .hx-p{margin:12px 0 0;font:400 16px/24px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:rgba(255,255,255,.86)}
-  .hx-pill{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px 0 10px;margin:0 2px;border-radius:99px;vertical-align:3px;white-space:nowrap;
-    font-size:.86em;background:rgba(255,255,255,.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),inset 0 1px 6px rgba(255,255,255,.18)}
-  .hx-pill svg{width:17px;height:17px;flex:none}
-  .hx-v{position:relative;margin-top:auto;padding-top:28px}
-
-  /* 1 · finds: blue sky card; matched jobs arrive one by one */
-  .hx-1{background:linear-gradient(165deg,#6E9BFF 0%,#3A72FF 42%,#0938D5 100%);box-shadow:inset 1.5px 1.5px 8px rgba(255,255,255,.18),0 26px 50px -36px rgba(9,56,213,.8)}
-  .hx-1::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(110% 60% at 85% 0%,rgba(255,255,255,.28),transparent 60%)}
-  .hx-st{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 14px;font:500 13.5px/18px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:rgba(255,255,255,.9)}
-  .hx-st i{width:8px;height:8px;border-radius:9px;background:#fff;animation:hxPulse 1.6s ease-in-out infinite}
-  .hx-job{display:flex;align-items:center;gap:12px;margin-top:12px;padding:15px 14px;border-radius:20px;background:#fff;color:#0A0A0B;box-shadow:0 14px 28px -18px rgba(3,20,80,.55);
-    animation:hxRow 7s cubic-bezier(.2,.75,.2,1) infinite both}
-  .hx-job:nth-of-type(2){animation-name:hxRow2}
-  .hx-job:nth-of-type(3){animation-name:hxRow3}
-  .hx-job img{width:44px;height:44px;padding:4px;flex:none;border-radius:11px;border:1px solid #EDEDF0;object-fit:contain;background:#fff}
-  .hx-job>span{flex:1;min-width:0}
-  .hx-job b{display:block;font:600 16px/22px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .hx-job small{display:block;font:400 13px/18px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#6E6E73;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .hx-job em{flex:none;height:30px;padding:0 11px;border-radius:99px;display:grid;place-items:center;background:#EAF0FF;color:#0938D5;font:600 13.5px/1 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-style:normal}
-
-  /* 2 · tailors: light card with a dark glass pane; two resume lines rewrite themselves, the job's skills tick on */
-  .hx-2{color:#263043;background:radial-gradient(92% 124% at 50% 99%,rgba(221,226,238,.75) 55%,rgba(187,197,221,.55) 100%),#F4F6FA;box-shadow:inset 0 0 0 1px #E3E7EF,inset 0 2px 10px rgba(255,255,255,.9)}
-  .hx-2 .hx-p{color:#8C929D}
-  .hx-2 .hx-pill{background:#fff;color:#0938D5;box-shadow:inset 0 0 0 1px #E3E7EF,0 4px 10px -6px rgba(15,23,51,.25)}
-  .hx-pane{padding:22px 20px 20px;border-radius:22px;color:#fff;background:linear-gradient(180deg,#4A4B52 0%,#3A3B41 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 22px 40px -26px rgba(15,23,51,.7)}
-  .hx-for{display:flex;align-items:center;gap:8px;margin:0 0 14px;font:500 12.5px/16px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:rgba(255,255,255,.7)}
-  .hx-for i{width:7px;height:7px;border-radius:9px;background:#7DA2FF;animation:hxPulse 1.6s ease-in-out infinite}
-  .hx-ln{position:relative;height:52px;margin:0 0 12px;font:400 16px/26px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em}
-  .hx-ln span{position:absolute;inset:0}
-  .hx-ln .o{color:rgba(255,255,255,.55);opacity:0;animation:hxOld 8s ease infinite both}
-  .hx-ln .n{animation:hxNew 8s cubic-bezier(.2,.75,.2,1) infinite both}
-  .hx-ln.l2 .o{animation-name:hxOld2}.hx-ln.l2 .n{animation-name:hxNew2}
-  .hx-ln mark{color:inherit;background:linear-gradient(transparent 58%,rgba(125,162,255,.5) 58%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
-  .hx-sk{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
-  .hx-sk span{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px 0 9px;border-radius:99px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);font:500 13px/1 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-    animation:hxSk 8s cubic-bezier(.2,.9,.3,1.2) infinite both}
-  .hx-sk span:nth-child(2){animation-name:hxSk2}.hx-sk span:nth-child(3){animation-name:hxSk3}
-  .hx-sk svg{width:14px;height:14px;padding:2px;border-radius:99px;background:#22A55A}
-
-  /* 3 · applies: navy card; the form fills row by row, it is sent, and an interview invite drops in */
-  .hx-3{background:radial-gradient(120% 80% at 100% 0%,#2453D8 0%,#0F1733 62%);box-shadow:inset 1.5px 1.5px 8px rgba(255,255,255,.1)}
-  .hx-3 .hx-v{padding-top:98px}
-  .hx-3 .hx-toast{top:24px}
-  .hx-toast{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:99px;background:#000;box-shadow:0 14px 30px -14px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.1);
-    animation:hxToast 9s cubic-bezier(.32,.72,0,1) infinite both}
-  .hx-toast i{width:40px;height:40px;flex:none;border-radius:99px;display:grid;place-items:center;background:#2F5BFF}
-  .hx-toast svg{width:20px;height:20px}
-  .hx-toast b{display:block;font:600 15px/20px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em}
-  .hx-toast small{display:block;font:400 13px/18px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#A1A1A6}
-  .hx-form{padding:6px 16px 16px;border-radius:22px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
-  .hx-row{display:grid;grid-template-columns:1fr 22px;align-items:center;gap:9px 10px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1)}
-  .hx-row span{font:500 14.5px/20px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-  .hx-bar{grid-column:1;display:block;height:5px;border-radius:9px;background:rgba(255,255,255,.16);overflow:hidden}
-  .hx-bar s{display:block;height:100%;border-radius:inherit;background:#7DA2FF;transform-origin:0 50%}
-  .hx-tk{grid-column:2;grid-row:1/3;width:22px;height:22px;border-radius:99px;display:grid;place-items:center;background:#22A55A}
-  .hx-tk svg{width:13px;height:13px}
-  .hx-row.r1 .hx-bar s{animation:hxF1 9s cubic-bezier(.4,0,.2,1) infinite both}.hx-row.r1 .hx-tk{animation:hxK1 9s cubic-bezier(.2,.9,.3,1.3) infinite both}
-  .hx-row.r2 .hx-bar s{animation:hxF2 9s cubic-bezier(.4,0,.2,1) infinite both}.hx-row.r2 .hx-tk{animation:hxK2 9s cubic-bezier(.2,.9,.3,1.3) infinite both}
-  .hx-row.r3 .hx-bar s{animation:hxF3 9s cubic-bezier(.4,0,.2,1) infinite both}.hx-row.r3 .hx-tk{animation:hxK3 9s cubic-bezier(.2,.9,.3,1.3) infinite both}
-  .hx-send{position:relative;margin:14px 0 0;height:46px;border-radius:99px;background:rgba(255,255,255,.12);display:grid;place-items:center;font:600 15px/1 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:rgba(255,255,255,.8);overflow:hidden}
-  .hx-send b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:7px;background:#22A55A;color:#fff;animation:hxSent 9s ease infinite both}
-  .hx-send svg{width:15px;height:15px}
-
-  /* run only while a card is on screen */
-  .hx.io .hx-c:not(.on) *{animation-play-state:paused!important}
-
-  html[data-theme="dark"] .hx-2{color:#F5F5F7;background:radial-gradient(92% 124% at 50% 99%,rgba(47,91,255,.16) 40%,rgba(255,255,255,.03) 100%),#14161C;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
-  html[data-theme="dark"] .hx-2 .hx-p{color:#98989D}
-  html[data-theme="dark"] .hx-2 .hx-pill{background:rgba(255,255,255,.1);color:#AFC2FF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
-  html[data-theme="dark"] .hx-pane{background:linear-gradient(180deg,#2A2C33 0%,#202228 100%)}
-}
-@media(max-width:380px){.hx-job{gap:10px;padding:13px 12px}.hx-job img{width:38px;height:38px}.hx-job b{font-size:14.5px}.hx-job em{padding:0 8px;font-size:13px}}
-/* Applying a lot, hearing nothing (4 Dec): computers and tablets only; phones carry the same message in the .pn card. No motion. */
-.ap{display:none}
-@media(min-width:641px){
-  .ap{display:block;background:#fff;padding:112px 32px 0}
-  .ap-in{max-width:1120px;margin:0 auto}
-  .ap-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
-  .ap-h{margin:0;font:500 44px/50px "Geist",system-ui,sans-serif;letter-spacing:-.036em;color:#0A0A0B;text-wrap:balance}
-  .ap-p{margin:18px 0 0;max-width:30em;font:400 18px/28px "Inter",system-ui,sans-serif;color:#52525B}
-  .ap-a{display:flex;align-items:center;flex-wrap:wrap;gap:14px 22px;margin:30px 0 0}
-  .ap-btn{display:inline-flex;align-items:center;height:50px;padding:0 24px;border-radius:99px;background:#0A0A0B;color:#fff;font:600 15px/1 "Inter",system-ui,sans-serif;text-decoration:none}
-  .ap-alt{font:500 15px/1 "Inter",system-ui,sans-serif;color:#0938D5;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(9,56,213,.35)}
-  .ap-card{padding:22px;border-radius:28px;background:#F4F6FB;box-shadow:inset 0 0 0 1px #E8ECF5}
-  .ap-ch{display:flex;justify-content:space-between;align-items:center;margin:0 4px;font:600 15px/1 "Inter",system-ui,sans-serif;color:#0A0A0B}
-  .ap-ch em{font:500 12.5px/1 "Inter",system-ui,sans-serif;font-style:normal;color:#8A8F9C}
-  .ap-nums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 10px}
-  .ap-nums p{margin:0;padding:18px 18px 16px;border-radius:18px;background:#fff}
-  .ap-nums b{display:block;font:500 44px/1 "Geist",system-ui,sans-serif;letter-spacing:-.04em;color:#0A0A0B}
-  .ap-nums p:last-child b{color:#0938D5}
-  .ap-nums span{display:block;margin-top:8px;font:400 14px/1.3 "Inter",system-ui,sans-serif;color:#6B7180}
-  .ap-row{display:flex;align-items:center;gap:13px;margin-top:8px;padding:14px 16px;border-radius:16px;background:#fff}
-  .ap-row svg{width:22px;height:22px;flex:none;color:#8A8F9C}
-  .ap-row>span{flex:1;min-width:0}
-  .ap-row b{display:block;font:600 14.5px/20px "Inter",system-ui,sans-serif;color:#0A0A0B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .ap-row small{display:block;font:400 13px/18px "Inter",system-ui,sans-serif;color:#7A8090;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .ap-row em{flex:none;height:26px;padding:0 10px;border-radius:99px;display:grid;place-items:center;background:#EEF0F5;color:#5F6675;font:500 12px/1 "Inter",system-ui,sans-serif;font-style:normal}
-  .ap-g{list-style:none;margin:64px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-  .ap-g li{padding:28px 26px 26px;border-radius:24px;box-shadow:inset 0 0 0 1px #E8ECF5}
-  .ap-g li>svg{width:28px;height:28px;color:#0938D5}
-  .ap-g h3{margin:18px 0 0;font:600 19px/26px "Inter",system-ui,sans-serif;letter-spacing:-.015em;color:#0A0A0B}
-  .ap-g p{margin:6px 0 0;font:400 15px/23px "Inter",system-ui,sans-serif;color:#5F6675}
-  .ap-g li>b{display:flex;align-items:center;gap:9px;margin-top:20px;padding-top:18px;border-top:1px solid #EEF0F5;font:600 15px/20px "Inter",system-ui,sans-serif;color:#0938D5}
-  .ap-g li>b svg{width:20px;height:20px;flex:none;padding:4px;border-radius:99px;background:#0938D5;color:#fff}
-  html[data-theme="dark"] .ap{background:var(--bg)}
-  html[data-theme="dark"] .ap-h,html[data-theme="dark"] .ap-ch,html[data-theme="dark"] .ap-nums b,html[data-theme="dark"] .ap-row b,html[data-theme="dark"] .ap-g h3{color:#F5F5F7}
-  html[data-theme="dark"] .ap-p,html[data-theme="dark"] .ap-g p,html[data-theme="dark"] .ap-nums span,html[data-theme="dark"] .ap-row small{color:#A1A1AA}
-  html[data-theme="dark"] .ap-btn{background:#F5F5F7;color:#0A0A0B}
-  html[data-theme="dark"] .ap-alt,html[data-theme="dark"] .ap-g li>b,html[data-theme="dark"] .ap-g li>svg,html[data-theme="dark"] .ap-nums p:last-child b{color:#8FA6FF}
-  html[data-theme="dark"] .ap-card{background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
-  html[data-theme="dark"] .ap-nums p,html[data-theme="dark"] .ap-row{background:rgba(255,255,255,.06)}
-  html[data-theme="dark"] .ap-row em{background:rgba(255,255,255,.1);color:#C4C7D0}
-  html[data-theme="dark"] .ap-g li{box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
-  html[data-theme="dark"] .ap-g li>b{border-top-color:rgba(255,255,255,.1)}
-  html[data-theme="dark"] .ap-g li>b svg{background:#2F5BFF;color:#fff}
-}
-@media(min-width:641px) and (max-width:900px){
-  .ap{padding:80px 24px 0}
-  .ap-top{grid-template-columns:minmax(0,1fr);gap:36px}
-  .ap-h{font-size:36px;line-height:42px}
-  .ap-g{grid-template-columns:minmax(0,1fr);margin-top:36px;gap:14px}
-}
-/* phones, How Autopilot works (4 Dec): the three cards read as one set in the brand blues. Each says which step it is;
-   the middle card is a pale-blue card holding a white resume sheet. Colours and type only: every animation is as it was. */
-@media(max-width:640px){
-  .hx-t::before{content:"Step 1 of 3";display:block;margin:0 0 16px;font:600 13px/1 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:.01em;color:rgba(255,255,255,.78)}
-  .hx-2 .hx-t::before{content:"Step 2 of 3";color:#0938D5}
-  .hx-3 .hx-t::before{content:"Step 3 of 3"}
-  .hx-2{color:#0B1533;background:radial-gradient(120% 64% at 100% 0%,#fff 0%,rgba(255,255,255,0) 62%),linear-gradient(180deg,#EEF3FF 0%,#D5E1FF 100%);box-shadow:inset 0 0 0 1px #D2DDFA,0 26px 50px -38px rgba(9,56,213,.55)}
-  .hx-2 .hx-p{color:#48546F}
-  .hx-2 .hx-pill{background:#0938D5;color:#fff;box-shadow:0 8px 16px -8px rgba(9,56,213,.65)}
-  .hx-pane{color:#0B1533;background:#fff;box-shadow:0 0 0 1px rgba(9,56,213,.08),0 26px 44px -28px rgba(9,40,150,.5)}
-  .hx-for{margin:0 0 16px;padding-bottom:14px;border-bottom:1px solid #E9EEFA;color:#0938D5;font-weight:600}
-  .hx-for i{background:#0938D5}
-  .hx-ln .o{color:#8C95AB}
-  .hx-ln mark{color:#0938D5;background:linear-gradient(transparent 60%,rgba(9,56,213,.15) 60%)}
-  .hx-sk span{background:#F1F5FF;color:#0B1533;box-shadow:inset 0 0 0 1px #DAE4FB}
-  .hx-sk svg{color:#fff}
-  html[data-theme="dark"] .hx-2{color:#F5F7FF;background:radial-gradient(120% 64% at 100% 0%,rgba(47,91,255,.32) 0%,rgba(47,91,255,0) 62%),linear-gradient(180deg,#131C3D 0%,#0D1430 100%);box-shadow:inset 0 0 0 1px rgba(125,162,255,.2)}
-  html[data-theme="dark"] .hx-2 .hx-t::before{color:#9DB4FF}
-  html[data-theme="dark"] .hx-2 .hx-p{color:#B3BDD9}
-  html[data-theme="dark"] .hx-2 .hx-pill{background:#2F5BFF;color:#fff;box-shadow:0 8px 16px -8px rgba(47,91,255,.7)}
-  html[data-theme="dark"] .hx-pane{color:#F5F7FF;background:linear-gradient(180deg,#1E2950 0%,#182144 100%);box-shadow:inset 0 0 0 1px rgba(125,162,255,.18),0 26px 44px -28px rgba(0,0,0,.8)}
-  html[data-theme="dark"] .hx-for{color:#9DB4FF;border-bottom-color:rgba(255,255,255,.1)}
-  html[data-theme="dark"] .hx-for i{background:#7DA2FF}
-  html[data-theme="dark"] .hx-ln .o{color:rgba(255,255,255,.5)}
-  html[data-theme="dark"] .hx-ln mark{color:#C3D1FF;background:linear-gradient(transparent 60%,rgba(125,162,255,.35) 60%)}
-  html[data-theme="dark"] .hx-sk span{background:rgba(255,255,255,.08);color:#F5F7FF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
-}
-@keyframes hxPulse{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:none}}
-@keyframes hxRow{0%{opacity:0;transform:translateY(22px) scale(.97)}9%,90%{opacity:1;transform:none}97%,100%{opacity:0;transform:translateY(-8px)}}
-@keyframes hxRow2{0%,7%{opacity:0;transform:translateY(22px) scale(.97)}16%,90%{opacity:1;transform:none}97%,100%{opacity:0;transform:translateY(-8px)}}
-@keyframes hxRow3{0%,14%{opacity:0;transform:translateY(22px) scale(.97)}23%,90%{opacity:1;transform:none}97%,100%{opacity:0;transform:translateY(-8px)}}
-@keyframes hxOld{0%,16%{opacity:1;transform:none}23%,100%{opacity:0;transform:translateY(-6px)}}
-@keyframes hxNew{0%,23%{opacity:0;transform:translateY(8px)}31%,93%{opacity:1;transform:none}100%{opacity:0}}
-@keyframes hxOld2{0%,30%{opacity:1;transform:none}37%,100%{opacity:0;transform:translateY(-6px)}}
-@keyframes hxNew2{0%,37%{opacity:0;transform:translateY(8px)}45%,93%{opacity:1;transform:none}100%{opacity:0}}
-@keyframes hxSk{0%,48%{opacity:0;transform:scale(.7)}53%,93%{opacity:1;transform:none}100%{opacity:0}}
-@keyframes hxSk2{0%,52%{opacity:0;transform:scale(.7)}57%,93%{opacity:1;transform:none}100%{opacity:0}}
-@keyframes hxSk3{0%,56%{opacity:0;transform:scale(.7)}61%,93%{opacity:1;transform:none}100%{opacity:0}}
-@keyframes hxF1{0%,4.4%{transform:scaleX(0)}16.7%,95%{transform:none}100%{transform:scaleX(0)}}
-@keyframes hxK1{0%,16.7%{opacity:0;transform:scale(.5)}20.0%,95%{opacity:1;transform:none}100%{opacity:0;transform:scale(.5)}}
-@keyframes hxF2{0%,18.9%{transform:scaleX(0)}31.1%,95%{transform:none}100%{transform:scaleX(0)}}
-@keyframes hxK2{0%,31.1%{opacity:0;transform:scale(.5)}34.4%,95%{opacity:1;transform:none}100%{opacity:0;transform:scale(.5)}}
-@keyframes hxF3{0%,33.3%{transform:scaleX(0)}45.6%,95%{transform:none}100%{transform:scaleX(0)}}
-@keyframes hxK3{0%,45.6%{opacity:0;transform:scale(.5)}48.9%,95%{opacity:1;transform:none}100%{opacity:0;transform:scale(.5)}}
-@keyframes hxSent{0%,51.1%{opacity:0}55.6%,95%{opacity:1}100%{opacity:0}}
-@keyframes hxToast{0%,61.1%{opacity:0;transform:translateY(-16px) scale(.94)}67.8%,94%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}
-@media(prefers-reduced-motion:reduce){.hx *{animation:none!important}}
-
-/* ===== phone logos card (13 Nov): the trust line as one large card under the hero. A big counting number, then the
-   companies in two rows that drift opposite ways. The rows are built on phones from the same list computers show. ===== */
-.cq{display:none}
-@media(max-width:640px){
-  .cos{padding:28px 20px 0!important}
-  .cos{position:relative}
-  .cos::before{content:"";display:block;position:absolute;left:20px;right:20px;top:28px;bottom:0;border-radius:32px;z-index:0;
-    background:radial-gradient(92% 124% at 50% 99%,rgba(221,226,238,.75) 55%,rgba(187,197,221,.55) 100%),#F4F6FA;box-shadow:inset 0 0 0 1px #E3E7EF,inset 0 2px 10px rgba(255,255,255,.9)}
-  html[data-theme="dark"] .cos::before{background:radial-gradient(92% 124% at 50% 99%,rgba(47,91,255,.16) 40%,rgba(255,255,255,.03) 100%),#14161C;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
-  .cos>*{position:relative;z-index:1}
-  .cos .cos-h{display:flex!important;flex-direction:column;align-items:center;gap:2px;max-width:none!important;margin:0!important;padding:34px 24px 0;text-align:center;
-    font:500 16px/24px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;letter-spacing:-.01em!important;color:#6B7280!important}
-  /* "Real results" as a pill badge, in the style of the Verified badge */
-  .cos .cos-w{display:inline-flex!important;align-items:center;gap:7px;align-self:center;height:34px;padding:0 14px 0 8px;margin-bottom:14px;border-radius:99px;font-size:0;line-height:0;
-    background:#fff;box-shadow:0 0 0 1px rgba(15,23,51,.08),0 6px 16px -10px rgba(15,23,51,.35)}
-  .cos .cos-w::after{content:"";order:-1;width:20px;height:20px;border-radius:99px;background:#1D9BF0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
-  .cos .cos-w::before{content:"Real results";font:600 14px/1 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:-.005em;color:#0A0A0B}
-  html[data-theme="dark"] .cos .cos-w{background:rgba(255,255,255,.06);box-shadow:0 0 0 1px rgba(255,255,255,.12)}
-  html[data-theme="dark"] .cos .cos-w::before{color:#F5F5F7}
-  .cos .cos-r::after{content:" at"}
-  .cos .cos-num{display:block;font:700 64px/1.05 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;letter-spacing:-.05em;color:#0F1733!important}
-  .cos .cos-r{display:block;font:600 19px/26px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:-.02em;color:#263043}
-  html[data-theme="dark"] .cos .cos-h{color:#98989D!important}
-  html[data-theme="dark"] .cos .cos-w{color:#7DA2FF}
-  html[data-theme="dark"] .cos .cos-num,html[data-theme="dark"] .cos .cos-r{color:#F5F5F7!important}
-  .cos.cq-on .cos-g{display:none!important}
-  .cos .cos-g{padding:0 16px 30px}
-  .cq{display:block;margin:26px 0 0;padding:0 0 34px;overflow:hidden;
-    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 44px,#000 calc(100% - 44px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 44px,#000 calc(100% - 44px),transparent 100%)}
-  .cq ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:44px;width:max-content;zoom:.74;animation:cqRun 30s linear infinite}
-  .cq ul+ul{margin-top:34px;animation-direction:reverse;animation-duration:36s}
-  .cq li{flex:none;height:40px;display:flex;align-items:center;filter:grayscale(1) brightness(0) opacity(.6)}
-  .cq li img.wm{width:auto;max-width:none}
-  html[data-theme="dark"] .cq li{filter:brightness(0) invert(1) opacity(.82)}
-  html[data-theme="dark"] .cq li img,html[data-theme="dark"] .cq .wmt img{filter:none}
-  html[data-theme="dark"] .cq .wmt{color:#000}
-}
-@keyframes cqRun{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.cq ul{animation:none!important;flex-wrap:wrap;justify-content:center;width:auto;gap:22px 34px;padding:0 20px}}
-
-/* ===== phone pain card (13 Nov): one large dark card. Each frustration is struck through, then its fix lands under it,
-   one row after another, once, when the card comes into view. Base styles are the finished state. ===== */
-@media(max-width:640px){
-  .pn{padding:14px 20px 0!important}
-  .pn-in{position:relative;overflow:hidden;isolation:isolate;padding:32px 22px 24px;border-radius:32px;color:#fff;
-    background:radial-gradient(120% 70% at 0% 0%,#26304F 0%,#0C0E16 62%);box-shadow:inset 1.5px 1.5px 8px rgba(255,255,255,.08),0 26px 50px -36px rgba(10,14,30,.9)}
-  .pn-in::before{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;z-index:-1;background:radial-gradient(circle,rgba(47,91,255,.5),transparent 68%)}
-  html[data-theme="dark"] .pn-in{box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
-  .pn .pn-h{font:600 28px/36px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:-.03em;color:#fff;text-wrap:balance}
-  .pn .pn-l{margin-top:24px;gap:12px}
-  .pn .pn-l li{gap:8px;padding:18px 18px 18px;border-radius:20px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
-  html[data-theme="dark"] .pn .pn-l li{background:rgba(255,255,255,.06)}
-  .pn .pn-l s{align-self:flex-start;font:400 15px/22px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:rgba(255,255,255,.5);text-decoration:none;
-    background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)) 0 56%/100% 1.5px no-repeat}
-  .pn .pn-l b{gap:10px;font:600 19px/26px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:-.015em;color:#fff}
-  .pn .pn-l svg{width:24px;height:24px;padding:5px;background:#2F5BFF;box-shadow:0 0 0 4px rgba(47,91,255,.22)}
-
-  .pn-in.io:not(.go) .pn-l li{opacity:0}
-  .pn-in.io:not(.go) .pn-h{opacity:0}
-  .pn-in.go .pn-h{animation:tpFadeUp .6s cubic-bezier(.2,.75,.2,1) both}
-  .pn-in.go .pn-l li{animation:tpFadeUp .55s cubic-bezier(.2,.75,.2,1) both;animation-delay:calc(.25s + var(--i) * .75s)}
-  .pn-in.go .pn-l s{animation:pnStrike .45s cubic-bezier(.4,0,.2,1) both;animation-delay:calc(.6s + var(--i) * .75s)}
-  .pn-in.go .pn-l b{animation:pnFix .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.9s + var(--i) * .75s)}
-  .pn-in.go .pn-l svg{animation:pnPop .4s cubic-bezier(.2,.9,.3,1.4) both;animation-delay:calc(1s + var(--i) * .75s)}
-  .pn-l li:nth-child(1){--i:0}.pn-l li:nth-child(2){--i:1}.pn-l li:nth-child(3){--i:2}
-}
-@keyframes pnStrike{from{background-size:0% 1.5px}to{background-size:100% 1.5px}}
-@keyframes pnFix{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@keyframes pnPop{from{transform:scale(.3)}to{transform:none}}
-@media(prefers-reduced-motion:reduce){.pn-in *{animation:none!important}.pn-in.io:not(.go) .pn-l li,.pn-in.io:not(.go) .pn-h{opacity:1}}
-
-/* ===== phone emails card (13 Nov): the interview emails inside one large sky-blue card. The heading and the Verified
-   pill sit in the card; the real emails drift across inside it (tap one to read it), fading at the card's edges. ===== */
-@media(max-width:640px){
-  .emx{position:relative;padding-top:14px!important}
-  .emx::before{content:"";position:absolute;left:20px;right:20px;top:14px;bottom:0;border-radius:32px;z-index:0;
-    background:radial-gradient(110% 60% at 85% 0%,rgba(255,255,255,.9),transparent 60%),linear-gradient(180deg,#E6EEFF 0%,#CBDcFF 100%);box-shadow:inset 0 0 0 1px #C6D6FB,inset 0 2px 10px rgba(255,255,255,.9)}
-  html[data-theme="dark"] .emx::before{background:radial-gradient(110% 60% at 85% 0%,rgba(47,91,255,.35),transparent 60%),linear-gradient(180deg,#131B36 0%,#0D1226 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
-  .emx>*{position:relative;z-index:1}
-  .emx>.emx-in:first-child{padding:32px 44px 0!important}
-  .emx .emx-h{font:600 28px/36px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;letter-spacing:-.03em!important;color:#0F1733!important;text-wrap:balance}
-  html[data-theme="dark"] .emx .emx-h{color:#F5F5F7!important}
-  .emx .emx-verified{margin-top:16px!important;box-shadow:0 6px 16px -10px rgba(15,23,51,.35)}
-  .emx .emx-wide{margin-top:22px!important}
-  .emx .ibd{margin:0!important;border-radius:0 0 0 0}
-  .emx .ibd-view{padding:4px 0 16px;
-    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%)}
-  .emx .ibd-track{padding-left:24px}
-  .emx .ibd .ibb-slide{width:calc(100vw - 112px)}
-  .emx .ibb-card{border-radius:22px;border-color:rgba(15,23,51,.08);box-shadow:0 18px 34px -22px rgba(15,23,51,.45)!important}
-  .emx .ibl-note{margin:4px 24px 0!important;padding-bottom:28px;text-align:center;color:#5B6785!important}
-  html[data-theme="dark"] .emx .ibl-note{color:#98989D!important}
-}
-@media(max-width:380px){.emx>.emx-in:first-child{padding:32px 38px 0!important}.emx .emx-verified,.emx .emx-verified *{font-size:12px!important;white-space:nowrap}.emx .emx-verified{padding-left:10px;padding-right:12px;gap:6px}}
-
-/* ===== phone FAQ card (13 Nov): the questions inside one large light card. Each question is its own white tile that
-   opens smoothly (where the browser can animate it); the two buttons close the card. ===== */
-@media(max-width:640px){
-  .fqh{position:relative;padding:14px 0 44px!important;interpolate-size:allow-keywords}
-  .fqh::before{content:"";position:absolute;left:20px;right:20px;top:14px;bottom:44px;border-radius:32px;z-index:0;
-    background:radial-gradient(92% 124% at 50% 99%,rgba(221,226,238,.75) 55%,rgba(187,197,221,.55) 100%),#F4F6FA;box-shadow:inset 0 0 0 1px #E3E7EF,inset 0 2px 10px rgba(255,255,255,.9)}
-  html[data-theme="dark"] .fqh::before{background:radial-gradient(92% 124% at 50% 99%,rgba(47,91,255,.16) 40%,rgba(255,255,255,.03) 100%),#14161C;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
-  .fqh>*{position:relative;z-index:1}
-  .fqh .fqh-in{padding:32px 36px 28px!important}
-  .fqh .fqh-h{font:600 28px/36px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;letter-spacing:-.03em!important;color:#263043!important}
-  .fqh .fqh-p{margin-top:10px!important;font:400 16px/24px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;color:#8C929D!important}
-  html[data-theme="dark"] .fqh .fqh-h{color:#F5F5F7!important}
-  html[data-theme="dark"] .fqh .fqh-p{color:#98989D!important}
-  .fqh .faq-list{margin-top:22px!important;border-top:0!important;display:grid;gap:10px}
-  .fqh .faq-item{border:0!important;border-radius:18px;background:#fff;box-shadow:0 1px 2px rgba(15,23,51,.05),0 10px 22px -18px rgba(15,23,51,.35);overflow:hidden}
-  html[data-theme="dark"] .fqh .faq-item{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
-  .fqh .faq-q{padding:18px 14px 18px 18px!important;gap:12px!important;font:600 15.5px/22px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;letter-spacing:-.012em!important;min-height:60px}
-  .fqh .faq-a{padding:0 18px 18px!important;font:400 15px/24px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important}
-  .fqh .faq-item::details-content{height:0;overflow:hidden;opacity:0;transition:height .38s cubic-bezier(.3,.7,.2,1),opacity .3s ease,content-visibility .38s allow-discrete}
-  .fqh .faq-item[open]::details-content{height:auto;opacity:1}
-  .fqh .fqh-cta{margin-top:26px!important;gap:10px!important}
-  .fqh .fqh-cta::before{font:600 18px/26px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;letter-spacing:-.015em;color:#263043!important;margin-bottom:8px!important;text-align:center}
-  html[data-theme="dark"] .fqh .fqh-cta::before{color:#F5F5F7!important}
-  .fqh .fqh-btn{height:52px!important;border-radius:999px!important;font:600 16px/1 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important}
-  .fqh .fqh-btn.s{background:#fff!important;border-color:#E3E7EF!important;box-shadow:0 6px 16px -12px rgba(15,23,51,.4)}
-  html[data-theme="dark"] .fqh .fqh-btn.s{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.14)!important;color:#F5F5F7!important}
-}
-@media(prefers-reduced-motion:reduce){.fqh .faq-item::details-content{transition:none}}
-
-/* ===== phone footer card (13 Nov): the page closes on one large blue card (the line, the button, the strategy call),
-   with a soft light that drifts across it. The legal links sit in two columns beneath, then the name. ===== */
-@media(max-width:640px){
-  footer.ft3{padding-top:0!important}
-  .ft3 .ft3-lead{position:relative;overflow:hidden;isolation:isolate;padding:34px 24px 28px;border-radius:32px;color:#fff;
-    background:linear-gradient(165deg,#6E9BFF 0%,#3A72FF 42%,#0938D5 100%);box-shadow:inset 1.5px 1.5px 8px rgba(255,255,255,.18),0 26px 50px -36px rgba(9,56,213,.8)}
-  .ft3 .ft3-lead::before{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;z-index:-1;
-    background:radial-gradient(circle,rgba(255,255,255,.42),transparent 66%);animation:ftGlow 9s ease-in-out infinite alternate}
-  .ft3 .ft3-lead .ft3-h{font:600 28px/36px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;letter-spacing:-.03em!important;color:#fff!important}
-  .ft3 .ft3-lead .ft3-cta{margin-top:24px;gap:16px}
-  .ft3 .ft3-lead .ft3-btn{height:54px!important;background:#fff!important;color:#0A0A0B!important;font:600 16.5px/1 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;box-shadow:0 16px 30px -16px rgba(3,20,80,.7)!important}
-  .ft3 .ft3-lead .ft3-ghost{color:#fff!important;border-bottom-color:rgba(255,255,255,.45)!important;font:500 15px/20px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-  .ft3 .ft3-more{margin-top:18px}
-  .ft3:not(.more) .ft3-keep{display:grid!important;grid-column:1/-1;grid-template-columns:1fr 1fr;gap:2px 16px}
-  .ft3 .ft3-keep a{padding:9px 0}
-  .ft3 .ft3-word{margin-top:26px}
-}
-@keyframes ftGlow{from{transform:translate(0,0)}to{transform:translate(-150px,90px)}}
-@media(prefers-reduced-motion:reduce){.ft3 .ft3-lead::before{animation:none}}
-
-/* ===== phone rhythm and variety (13 Nov): one spacing rule (80px between sections, 12px inside a group, 20px from a
-   heading to its content) and a different layout per section, so the page is not a stack of identical cards:
-   logos = open strip · pain = full-width dark band · how it works = cards that stack as you scroll ·
-   emails = tinted full-width band · three steps = open · FAQ = open list · footer = the one closing card. ===== */
-@media(max-width:640px){
-  /* logos: open, no card; the rows run edge to edge */
-  .cos{padding:72px 0 0!important}
-  .cos::before{display:none!important}
-  .cos .cos-h{padding:0 24px!important}
-  .cos .cos-num{color:#0A0A0B!important}
-  .cos .cos-r{color:#1D1D1F}
-  .cq{padding-bottom:0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 36px,#000 calc(100% - 36px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 36px,#000 calc(100% - 36px),transparent 100%)}
-
-  /* pain: a dark band across the whole screen */
-  .pn{padding:72px 0 0!important}
-  .pn-in{border-radius:0;padding:60px 24px 60px;box-shadow:none!important;background:radial-gradient(120% 60% at 0% 0%,#26304F 0%,#0C0E16 62%)}
-
-  /* how it works: the three cards stack over one another as you scroll */
-  .hw{padding:80px 20px 0}
-  .hx{gap:12px;margin-top:20px}
-  .hx-c{position:sticky;top:68px}
-  .hx-2,.hx-3{box-shadow:0 -14px 30px -20px rgba(15,23,51,.45),inset 0 0 0 1px rgba(255,255,255,.1)}
-  .hx-2{box-shadow:0 -14px 30px -20px rgba(15,23,51,.35),inset 0 0 0 1px #E3E7EF,inset 0 2px 10px rgba(255,255,255,.9)}
-
-  /* emails: a soft tinted band, the emails edge to edge */
-  .emx{margin-top:80px;padding:64px 0 60px!important;background:#F1F5FE}
-  html[data-theme="dark"] .emx{background:#0D1222}
-  .emx::before{display:none!important}
-  .emx>.emx-in:first-child{padding:0 20px!important}
-  .emx .emx-wide{margin-top:24px!important}
-  .emx .ibd{margin:0 -20px!important}
-  .emx .ibd-view{-webkit-mask-image:none;mask-image:none}
-  .emx .ibd-track{padding-left:20px}
-  .emx .ibd .ibb-slide{width:calc(100vw - 72px)}
-  .emx .ibl-note{margin:6px 0 0!important;padding-bottom:0;text-align:left}
-
-  /* three steps: open */
-  .st{padding:80px 20px 0!important}
-  .st-h{font-size:24px!important;line-height:30px!important}
-  .st-l{margin-top:24px}
-  .st-b{margin-top:14px}
-
-  /* FAQ: an open list on the page, no outer card; one button (the bar and the footer carry Try it free) */
-  .fqh{padding:80px 0 72px!important}
-  .fqh::before{display:none!important}
-  .fqh .fqh-in{padding:0 20px!important}
-  .fqh .fqh-h{color:#1D1D1F!important;font-size:24px!important;line-height:30px!important}
-  .fqh .fqh-p{color:#6E6E73!important;font-size:15px!important;line-height:23px!important}
-  .fqh .faq-item{background:#F4F6FA;box-shadow:none}
-  .fqh .fqh-cta::before{text-align:left;color:#1D1D1F!important}
-  .fqh .fqh-btn.p{display:none!important}
-  .fqh .fqh-btn.s{border-color:#DCDFE7!important;box-shadow:none}
-  html[data-theme="dark"] .fqh .fqh-h,html[data-theme="dark"] .fqh .fqh-cta::before{color:#F5F5F7!important}
-
-  /* footer: room around the closing card */
-  .ft3 .ft3-more{margin-top:28px}
-  .ft3 .ft3-word{margin-top:32px}
-}
-
-</style>
 <script>
 /* phones: tapping the dimmed page behind the open menu closes it */
 (function(){try{var bar=document.getElementById('tpBar'),bt=document.getElementById('burger');if(!bar||!bt)return;
