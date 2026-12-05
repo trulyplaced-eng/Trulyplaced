@@ -402,6 +402,7 @@ body{background:#fff}
   .kpi:nth-child(odd){border-left:0}
   .greet h2{font-size:20px}
   .tabbar{background:#fff;box-shadow:none}
+  .view{touch-action:pan-y pinch-zoom}   /* the page only scrolls up and down, so a sideways drag is the swipe from its first move */
   .view{padding-bottom:calc(124px + env(safe-area-inset-bottom,0px))}   /* the page's end clears the tab bar and the raised Apply circle */
 }
 /* ===== Requested (2026-11-24): the jobs the client asked their specialist for in the app, until each is sent (my_requests in
@@ -556,6 +557,81 @@ document.addEventListener('click', function(e){
   if(!a || !CL || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault(); var h = a.getAttribute('href'); go(h.indexOf('#') > -1 ? h.slice(h.indexOf('#')) : '');
 });
+/* ---------- swipe between the sections on a phone (owner, 2026-12-05: "as in the app") ---------- */
+// The app's feel (swipe-tabs.tsx): the page follows the finger; let go past a fifth of the screen, or flick, and the next
+// section slides in from the side it was pushed to; otherwise it springs back. Only on the four section pages (not one
+// application, not the Profile), never from a field, a row that scrolls sideways, a dialog, or the screen edges (the
+// phone's back gesture). Apply leaves for the app, so it isn't part of the swipe. A touch on a card or button waits 16 px
+// before it's a drag, so a drifting tap still taps; a move the browser won't let us stop still counts while the page
+// hasn't scrolled (the app's fix of 2026-11-27).
+(function(){
+  var TABS = ['#', '#applications', '#resume', '#settings'], AT = {home:0, apps:1, resume:2, settings:3};
+  var EDGE = 20, DECIDE = 8, FLICK = 0.3, EASE = 'cubic-bezier(.2,.8,.2,1)';
+  var phone = window.matchMedia('(max-width:900px)'), still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var sx = 0, sy = 0, scrollAt = 0, dx = 0, trail = [], mode = 'off', decide = DECIDE, idx = -1, timer = 0;
+  function blocked(el){
+    if(!el || !el.closest) return true;
+    if(el.closest('input,textarea,select,[contenteditable=""],[contenteditable=true],iframe,[role=dialog],[data-no-swipe]')) return true;
+    for(var n = el; n && n !== document.body; n = n.parentElement)
+      if(n.scrollWidth > n.clientWidth + 1 && /(auto|scroll)/.test(getComputedStyle(n).overflowX)) return true;
+    return false;
+  }
+  function style(x, anim){
+    V.style.transition = anim || 'none';
+    V.style.transform = x ? 'translate3d(' + x + 'px,0,0)' : '';
+    V.style.opacity = x ? String(1 - Math.min(Math.abs(x) / innerWidth, 0.6) * 0.5) : '';
+  }
+  function back(){ style(0, 'transform .26s ' + EASE + ', opacity .26s'); V.style.willChange = ''; }
+  function speed(){   // over the last 100 ms: how the finger left, not the whole drag
+    var last = trail[trail.length - 1], from = last;
+    for(var i = 0; i < trail.length; i++) if(last.t - trail[i].t <= 100){ from = trail[i]; break; }
+    return last.t > from.t ? (last.x - from.x) / (last.t - from.t) : 0;
+  }
+  V.addEventListener('touchstart', function(e){
+    mode = 'off';
+    if(!CL || !phone.matches || e.touches.length !== 1 || document.querySelector('[role=dialog]')) return;
+    idx = AT[view()]; if(idx == null) return;
+    var t = e.touches[0];
+    if(t.clientX < EDGE || t.clientX > innerWidth - EDGE || blocked(e.target)) return;
+    sx = t.clientX; sy = t.clientY; scrollAt = scrollY; dx = 0; trail = [{x:t.clientX, t:e.timeStamp}];
+    decide = e.target.closest('a,button,label,[role=button]') ? 16 : DECIDE;
+    mode = 'pending';
+  }, {passive:true});
+  V.addEventListener('touchmove', function(e){
+    if(mode === 'off') return;
+    if(e.touches.length !== 1){ if(mode === 'side') back(); mode = 'off'; return; }   // a second finger: a pinch
+    var t = e.touches[0], x = t.clientX - sx, y = t.clientY - sy;
+    if(mode === 'pending'){
+      if(Math.abs(x) < decide && Math.abs(y) < decide) return;
+      var scrolling = !e.cancelable && Math.abs(scrollY - scrollAt) > 1;
+      if(Math.abs(x) >= Math.abs(y) && !scrolling){ mode = 'side'; V.style.willChange = 'transform, opacity'; }
+      else { mode = 'off'; return; }   // a scroll
+    }
+    if(e.cancelable) e.preventDefault();
+    trail.push({x:t.clientX, t:e.timeStamp}); if(trail.length > 24) trail.shift();
+    dx = TABS[idx + (x < 0 ? 1 : -1)] == null ? x * 0.2 : x;   // past the first or last section it resists
+    style(dx);
+  }, {passive:false});
+  V.addEventListener('touchend', function(){
+    if(mode !== 'side'){ mode = 'off'; return; }
+    mode = 'off';
+    var dir = dx < 0 ? 1 : -1, to = TABS[idx + dir], v = speed();
+    var flick = Math.abs(v) > FLICK && (v < 0) === (dx < 0) && Math.abs(dx) > 24;
+    if(to == null || !(Math.abs(dx) > innerWidth * 0.2 || flick)) return back();
+    if(still.matches){ style(0); V.style.willChange = ''; return go(to); }
+    // off the way it was pushed, then the next section slides in from the other side
+    style(-dir * innerWidth * 0.35, 'transform .16s ' + EASE + ', opacity .16s ease-out'); V.style.opacity = '0';
+    clearTimeout(timer);
+    timer = setTimeout(function(){
+      go(to);
+      style(dir * Math.round(innerWidth * 0.18)); V.style.opacity = '0.4';
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){
+        style(0, 'transform .28s ' + EASE + ', opacity .22s ease-out'); V.style.willChange = '';
+      }); });
+    }, 160);
+  });
+  V.addEventListener('touchcancel', function(){ if(mode === 'side') back(); mode = 'off'; });   // a system gesture: never a switch
+})();
 function render(){
   chrome();
   var v = view();
