@@ -105,7 +105,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Inter:wght@400;500;600&family=Poppins:wght@700&display=swap">
-<link rel="stylesheet" href="/site.css?v=13">
+<link rel="stylesheet" href="/site.css?v=14">
 <style>
 /* ===== done-for-you.html only (4 Dec 2026). Colours come from site.css variables, so light and dark both work.
    No animation anywhere on this page: nothing moves, nothing fades. ===== */
@@ -292,6 +292,16 @@ html[data-theme="dark"] .dfy-st.sent{background:#1a2a66;color:#b9c8ff}html[data-
 .dfy-rc .dfy-tot dt{white-space:nowrap}
 .dfy-call h2{margin-bottom:10px}
 </style>
+<style>
+/* faces in "Who it's for" (2026-12-11): computers wider than 1100px only */
+.dfy-faces{display:none}
+@media(min-width:1101px){
+  .dfy-fit .yes{display:flex;flex-direction:column}
+  .dfy-faces{display:flex;margin-top:auto;padding-top:36px}
+  .dfy-faces img{display:block;width:52px;height:52px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--field);margin-left:-12px}
+  .dfy-faces img:first-child{margin-left:0}
+}
+</style>
 </head>
 <body class="doc-page">
 <header class="nav cobar" id="tpBar">
@@ -453,6 +463,8 @@ html[data-theme="dark"] .dfy-st.sent{background:#1a2a66;color:#b9c8ff}html[data-
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Applying properly eats your evenings.</span></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>You want to see every application that goes out.</span></li>
     </ul>
+    <!-- illustration only: stock photos. No names, no count beside them. -->
+    <div class="dfy-faces" aria-hidden="true"><img src="/img/photos/face-5.webp" alt="" width="144" height="144" loading="lazy" decoding="async"><img src="/img/photos/face-1.webp" alt="" width="144" height="144" loading="lazy" decoding="async"><img src="/img/photos/face-6.webp" alt="" width="144" height="144" loading="lazy" decoding="async"><img src="/img/photos/face-8.webp" alt="" width="144" height="144" loading="lazy" decoding="async"><img src="/img/photos/face-7.webp" alt="" width="144" height="144" loading="lazy" decoding="async"></div>
   </div>
   <div class="no" id="not-for">
     <h2>Who it isn't for</h2>
@@ -514,6 +526,8 @@ document.querySelectorAll('.dfy-acts .dfy-btn').forEach(function(b){io.observe(b
           <a class="cx-btn p emx-btn cta-shine ft3-btn" href="https://app.trulyplaced.com">Join free</a>
           <a class="ft3-ghost" href="https://calendly.com/hello-trulyplaced/career-hunt-2026" target="_blank" rel="noopener">or book a free strategy call</a>
         </div>
+        <!-- illustration only: stock photos of people at work. Never caption them as clients or team. -->
+        <div class="ft3-ph" aria-hidden="true"><img src="/img/photos/work-4.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><img src="/img/photos/work-5.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><img src="/img/photos/work-6.webp" alt="" width="560" height="700" loading="lazy" decoding="async"></div>
       </div>
       <div class="ft3-cols">
         <nav class="ft3-col" aria-label="Service">

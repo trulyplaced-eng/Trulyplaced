@@ -898,3 +898,17 @@ html[data-theme="dark"] .blg-back:hover{color:#F5F5F7}
 
 /* Blog: the space under the closing app card matches the space above it (the footer's own margin was stacked on two paddings: 160px under, 72px over). */
 .blg .blg-end{padding-bottom:0}.blg .blg-ls:has(.blg-end){padding-bottom:0}main.blg+footer{margin-top:clamp(40px,6vw,72px)}
+
+/* photos of people (2026-12-11): licensed stock, illustration only; computers wider than 1100px only */
+.ft3-ph,.ph-fig{display:none}
+@media(min-width:1101px){
+  /* closing section: three photos beside the text */
+  .ft3 .ft3-lead{display:grid;grid-template-columns:minmax(0,440px) auto;grid-template-rows:auto auto auto 1fr;justify-content:space-between;column-gap:56px;max-width:none}
+  .ft3 .ft3-lead>*{grid-column:1}
+  .ft3 .ft3-ph{--w:clamp(150px,13.4vw,196px);grid-column:2;grid-row:1/-1;display:flex;gap:14px;align-items:flex-start}
+  .ft3-ph img{display:block;flex:none;width:var(--w);height:calc(var(--w)*1.25);object-fit:cover;border-radius:16px;box-shadow:0 0 0 1px rgba(15,23,51,.06),0 18px 36px -22px rgba(15,23,51,.45)}
+  .ft3-ph img:nth-child(2){margin-top:40px}
+  /* guides: one wide picture in the article */
+  .prose .ph-fig{display:block;margin:36px 0 8px}
+  .ph-fig img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:18px}
+}
