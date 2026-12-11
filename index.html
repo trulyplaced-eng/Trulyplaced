@@ -3440,6 +3440,19 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
     timer=setInterval(tick,EVERY)},1500)});
 })();
 </script>
+<style>
+/* closing section photos: computers wider than 1100px only */
+.ft3-ph{display:none}
+@media(min-width:1101px){
+  .ft3 .ft3-lead{display:grid;grid-template-columns:minmax(0,440px) auto;grid-template-rows:auto auto auto 1fr;justify-content:space-between;column-gap:56px;max-width:none}
+  .ft3 .ft3-lead>*{grid-column:1}
+  .ft3 .ft3-ph{--w:clamp(150px,13.4vw,196px);grid-column:2;grid-row:1/-1;display:flex;gap:14px;align-items:flex-start}
+  .ft3-ph img{display:block;flex:none;width:var(--w);height:calc(var(--w)*1.25);object-fit:cover;border-radius:16px;box-shadow:0 0 0 1px rgba(15,23,51,.06),0 18px 36px -22px rgba(15,23,51,.45)}
+  .ft3-ph img:nth-child(1){object-position:52% 30%}
+  .ft3-ph img:nth-child(2){object-position:44% 12%;margin-top:40px}
+  .ft3-ph img:nth-child(3){object-position:78% 30%}
+}
+</style>
 </head>
 <body>
 <!-- ================= NAV ================= -->
@@ -4042,6 +4055,8 @@ var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.
           <a class="cx-btn p emx-btn cta-shine ft3-btn" href="https://app.trulyplaced.com"><span class="lb-d">Join free</span><span class="lb-m">Try it free</span></a>
           <a class="ft3-ghost" href="https://calendly.com/hello-trulyplaced/career-hunt-2026" target="_blank" rel="noopener">or book a free strategy call</a>
         </div>
+        <!-- illustration only (2026-12-11): stock photos of people at work. Never caption them as clients or team. -->
+        <div class="ft3-ph" aria-hidden="true"><img src="img/photos/work-1.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img src="img/photos/work-2.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img src="img/photos/work-3.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></div>
       </div>
       <button type="button" class="ft3-more" id="ft3More" aria-expanded="false">More links</button>
       <div class="ft3-cols">
