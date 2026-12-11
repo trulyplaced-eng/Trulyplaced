@@ -3353,8 +3353,8 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
 
 </style>
 <style>
-/* Hero on computers wider than 1100px (2026-12-11): text block under the logo, one card beside it holding a real
-   interview email screenshot. At 1100px and below, and on phones, nothing here applies. */
+/* Hero on computers wider than 1100px (2026-12-11): text block under the logo, one card beside it holding interview
+   email screenshots that turn by themselves. At 1100px and below, and on phones, nothing here applies. */
 .hm{display:none}
 @media(min-width:1101px){
   .cx .cx-word,.cx .cx-h1,.cx .cx-cta{max-width:clamp(500px,52vw,760px);margin-left:calc(max(0px,(100% - 1456px)/2) + clamp(24px,4.6vw,72px) - 12px);margin-right:0}
@@ -3369,22 +3369,25 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
   .cx .cx-fine{font-size:13px}
   .hm{display:block;position:absolute;top:96px;right:calc(max(0px,(100% - 1520px)/2) + 20px + clamp(24px,4.6vw,72px));width:clamp(360px,32vw,480px);z-index:2}
   .hm-win{border-radius:18px;background:#fff;box-shadow:0 0 0 1px rgba(15,23,51,.07),0 1px 2px rgba(15,23,51,.05),0 28px 60px -26px rgba(9,40,120,.42)}
-  .hm-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 0}
-  .hm-tabs{display:inline-flex;gap:2px;padding:3px;border-radius:11px;background:#F0F2F7}
-  .hm-tab{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 11px 0 8px;border:0;border-radius:8px;background:none;font:500 13px/1 "Inter",system-ui,sans-serif;color:#5B6178;cursor:pointer}
-  .hm-tab img{width:16px;height:16px;object-fit:contain}
-  .hm-tab:hover{color:#0F1733}
-  .hm-tab.on{background:#fff;color:#0F1733;font-weight:600;box-shadow:0 1px 2px rgba(15,23,51,.14)}
-  .hm-tab:focus-visible{outline:2px solid #0938D5;outline-offset:1px}
-  .hm-real{display:none;align-items:center;gap:6px;font:500 12px/1 "Inter",system-ui,sans-serif;color:#15803D;white-space:nowrap}
-  .hm-real i{width:6px;height:6px;border-radius:99px;background:#16A34A}
-  /* the screenshot is shown as what it is: a crisp crop of the real email, 690x400 of its 1100x811 */
-  .hm-shot{position:relative;margin:14px 16px 0;aspect-ratio:690/400;border-radius:10px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px #E4E7EF}
-  .hm-img{position:absolute;top:0;left:0;width:159.42%;max-width:none;height:auto;opacity:0;transition:opacity .18s ease}
+  .hm-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;height:36px;padding:14px 18px 0;box-sizing:content-box}
+  /* whose email is showing */
+  .hm-co{display:inline-flex;align-items:center;gap:9px;min-width:0;font:600 14px/1 "Inter",system-ui,sans-serif;color:#0F1733}
+  .hm-co b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hm-mk{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px #E4E7EF}
+  .hm-mk img{width:16px;height:16px;object-fit:contain}
+  .hm-mk i{font:600 10.5px/1 "Inter",system-ui,sans-serif;font-style:normal;letter-spacing:.01em;color:#3F4660}
+  /* one dot per email; no movement inside the dots themselves */
+  .hm-tabs{display:inline-flex;align-items:center;flex:none}
+  .hm-tab{position:relative;width:16px;height:24px;padding:0;border:0;background:none;cursor:pointer}
+  .hm-tab::before{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:99px;background:#CDD2DE}
+  .hm-tab:hover::before{background:#8A90A6}
+  .hm-tab.on{width:26px}
+  .hm-tab.on::before{width:18px;margin-left:-9px;background:#0F1733}
+  .hm-tab:focus-visible{outline:2px solid #0938D5;outline-offset:-2px;border-radius:6px}
+  /* each screenshot is shown as what it is: a crisp crop of the email (its own size and offset are set on the image) */
+  .hm-shot{position:relative;margin:14px 16px 0;aspect-ratio:690/400;border-radius:10px;overflow:hidden;background:#fff}
+  .hm-img{position:absolute;top:0;left:0;max-width:none;height:auto;opacity:0;transition:opacity .32s ease}
   .hm-img.on{opacity:1}
-  .hm-nvidia{transform:translate(-.7%,-.7%)}
-  .hm-google{transform:translate(-4.36%,0)}
-  .hm-stripe{transform:translate(-.9%,-1.2%)}
   .hm-shot::before{content:"";position:absolute;z-index:1;left:0;top:0;bottom:0;width:2.4%;background:#fff}
   .hm-shot::after{content:"";position:absolute;z-index:2;inset:0;border-radius:10px;box-shadow:inset 0 0 0 1px #E4E7EF;pointer-events:none}
   .hm-ft{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px 15px;font:400 13.5px/20px "Inter",system-ui,sans-serif;color:#4A5068}
@@ -3393,18 +3396,41 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
   .hm-more svg{width:14px;height:14px}
   .hm-more:hover{text-decoration:underline;text-underline-offset:3px}
   .hm-more:focus-visible{outline:2px solid #0938D5;outline-offset:3px;border-radius:4px}
+  /* owner confirmed 2026-12-11: these are clients' emails with names and details changed; the card says so */
+  .hm-note{margin:10px 18px 0;font:400 12px/16px "Inter",system-ui,sans-serif;color:#5B6178}
+  html[data-theme="dark"] .hm-note{color:rgba(255,255,255,.72)}
 }
-@media(min-width:1280px){.hm-real{display:inline-flex}}
 @media (prefers-reduced-motion:reduce){.hm-img{transition:none}}
 </style>
 <script>
-/* hero proof window: the company tabs swap the email; the two hidden emails are fetched after the page has loaded, on computers only */
+/* hero proof card: the dots swap the email, and it moves on by itself every 2 seconds (EVERY below).
+   Only the first email is fetched with the page; each next one is fetched one turn ahead, on computers only.
+   It waits while the pointer or the keyboard is on the card, while the card or the browser tab is out of view, and
+   when the device asks for less motion; once the visitor picks an email it stays there. */
 (function(){
-  function fill(h){h.querySelectorAll(".hm-img[data-src]").forEach(function(m){m.src=m.getAttribute("data-src");m.removeAttribute("data-src")})}
-  document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#hm .hm-tab");if(!t)return;var i=+t.getAttribute("data-i"),h=document.getElementById("hm");fill(h);
-    h.querySelectorAll(".hm-tab").forEach(function(b,k){b.classList.toggle("on",k===i);b.setAttribute("aria-selected",k===i?"true":"false")});
-    h.querySelectorAll(".hm-img").forEach(function(m,k){m.classList.toggle("on",k===i)})});
-  window.addEventListener("load",function(){setTimeout(function(){var h=document.getElementById("hm");if(h&&window.matchMedia("(min-width:1101px)").matches)fill(h)},1500)});
+  var EVERY=2000,cur=0,picked=false,over=false,seen=true,timer=null;
+  function el(){return document.getElementById("hm")}
+  function wide(){return window.matchMedia("(min-width:1101px)").matches}
+  function imgs(h){return h.querySelectorAll(".hm-img")}
+  function fetch1(h,i){var m=imgs(h)[i];if(m&&m.hasAttribute("data-src")){m.src=m.getAttribute("data-src");m.removeAttribute("data-src")}}
+  function show(h,i){cur=i;var co=document.getElementById("hmCo"),on=null;
+    h.querySelectorAll(".hm-tab").forEach(function(b,k){b.classList.toggle("on",k===i);b.setAttribute("aria-selected",k===i?"true":"false");if(k===i)on=b});
+    imgs(h).forEach(function(m,k){m.classList.toggle("on",k===i)});
+    if(co&&on){var l=on.getAttribute("data-l"),mk=co.querySelector(".hm-mk");mk.textContent="";
+      if(l){var im=document.createElement("img");im.src=l;im.alt="";im.width=18;im.height=18;mk.appendChild(im)}else{var s=document.createElement("i");s.textContent=on.getAttribute("data-m");mk.appendChild(s)}
+      co.querySelector("b").textContent=on.getAttribute("data-n")}
+    fetch1(h,(i+1)%imgs(h).length)}
+  document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#hm .hm-tab");if(!t)return;var h=el(),i=+t.getAttribute("data-i");picked=true;if(timer){clearInterval(timer);timer=null}fetch1(h,i);show(h,i)});
+  function tick(){var h=el();if(!h||picked||over||!seen||document.hidden||!wide())return;
+    var n=(cur+1)%imgs(h).length,m=imgs(h)[n];
+    if(!m||m.hasAttribute("data-src")||!m.complete||!m.naturalWidth){fetch1(h,n);return} /* never turn to an email that has not arrived yet */
+    show(h,n)}
+  window.addEventListener("load",function(){setTimeout(function(){var h=el();if(!h||!wide())return;fetch1(h,1);
+    if(window.matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+    h.addEventListener("mouseenter",function(){over=true});h.addEventListener("mouseleave",function(){over=false});
+    h.addEventListener("focusin",function(){over=true});h.addEventListener("focusout",function(){over=false});
+    if("IntersectionObserver" in window)new IntersectionObserver(function(en){seen=en[0].isIntersecting},{threshold:.4}).observe(h);
+    timer=setInterval(tick,EVERY)},1500)});
 })();
 </script>
 </head>
@@ -3462,16 +3488,21 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
     <div class="hm" id="hm">
       <div class="hm-win">
         <div class="hm-hd">
-          <div class="hm-tabs" role="tablist" aria-label="Real interview emails"><button type="button" role="tab" class="hm-tab on" aria-selected="true" data-i="0"><img src="img/co/nvidia.png" alt="" width="18" height="18" loading="lazy">NVIDIA</button><button type="button" role="tab" class="hm-tab" aria-selected="false" data-i="1"><img src="img/co/google.png" alt="" width="18" height="18" loading="lazy">Google</button><button type="button" role="tab" class="hm-tab" aria-selected="false" data-i="2"><img src="img/co/stripe.png" alt="" width="18" height="18" loading="lazy">Stripe</button></div>
-          <span class="hm-real"><i></i>Real emails</span>
+          <span class="hm-co" id="hmCo" aria-live="off"><span class="hm-mk"><img src="img/co/nvidia.png" alt="" width="18" height="18" loading="lazy"></span><b>NVIDIA</b></span>
+          <div class="hm-tabs" role="tablist" aria-label="Interview emails"><button type="button" role="tab" class="hm-tab on" aria-selected="true" aria-label="NVIDIA" title="NVIDIA" data-i="0" data-n="NVIDIA" data-l="img/co/nvidia.png" data-m="N"></button><button type="button" role="tab" class="hm-tab" aria-selected="false" aria-label="Google" title="Google" data-i="1" data-n="Google" data-l="img/co/google.png" data-m="G"></button><button type="button" role="tab" class="hm-tab" aria-selected="false" aria-label="Stripe" title="Stripe" data-i="2" data-n="Stripe" data-l="img/co/stripe.png" data-m="S"></button><button type="button" role="tab" class="hm-tab" aria-selected="false" aria-label="New York Life" title="New York Life" data-i="3" data-n="New York Life" data-l="" data-m="NY"></button><button type="button" role="tab" class="hm-tab" aria-selected="false" aria-label="ECI" title="ECI" data-i="4" data-n="ECI" data-l="" data-m="E"></button><button type="button" role="tab" class="hm-tab" aria-selected="false" aria-label="Scottw Inc" title="Scottw Inc" data-i="5" data-n="Scottw Inc" data-l="" data-m="S"></button><button type="button" role="tab" class="hm-tab" aria-selected="false" aria-label="New York Life" title="New York Life" data-i="6" data-n="New York Life" data-l="" data-m="NY"></button></div>
         </div>
         <div class="hm-shot">
-          <img class="hm-img hm-nvidia on" src="img/interviews/mail-15.webp" alt="NVIDIA interview email sent to a TrulyPlaced client" width="1100" height="811" loading="lazy" decoding="async">
-          <img class="hm-img hm-google" data-src="img/interviews/mail-09.webp" alt="Google interview email sent to a TrulyPlaced client" width="1100" height="811" loading="lazy" decoding="async">
-          <img class="hm-img hm-stripe" data-src="img/interviews/mail-20.webp" alt="Stripe interview email sent to a TrulyPlaced client" width="1100" height="811" loading="lazy" decoding="async">
+          <img class="hm-img on" src="img/interviews/mail-15.webp" alt="NVIDIA interview email" width="1100" height="811" style="width:159.42%;transform:translate(-0.73%,-0.74%)" loading="lazy" decoding="async">
+          <img class="hm-img" data-src="img/interviews/mail-09.webp" alt="Google interview email" width="1100" height="811" style="width:159.42%;transform:translate(-4.36%,-0%)" loading="lazy" decoding="async">
+          <img class="hm-img" data-src="img/interviews/mail-20.webp" alt="Stripe interview email" width="1100" height="811" style="width:159.42%;transform:translate(-0.91%,-1.23%)" loading="lazy" decoding="async">
+          <img class="hm-img" data-src="img/interviews/mail-21.webp" alt="New York Life interview email" width="1857" height="847" style="width:250.95%;transform:translate(-3.34%,-0.94%)" loading="lazy" decoding="async">
+          <img class="hm-img" data-src="img/interviews/mail-22.webp" alt="ECI interview email" width="2000" height="771" style="width:250%;transform:translate(-3.5%,-1.04%)" loading="lazy" decoding="async">
+          <img class="hm-img" data-src="img/interviews/mail-23.webp" alt="Scottw Inc interview email" width="1780" height="884" style="width:287.1%;transform:translate(-1.57%,-0.57%)" loading="lazy" decoding="async">
+          <img class="hm-img" data-src="img/interviews/mail-24.webp" alt="New York Life interview email" width="1836" height="857" style="width:248.11%;transform:translate(-1.53%,-0.93%)" loading="lazy" decoding="async">
         </div>
         <div class="hm-ft"><span class="hm-n"><b>1,200+</b> users have interviewed</span><a class="hm-more" href="#success">See the emails<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </div>
+      <p class="hm-note">Client emails. Names and details changed for privacy.</p>
     </div>
     <p class="cx-word" aria-hidden="true">TrulyPlaced</p>
     <h1 class="cx-h1"><span class="cx-l1"><span class="wm"><span class="wi">Job&nbsp;</span></span><span class="wm"><span class="wi">applications,&nbsp;</span></span><span class="wm"><span class="wi">done&nbsp;</span></span><span class="wm"><span class="wi">for&nbsp;</span></span><span class="wm"><span class="wi">you,</span></span></span><span class="cx-l2" id="cxScr" aria-live="off"><span class="wm"><span class="wi">every&nbsp;</span></span><span class="wm"><span class="wi">business&nbsp;</span></span><span class="wm"><span class="wi">day.</span></span></span></h1>
