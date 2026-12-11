@@ -872,14 +872,14 @@ html:not([data-theme="dark"]) .cx.prism .cx-ats-l{color:#52525B;opacity:1}
 .cx-ats-m{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .cx-ats-t{gap:30px;padding-right:30px;animation-duration:46s}
 .cx-ats-t span{opacity:1}
-.cx-ats-i{display:inline-flex;align-items:center;gap:8px;height:24px;font:500 15px/1 "Inter",var(--sys);letter-spacing:-.012em;white-space:nowrap;opacity:.62;transition:opacity .2s ease}
-.cx-ats-i img{width:18px;height:18px;border-radius:4px;object-fit:contain;flex:none;filter:grayscale(1) contrast(1.1);opacity:.85;transition:filter .2s ease,opacity .2s ease}
-.cx-ats-i:hover{opacity:1}.cx-ats-i:hover img{filter:none;opacity:1}
+.cx-ats-i{display:inline-flex;align-items:center;gap:8px;height:24px;font:500 15px/1 "Inter",var(--sys);letter-spacing:-.012em;white-space:nowrap}
+.cx-ats-i img{width:18px;height:18px;border-radius:4px;object-fit:contain;flex:none} /* logos in their own colours (owner, 2026-12-11); they were grey until hovered */
+
 html:not([data-theme="dark"]) .cx.prism .cx-ats-l{color:#52525B;opacity:1}
 html:not([data-theme="dark"]) .cx.prism .cx-ats-i{color:#3F3F46}
 html[data-theme="dark"] .cx-ats-i{color:#fff}
-html[data-theme="dark"] .cx-ats-i img{filter:grayscale(1) invert(1) brightness(1.4);mix-blend-mode:screen;opacity:.8}
-html[data-theme="dark"] .cx-ats-i:hover img{filter:none;mix-blend-mode:normal}
+
+
 @media(max-width:640px){.cx-ats-t{gap:24px;padding-right:24px}.cx-ats-i{font-size:14px}}
 @media (prefers-reduced-motion:reduce){.cx-ats-m{-webkit-mask-image:none;mask-image:none}.cx-ats-t{gap:10px 22px;padding:0}.cx-ats-t>span:nth-child(n+12){display:none}}
 
@@ -3407,12 +3407,12 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
 @media (prefers-reduced-motion:reduce){.hm-img{transition:none}}
 </style>
 <script>
-/* hero proof card: the dots swap the email, and it moves on by itself every 2 seconds (EVERY below).
+/* hero proof card: the dots swap the email, and it moves on by itself every second (EVERY below).
    Only the first email is fetched with the page; each next one (and its logo) is fetched one turn ahead, on
    computers only. It waits while the pointer or the keyboard is on the card, while the card or the browser tab is
    out of view, and when the device asks for less motion; once the visitor picks an email it stays there. */
 (function(){
-  var EVERY=2000,cur=0,picked=false,over=false,seen=true,timer=null;
+  var EVERY=1000,cur=0,picked=false,over=false,seen=true,timer=null;
   function el(){return document.getElementById("hm")}
   function wide(){return window.matchMedia("(min-width:1101px)").matches}
   function imgs(h){return h.querySelectorAll(".hm-img")}
