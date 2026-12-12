@@ -3493,6 +3493,59 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
   });
 })();
 </script>
+<style>
+/* "Applying a lot" cards (2026-12-12): tall cards with a picture each, computers wider than 1100px only */
+.ap-v{display:none}
+@media(min-width:1101px){
+  .ap .ap-g{margin-top:72px;gap:20px}
+  .ap .ap-g li{display:flex;flex-direction:column;align-items:center;text-align:center;padding:38px 26px 0;border-radius:28px;background:#F4F6FB;box-shadow:inset 0 0 0 1px #E8ECF5;overflow:hidden}
+  .ap .ap-g li>svg{display:none}
+  .ap .ap-g h3{margin:0;font:500 24px/30px "Geist",system-ui,sans-serif;letter-spacing:-.028em}
+  .ap .ap-g li>p{margin:10px 0 0;max-width:18em;font-size:16px;line-height:24px}
+  .ap .ap-g li>b{margin-top:16px;padding:0;border:0;justify-content:center}
+  .ap-v{display:block;position:relative;width:100%;height:244px;margin-top:32px;text-align:left}
+  .ap-v b,.ap-v small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ap-v b{font:600 14px/19px "Inter",system-ui,sans-serif;color:#0A0A0B}
+  .ap-v small{font:400 12.5px/17px "Inter",system-ui,sans-serif;color:#7A8090}
+  .ap-v em{flex:none;height:26px;padding:0 10px;border-radius:99px;display:grid;place-items:center;background:#E7EEFF;color:#0938D5;font:500 12px/1 "Inter",system-ui,sans-serif;font-style:normal;white-space:nowrap}
+  .ap-ex,.ap-trh i{font:500 12px/1 "Inter",system-ui,sans-serif;font-style:normal;color:#8A8F9C}
+  /* 1: the photo, with two labels that overhang its edges */
+  .ap-v1 img{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 30%;border-radius:20px 20px 0 0}
+  .ap-chip{position:absolute;display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 13px 0 10px;border-radius:99px;background:#fff;color:#0A0A0B;font:500 12.5px/1 "Inter",system-ui,sans-serif;white-space:nowrap;box-shadow:0 0 0 1px rgba(15,23,51,.06),0 10px 22px -10px rgba(15,23,51,.5)}
+  .ap-chip svg{width:15px;height:15px;flex:none;color:#6B7180}
+  .ap-chip.a{left:-12px;top:22px}
+  .ap-chip.b{right:-12px;bottom:26px;color:#0938D5}
+  .ap-chip.b svg{box-sizing:border-box;width:17px;height:17px;padding:3.5px;border-radius:99px;background:#0938D5;color:#fff}
+  /* 2: example jobs; the old one is set back and crossed out, the last one runs off the card */
+  .ap-v2{width:calc(100% + 24px);margin-left:-12px;margin-right:-12px}
+  .ap-ex{position:absolute;right:14px;top:-21px}
+  .ap-job{display:flex;align-items:center;gap:12px;height:64px;padding:0 14px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #E8ECF5,0 12px 24px -18px rgba(15,23,51,.4)}
+  .ap-job+.ap-job{margin-top:10px}
+  .ap-job img,.ap-job>i{width:36px;height:36px;border-radius:10px;flex:none;object-fit:contain;background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+  .ap-job>i{display:grid;place-items:center;background:#ECEFF4;color:#3A4258;font:600 14px/1 "Inter",system-ui,sans-serif;font-style:normal}
+  .ap-job>span,.ap-trr>span{flex:1;min-width:0}
+  .ap-job.old{height:56px;margin:0 14px;background:transparent;box-shadow:inset 0 0 0 1px #DDE2EC}
+  .ap-job.old b{color:#8A8F9C;text-decoration:line-through;text-decoration-color:#B5BAC6}
+  .ap-job.old img{filter:grayscale(1);opacity:.55}
+  .ap-job.old em{background:#EEF0F5;color:#7A8090}
+  /* 3: an example tracker panel that runs off the card */
+  .ap-tr{height:100%;box-sizing:border-box;padding:16px 16px 0;border-radius:20px 20px 0 0;background:#fff;box-shadow:0 0 0 1px #E8ECF5,0 14px 28px -20px rgba(15,23,51,.4)}
+  .ap-trh{display:flex;justify-content:space-between;align-items:center;margin:0 2px 10px;font:600 14px/1 "Inter",system-ui,sans-serif;color:#0A0A0B}
+  .ap-trr{display:flex;align-items:center;gap:12px;height:58px;border-top:1px solid #EEF0F5}
+  .ap-trr em.g{background:#DCF5E6;color:#14703F}
+  html[data-theme="dark"] .ap .ap-g li{background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+  html[data-theme="dark"] .ap-job,html[data-theme="dark"] .ap-tr{background:#1B1C20;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+  html[data-theme="dark"] .ap-v b,html[data-theme="dark"] .ap-trh{color:#F5F5F7}
+  html[data-theme="dark"] .ap-v small{color:#A1A1AA}
+  html[data-theme="dark"] .ap-v em{background:rgba(143,166,255,.16);color:#A9BBFF}
+  html[data-theme="dark"] .ap-trr em.g{background:rgba(52,199,123,.16);color:#6FDBA0}
+  html[data-theme="dark"] .ap-trr{border-top-color:rgba(255,255,255,.08)}
+  html[data-theme="dark"] .ap-job.old{background:transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+  html[data-theme="dark"] .ap-job.old b{color:#8A8F9C}
+  html[data-theme="dark"] .ap-job.old em{background:rgba(255,255,255,.08);color:#A1A1AA}
+  html[data-theme="dark"] .ap-job>i{background:#2A2C33;color:#D5D8E0}
+}
+</style>
 </head>
 <body>
 <!-- ================= NAV ================= -->
@@ -3746,9 +3799,9 @@ window.TP_HL='b';
       </div>
     </div>
     <ul class="ap-g">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><h3>One resume for every job</h3><p>Screening software scores it against each posting.</p><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>We reword it for each job</b></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><h3>Old postings</h3><p>By day five a job can have hundreds of applicants.</p><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>We send to fresh postings</b></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><h3>No one checking</h3><p>You never learn which applications were read.</p><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>You see every one in your tracker</b></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><h3>One resume for every job</h3><p>Screening software scores it against each posting.</p><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>We reword it for each job</b><div class="ap-v ap-v1" aria-hidden="true"><img src="img/photos/apply-2.webp" alt="" width="720" height="540" loading="lazy" decoding="async"><span class="ap-chip a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg>Your resume</span><span class="ap-chip b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Reworded for this job</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><h3>Old postings</h3><p>By day five a job can have hundreds of applicants.</p><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>We send to fresh postings</b><div class="ap-v ap-v2" aria-hidden="true"><i class="ap-ex">Example</i><div class="ap-job old"><img src="img/co/klaviyo.png" alt="" width="36" height="36" loading="lazy" decoding="async"><span><b>BI Analyst</b><small>Klaviyo</small></span><em>9 days old</em></div><div class="ap-job"><img src="img/co/pega.png" alt="" width="36" height="36" loading="lazy" decoding="async"><span><b>Data Analyst</b><small>Pegasystems</small></span><em>Posted today</em></div><div class="ap-job"><img src="img/co/workiva.png" alt="" width="36" height="36" loading="lazy" decoding="async"><span><b>Analytics Engineer</b><small>Workiva</small></span><em>1 day ago</em></div><div class="ap-job"><i>F</i><span><b>Product Analyst</b><small>Fairmont Retail</small></span><em>2 days ago</em></div></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><h3>No one checking</h3><p>You never learn which applications were read.</p><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>You see every one in your tracker</b><div class="ap-v ap-v3" aria-hidden="true"><div class="ap-tr"><div class="ap-trh"><span>Your tracker</span><i>Example</i></div><div class="ap-trr"><span><b>Data Analyst</b><small>Pegasystems</small></span><em class="g">Interview</em></div><div class="ap-trr"><span><b>Analytics Engineer</b><small>Workiva</small></span><em>Sent today</em></div><div class="ap-trr"><span><b>Product Analyst</b><small>Fairmont Retail</small></span><em>Sent today</em></div><div class="ap-trr"><span><b>BI Analyst</b><small>Klaviyo</small></span><em>Sent Tuesday</em></div></div></div></li>
     </ul>
   </div>
 </section>
