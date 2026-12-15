@@ -3368,8 +3368,12 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
   .cx .cx-btn{height:42px;padding:0 18px;gap:8px;border-radius:9px;font-size:15px}
   .cx .cx-btn svg{width:15px;height:15px}
   .cx .cx-fine{font-size:13px}
-  .hm{display:block;position:absolute;top:96px;right:calc(max(0px,(100% - 1520px)/2) + 20px + clamp(24px,4.6vw,72px));width:clamp(360px,32vw,480px);z-index:2}
-  .hm-win{border-radius:18px;background:#fff;box-shadow:0 0 0 1px rgba(15,23,51,.07),0 1px 2px rgba(15,23,51,.05),0 28px 60px -26px rgba(9,40,120,.42)}
+  .hm{display:block;position:absolute;top:96px;right:calc(max(0px,(100% - 1520px)/2) + 20px + clamp(24px,4.6vw,72px));width:clamp(350px,30vw,456px);z-index:2}
+  .hm-win{position:relative;border-radius:18px;background:#fff;box-shadow:0 0 0 1px rgba(15,23,51,.07),0 1px 2px rgba(15,23,51,.05),0 28px 60px -26px rgba(9,40,120,.42)}
+  /* two more emails behind this one: a small stack */
+  .hm-win::before,.hm-win::after{content:"";position:absolute;z-index:-1;height:40px;border-radius:16px 16px 0 0}
+  .hm-win::before{left:16px;right:16px;top:-9px;background:rgba(255,255,255,.74)}
+  .hm-win::after{left:34px;right:34px;top:-18px;background:rgba(255,255,255,.42)}
   /* header: whose email, and what it is. A visitor has two seconds per card, so the header carries the takeaway. */
   .hm-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px 15px}
   .hm-co{display:flex;align-items:center;gap:12px;min-width:0}
@@ -3390,12 +3394,14 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
   .hm-tab:focus-visible{outline:2px solid #0938D5;outline-offset:-2px;border-radius:6px}
   /* the email is a sheet on a tinted stage, running off the right and the bottom: a cropped line reads as "there is
      more of this email". The sheet's left edge sits on the same line as the tile above and the figure below. */
-  .hm-shot{position:relative;aspect-ratio:460/260;overflow:hidden;background:#EEF2F9;box-shadow:inset 0 1px 0 rgba(15,23,51,.06),inset 0 -1px 0 rgba(15,23,51,.06)}
-  .hm-paper{position:absolute;left:20px;top:18px;right:0;bottom:0;overflow:hidden;background:#fff;border-top-left-radius:10px;box-shadow:0 0 0 1px rgba(15,23,51,.07),0 12px 26px -14px rgba(15,23,51,.3)}
-  .hm-img{position:absolute;top:0;left:0;max-width:none;height:auto;opacity:0;transition:opacity .32s ease}
+  .hm-shot{position:relative;aspect-ratio:460/244;overflow:hidden;background:#fff;box-shadow:inset 0 1px 0 rgba(15,23,51,.07)}
+  /* the email ends in a soft fade on the right and at the bottom, never a hard cut */
+  .hm-shot::after{content:"";position:absolute;inset:1px 0 0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,0) 84%,#fff 99%),linear-gradient(180deg,rgba(255,255,255,0) 60%,#fff 97%)}
+  .hm-paper{position:absolute;left:20px;top:16px;right:0;bottom:0;overflow:hidden;background:#fff}
+  .hm-img{position:absolute;top:0;left:0;max-width:none;height:auto;opacity:0;transition:opacity .6s ease}
   .hm-img.on{opacity:1}
   .hm-paper::after{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:#fff} /* hides the slice of a sender photo some crops start on */
-  .hm-ft{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px 15px;font:400 13.5px/20px "Inter",system-ui,sans-serif;color:#4A5068}
+  .hm-ft{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px 16px;font:400 13.5px/20px "Inter",system-ui,sans-serif;color:#4A5068}
   .hm-n b{font-weight:700;color:#0F1733}
   .hm-more{display:inline-flex;align-items:center;gap:5px;font-weight:500;color:#0938D5;text-decoration:none;white-space:nowrap}
   .hm-more svg{width:14px;height:14px}
@@ -3408,12 +3414,12 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
 @media (prefers-reduced-motion:reduce){.hm-img{transition:none}}
 </style>
 <script>
-/* hero proof card: the dots swap the email, and it moves on by itself every second (EVERY below).
+/* hero proof card: the dots swap the email, and it moves on by itself every 4.5 seconds (EVERY below).
    Only the first email is fetched with the page; each next one (and its logo) is fetched one turn ahead, on
    computers only. It waits while the pointer or the keyboard is on the card, while the card or the browser tab is
    out of view, and when the device asks for less motion; once the visitor picks an email it stays there. */
 (function(){
-  var EVERY=1000,cur=0,picked=false,over=false,seen=true,timer=null;
+  var EVERY=4500,cur=0,picked=false,over=false,seen=true,timer=null;
   function el(){return document.getElementById("hm")}
   function wide(){return window.matchMedia("(min-width:1101px)").matches}
   function imgs(h){return h.querySelectorAll(".hm-img")}
@@ -3619,7 +3625,7 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
           <div class="hm-tabs" role="tablist" aria-label="Interview emails"><button type="button" role="tab" class="hm-tab on" aria-selected="true" aria-label="NVIDIA: Interview confirmed" title="NVIDIA" data-i="0" data-n="NVIDIA" data-s="Interview confirmed" data-l="img/co/nvidia.png" data-m="N"></button><button type="button" role="tab" class="hm-tab" aria-selected="false" aria-label="Google: Interview invitation" title="Google" data-i="1" data-n="Google" data-s="Interview invitation" data-l="img/co/google.png" data-m="G"></button><button type="button" role="tab" class="hm-tab" aria-selected="false" aria-label="Stripe: Zoom interview scheduled" title="Stripe" data-i="2" data-n="Stripe" data-s="Zoom interview scheduled" data-l="img/co/stripe.png" data-m="S"></button><button type="button" role="tab" class="hm-tab" aria-selected="false" aria-label="New York Life: First-round interview" title="New York Life" data-i="3" data-n="New York Life" data-s="First-round interview" data-l="" data-m="NY" data-b="#E6EDFA" data-k="#1B3C8C"></button><button type="button" role="tab" class="hm-tab" aria-selected="false" aria-label="ECI: Interview request" title="ECI" data-i="4" data-n="ECI" data-s="Interview request" data-l="" data-m="E" data-b="#E8EBFB" data-k="#2A3799"></button><button type="button" role="tab" class="hm-tab" aria-selected="false" aria-label="Scottw Inc: Interview scheduled" title="Scottw Inc" data-i="5" data-n="Scottw Inc" data-s="Interview scheduled" data-l="" data-m="S" data-b="#ECEFF4" data-k="#3A4258"></button><button type="button" role="tab" class="hm-tab" aria-selected="false" aria-label="New York Life: Interview scheduled" title="New York Life" data-i="6" data-n="New York Life" data-s="Interview scheduled" data-l="" data-m="NY" data-b="#E6EDFA" data-k="#1B3C8C"></button></div>
         </div>
         <div class="hm-shot"><div class="hm-paper">
-          <img class="hm-img on" src="img/interviews/mail-15.webp" alt="NVIDIA interview email" width="1100" height="811" style="width:159.42%;transform:translate(-0%,-0%)" loading="lazy" decoding="async">
+          <img class="hm-img on" src="img/interviews/mail-15.webp" alt="NVIDIA interview email" width="1100" height="811" style="width:138%;transform:translate(-0%,-0%)" loading="lazy" decoding="async">
           <img class="hm-img" data-src="img/interviews/mail-09.webp" alt="Google interview email" width="1100" height="811" style="width:164.18%;transform:translate(-4.55%,-0%)" loading="lazy" decoding="async">
           <img class="hm-img" data-src="img/interviews/mail-20.webp" alt="Stripe interview email" width="1100" height="811" style="width:174.6%;transform:translate(-0.91%,-1.23%)" loading="lazy" decoding="async">
           <img class="hm-img" data-src="img/interviews/mail-21.webp" alt="New York Life interview email" width="1857" height="847" style="width:261.55%;transform:translate(-3.34%,-0.94%)" loading="lazy" decoding="async">
