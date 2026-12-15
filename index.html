@@ -109,6 +109,7 @@ img{max-width:100%}
 [hidden]{display:none!important}
 </style>
 <link rel="preload" as="image" href="img/hero-sky-phone.webp" media="(max-width: 640px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero-sky-wide.webp" media="(min-width: 641px)" fetchpriority="high">
 <title>TrulyPlaced (Truly Placed) | Done-for-you job applications</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3545,6 +3546,19 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
   html[data-theme="dark"] .ap-job.old em{background:rgba(255,255,255,.08);color:#A1A1AA}
   html[data-theme="dark"] .ap-job>i{background:#2A2C33;color:#D5D8E0}
 }
+
+/* computers: a still sky in the phone hero's style (wide images from the owner, 2026-12-15), behind white type; the animated gradient is off */
+@media(min-width:641px){
+  .cx .cx-sky{background:linear-gradient(90deg,rgba(33,150,254,.42),rgba(33,150,254,0) 56%),#2E95F0 url("img/hero-sky-wide.webp") 50% 0/cover no-repeat;
+    -webkit-mask-image:linear-gradient(#000 0,#000 66%,transparent 100%);mask-image:linear-gradient(#000 0,#000 66%,transparent 100%)}
+  html[data-theme="dark"] .cx .cx-sky{background:#030a26 url("img/hero-sky-wide-night.webp") 50% 0/cover no-repeat}
+  .cx .cx-skyin{display:none}
+  .cx .cx-word,.cx .cx-h1{text-shadow:0 1px 14px rgba(0,58,140,.38),0 0 2px rgba(0,58,140,.18)}
+  .cx .cx-fine,.cx .cx-ai{color:#fff;text-shadow:0 1px 6px rgba(0,58,140,.55),0 0 2px rgba(0,58,140,.3)}
+  .cx .cx-ats{text-shadow:0 1px 10px rgba(0,58,140,.4)}
+  .cx .cx-ats-l{opacity:1}
+  .cx .hm-note{color:rgba(255,255,255,.92);text-shadow:0 1px 8px rgba(0,58,140,.35)}
+}
 </style>
 </head>
 <body>
@@ -4640,6 +4654,7 @@ var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.
   // phones: the same animated prism on the blue band, in brand blues (white text stays readable), drawn at low
   // resolution and capped at 30 frames a second; paused off screen. The CSS gradient stays underneath as a fallback.
   var PH=matchMedia('(max-width: 640px)').matches;if(PH){sec.classList.add('prism','still');return} // phones: a still gradient, no WebGL (the animation slowed phones)
+  return; // computers (owner, 2026-12-15): the animation is off; the still sky is set in the head styles
   var gl=null;try{gl=cv.getContext('webgl2',{premultipliedAlpha:true,alpha:true,antialias:true})}catch(e){}
   if(!gl)return; // the sky stays
   if(PH)sec.classList.add('live');
@@ -4748,7 +4763,7 @@ var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.
 <script>
 /* hero fallback: the sky photo loads only when the WebGL gradient could not start */
 (function(){var sec=document.querySelector('.cx'),im=document.querySelector('.cx-img');if(!sec||!im)return;
-  if(!sec.classList.contains('prism')&&im.getAttribute('data-src')){im.src=im.getAttribute('data-src');}})();
+  if(!sec.classList.contains('prism')&&im.getClientRects().length&&im.getAttribute('data-src')){im.src=im.getAttribute('data-src');}})();
 </script>
 <script>
 /* logo-row count: counts up from 0 once, when the row scrolls into view (the number lives in data-count) */
