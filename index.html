@@ -3416,10 +3416,10 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
 <script>
 /* hero proof card: the dots swap the email, and it moves on by itself every 4.5 seconds (EVERY below).
    Only the first email is fetched with the page; each next one (and its logo) is fetched one turn ahead, on
-   computers only. It waits while the pointer or the keyboard is on the card, while the card or the browser tab is
-   out of view, and when the device asks for less motion; once the visitor picks an email it stays there. */
+   computers only. It waits while the keyboard is on the card, while the card or the browser tab is
+   out of view, and when the device asks for less motion; once the visitor picks an email it stays there for 12 seconds, then carries on. */
 (function(){
-  var EVERY=4500,cur=0,picked=false,over=false,seen=true,timer=null;
+  var EVERY=4500,cur=0,picked=false,over=false,seen=true,timer=null,back=0;
   function el(){return document.getElementById("hm")}
   function wide(){return window.matchMedia("(min-width:1101px)").matches}
   function imgs(h){return h.querySelectorAll(".hm-img")}
@@ -3434,17 +3434,16 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
       if(l){var im=document.createElement("img");im.src=l;im.alt="";im.width=20;im.height=20;mk.appendChild(im)}else{mk.textContent=on.getAttribute("data-m")}
       co.querySelector("b").textContent=on.getAttribute("data-n");co.querySelector(".hm-sl").textContent=on.getAttribute("data-s")}
     fetch1(h,(i+1)%imgs(h).length)}
-  document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#hm .hm-tab");if(!t)return;var h=el(),i=+t.getAttribute("data-i");picked=true;if(timer){clearInterval(timer);timer=null}fetch1(h,i);show(h,i)});
+  document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#hm .hm-tab");if(!t)return;var h=el(),i=+t.getAttribute("data-i");picked=true;clearTimeout(back);back=setTimeout(function(){picked=false},12000);fetch1(h,i);show(h,i)});
   function tick(){var h=el();if(!h||picked||over||!seen||document.hidden||!wide())return;
     var n=(cur+1)%imgs(h).length,m=imgs(h)[n];
     if(!m||m.hasAttribute("data-src")||!m.complete||!m.naturalWidth){fetch1(h,n);return} /* never turn to an email that has not arrived yet */
     show(h,n)}
   window.addEventListener("load",function(){setTimeout(function(){var h=el();if(!h||!wide())return;fetch1(h,1);
     if(window.matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-    h.addEventListener("mouseenter",function(){over=true});h.addEventListener("mouseleave",function(){over=false});
     h.addEventListener("focusin",function(){over=true});h.addEventListener("focusout",function(){over=false});
     if("IntersectionObserver" in window)new IntersectionObserver(function(en){seen=en[0].isIntersecting},{threshold:.4}).observe(h);
-    timer=setInterval(tick,EVERY)},1500)});
+    setTimeout(function(){tick();timer=setInterval(tick,EVERY)},1500)},1500)});
 })();
 </script>
 <style>
