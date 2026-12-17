@@ -3080,54 +3080,57 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
   .ap-ml strong{flex:1;min-width:0;font:500 15px/20px "Inter",system-ui,sans-serif;color:#0A0A0B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ap-ml em{flex:none;height:26px;padding:0 10px;border-radius:99px;display:grid;place-items:center;background:#EEF0F5;color:#5F6675;font:500 12px/1 "Inter",system-ui,sans-serif;font-style:normal}
   .ap-ml li.q strong{color:#8A8F9C}
-  /* the three cards: numbered heading, one sentence, a large picture that runs off the bottom */
-  .ap-g{list-style:none;margin:72px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-  .ap-g li{display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 24px 0;border-radius:32px;background:linear-gradient(180deg,#EDF3FF 0%,#F4F6FB 100%);overflow:hidden}
-  .ap-g h3{margin:0;font:500 27px/33px "Geist",system-ui,sans-serif;letter-spacing:-.032em;color:#0A0A0B}
-  .ap-g li>p{margin:12px 0 0;max-width:19em;font:400 16px/25px "Inter",system-ui,sans-serif;color:#52525B;text-wrap:balance}
+  /* the three cards: a centred heading, then per card a Fix pill, title, paragraph, one framed picture, a closing line */
+  .ap-hd2{margin:96px auto 0;max-width:640px;text-align:center}
+  .ap-hd2 h2{margin:0;font:500 40px/46px "Geist",system-ui,sans-serif;letter-spacing:-.036em;color:#0A0A0B}
+  .ap-hd2 p{margin:14px 0 0;font:400 18px/28px "Inter",system-ui,sans-serif;color:#52525B;text-wrap:balance}
+  .ap-g{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .ap-g li{display:flex;flex-direction:column;padding:30px 30px 28px;border-radius:28px;background:linear-gradient(180deg,#EDF3FF 0%,#F4F6FB 100%)}
+  .ap-fx{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;height:30px;margin:0;padding:0 13px 0 10px;border-radius:99px;background:rgba(9,56,213,.1);color:#0938D5;font:600 12.5px/1 "Inter",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+  .ap-fx svg{width:14px;height:14px;flex:none}
+  .ap-g h3{margin:20px 0 0;font:500 25px/31px "Geist",system-ui,sans-serif;letter-spacing:-.03em;color:#0A0A0B}
+  .ap-g li>p{margin:12px 0 0;font:400 16px/25px "Inter",system-ui,sans-serif;color:#52525B}
+  .ap-g li>p.ap-fx{margin:0}
+  .ap-g li>p.ap-cp{margin:16px 0 0;font:500 14.5px/21px "Inter",system-ui,sans-serif;color:#0938D5}
   .ap-eg{margin:14px 0 0;text-align:center;font:400 12.5px/18px "Inter",system-ui,sans-serif;color:#8A8F9C}
-  .ap-v{position:relative;width:100%;height:330px;margin-top:34px;text-align:left}
-  .ap-v b,.ap-v small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .ap-v img{flex:none;border-radius:12px;object-fit:contain;background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
-  /* 1: the photo with three labels */
-  .ap-v1 img{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 30%;border-radius:22px 22px 0 0;box-shadow:none}
-  .ap-chip{position:absolute;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px 0 11px;border-radius:99px;background:#fff;color:#0A0A0B;font:500 13px/1 "Inter",system-ui,sans-serif;white-space:nowrap;box-shadow:0 0 0 1px rgba(15,23,51,.06),0 10px 22px -10px rgba(15,23,51,.45)}
-  .ap-chip svg{width:16px;height:16px;flex:none;color:#6B7180}
-  .ap-chip.a{left:-8px;top:26px}
-  .ap-chip.b{right:-8px;top:128px;color:#0938D5}
-  .ap-chip.b svg{box-sizing:border-box;width:18px;height:18px;padding:3.5px;border-radius:99px;background:#0938D5;color:#fff}
-  .ap-chip.c{left:50%;bottom:22px;transform:translateX(-50%);padding:0 14px}
-  /* 2: two job cards, tilted, one over the other */
-  .ap-jc{position:absolute;width:76%;padding:20px 20px 60px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px rgba(15,23,51,.06),0 24px 44px -22px rgba(9,40,120,.38)}
-  .ap-jc.a{left:-2%;top:8px;transform:rotate(-4deg)}
-  .ap-jc.b{right:-6%;top:112px;transform:rotate(5deg)}
-  .ap-jh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 16px}
-  .ap-jh em{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px 0 8px;border-radius:99px;background:#E7EEFF;color:#0938D5;font:500 12.5px/1 "Inter",system-ui,sans-serif;font-style:normal;white-space:nowrap}
-  .ap-jh em svg,.ap-tc em svg{box-sizing:border-box;width:16px;height:16px;padding:3px;border-radius:99px;background:currentColor;stroke:#fff}
-  .ap-jc small{font:400 13px/18px "Inter",system-ui,sans-serif;color:#6B7180}
-  .ap-jc b{margin-top:4px;font:500 23px/28px "Geist",system-ui,sans-serif;letter-spacing:-.028em;color:#0A0A0B}
-  .ap-jt{display:flex;gap:8px;margin:14px 0 0}
-  .ap-jt i{height:28px;padding:0 11px;border-radius:99px;display:grid;place-items:center;background:#F1F3F8;color:#52525B;font:400 12.5px/1 "Inter",system-ui,sans-serif;font-style:normal;white-space:nowrap}
-  /* 3: tracker tabs and rows */
-  .ap-tabs{display:flex;justify-content:center;gap:8px;margin:0 -8px 18px}
-  .ap-tabs i{height:34px;padding:0 14px;border-radius:99px;display:grid;place-items:center;background:rgba(9,56,213,.08);color:#3D5BD9;font:500 13px/1 "Inter",system-ui,sans-serif;font-style:normal;white-space:nowrap}
-  .ap-tabs i.on{background:#fff;color:#0A0A0B;box-shadow:0 0 0 1px rgba(15,23,51,.06),0 8px 18px -10px rgba(15,23,51,.4)}
-  .ap-tc{position:relative;display:flex;align-items:center;gap:13px;height:84px;margin:0 -6px 12px;padding:0 16px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px rgba(15,23,51,.06),0 18px 32px -22px rgba(9,40,120,.4)}
-  .ap-tc:nth-child(3){margin-left:-14px;margin-right:2px}
-  .ap-tc>span{flex:1;min-width:0}
-  .ap-tc b{font:600 15px/21px "Inter",system-ui,sans-serif;color:#0A0A0B}
-  .ap-tc small{font:400 13px/19px "Inter",system-ui,sans-serif;color:#6B7180}
-  .ap-tc em{position:absolute;right:-6px;top:-8px;display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px 0 6px;border-radius:99px;background:#0938D5;color:#fff;font:500 12px/1 "Inter",system-ui,sans-serif;font-style:normal}
-  .ap-tc em svg{background:#fff;stroke:#0938D5}
-  .ap-tc em.g{background:#14803F}.ap-tc em.g svg{stroke:#14803F}
+  .ap-bx{margin-top:auto;height:196px;box-sizing:border-box}
+  .ap-g li>p+.ap-bx{margin-top:auto}
+  .ap-g li>p:not(.ap-fx):not(.ap-cp){padding-bottom:26px}
+  .ap-bx img{flex:none;border-radius:9px;object-fit:contain;background:#fff}
+  /* 1: six company tiles, each ticked */
+  .ap-b1{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;padding-top:6px}
+  .ap-tl{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #DDE5F6}
+  .ap-tl b{max-width:92%;font:500 12.5px/16px "Inter",system-ui,sans-serif;color:#0A0A0B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ap-tl i{position:absolute;right:-6px;top:-6px;width:22px;height:22px;border-radius:99px;display:grid;place-items:center;background:#0938D5;color:#fff;box-shadow:0 0 0 2px #EFF3FD}
+  .ap-tl i svg{width:12px;height:12px}
+  /* 2: applicants rising over five days, our send marked at the start */
+  .ap-b2,.ap-b3{border-radius:18px;background:#fff;box-shadow:0 0 0 1px #DDE5F6;overflow:hidden}
+  .ap-ch{display:block;width:100%;height:100%}
+  .ap-ch .ar{fill:rgba(9,56,213,.06)}.ap-ch .ax{stroke:#E3E8F3;stroke-width:1.5;fill:none}
+  .ap-ch .ln{stroke:#9AA3B8;stroke-width:2.5;fill:none;stroke-linecap:round}
+  .ap-ch .d2{fill:#9AA3B8}.ap-ch .d1{fill:#0938D5}.ap-ch .h1{fill:rgba(9,56,213,.16)}
+  .ap-ch text{font:500 12.5px "Inter",system-ui,sans-serif}.ap-ch .t1{fill:#0938D5;font-weight:600;text-anchor:start}.ap-ch .t2{fill:#52525B}.ap-ch .t3{fill:#8A8F9C;font-weight:400}
+  /* 3: a small tracker window */
+  .ap-wb{display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-bottom:1px solid #E8ECF5}
+  .ap-wb i{width:8px;height:8px;border-radius:99px;background:#D5DBE8}
+  .ap-wb b{flex:1;margin-right:34px;text-align:center;font:400 12.5px/1 "Inter",system-ui,sans-serif;color:#6B7180}
+  .ap-rw{display:flex;align-items:center;gap:11px;height:53px;padding:0 14px}
+  .ap-rw+.ap-rw{border-top:1px solid #EEF0F5}
+  .ap-rw>span{flex:1;min-width:0}
+  .ap-rw b,.ap-rw small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ap-rw b{font:600 13.5px/18px "Inter",system-ui,sans-serif;color:#0A0A0B}.ap-rw small{font:400 12px/16px "Inter",system-ui,sans-serif;color:#7A8090}
+  .ap-rw em{flex:none;height:24px;padding:0 9px;border-radius:99px;display:grid;place-items:center;background:#E7EEFF;color:#0938D5;font:500 11.5px/1 "Inter",system-ui,sans-serif;font-style:normal;white-space:nowrap}
+  .ap-rw em.g{background:#DCF5E6;color:#14703F}
+  html[data-theme="dark"] .ap-hd2 h2{color:#F5F5F7}html[data-theme="dark"] .ap-hd2 p{color:#A1A1AA}
   html[data-theme="dark"] .ap-g li{background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
-  html[data-theme="dark"] .ap-jc,html[data-theme="dark"] .ap-tc{background:#1B1C20;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
-  html[data-theme="dark"] .ap-jc b,html[data-theme="dark"] .ap-tc b{color:#F5F5F7}
-  html[data-theme="dark"] .ap-jc small,html[data-theme="dark"] .ap-tc small{color:#A1A1AA}
-  html[data-theme="dark"] .ap-jt i{background:rgba(255,255,255,.08);color:#C4C7D0}
-  html[data-theme="dark"] .ap-jh em{background:rgba(143,166,255,.16);color:#A9BBFF}html[data-theme="dark"] .ap-jh em svg{stroke:#14161C}
-  html[data-theme="dark"] .ap-tabs i{background:rgba(143,166,255,.12);color:#A9BBFF}
-  html[data-theme="dark"] .ap-tabs i.on{background:#F5F5F7;color:#0A0A0B;box-shadow:none}
+  html[data-theme="dark"] .ap-fx{background:rgba(143,166,255,.16);color:#A9BBFF}html[data-theme="dark"] .ap-g li>p.ap-cp{color:#A9BBFF}
+  html[data-theme="dark"] .ap-tl,html[data-theme="dark"] .ap-b2,html[data-theme="dark"] .ap-b3{background:#1B1C20;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+  html[data-theme="dark"] .ap-tl b,html[data-theme="dark"] .ap-rw b{color:#F5F5F7}html[data-theme="dark"] .ap-rw small,html[data-theme="dark"] .ap-wb b{color:#A1A1AA}
+  html[data-theme="dark"] .ap-tl i{background:#2F5BFF;box-shadow:0 0 0 2px #14161C}
+  html[data-theme="dark"] .ap-wb,html[data-theme="dark"] .ap-rw+.ap-rw{border-color:rgba(255,255,255,.08)}html[data-theme="dark"] .ap-wb i{background:rgba(255,255,255,.18)}
+  html[data-theme="dark"] .ap-rw em{background:rgba(143,166,255,.16);color:#A9BBFF}html[data-theme="dark"] .ap-rw em.g{background:rgba(52,199,123,.16);color:#6FDBA0}
+  html[data-theme="dark"] .ap-ch .ax{stroke:rgba(255,255,255,.12)}html[data-theme="dark"] .ap-ch .ar{fill:rgba(143,166,255,.08)}html[data-theme="dark"] .ap-ch .d1{fill:#5C7CFF}html[data-theme="dark"] .ap-ch .h1{fill:rgba(92,124,255,.25)}
+  html[data-theme="dark"] .ap-ch .t1{fill:#A9BBFF}html[data-theme="dark"] .ap-ch .t2{fill:#C4C7D0}
   html[data-theme="dark"] .ap-stage{background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
   html[data-theme="dark"] .ap-sum{color:#A1A1AA}html[data-theme="dark"] .ap-sum b{color:#F5F5F7}html[data-theme="dark"] .ap-sum span:last-child b{color:#FF6B6B}
   html[data-theme="dark"] .ap-sum svg{color:#6B7180}
@@ -3148,6 +3151,7 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
   .ap-top{grid-template-columns:minmax(0,1fr);gap:36px}
   .ap-h{font-size:36px;line-height:42px}
   .ap-g{grid-template-columns:minmax(0,1fr);margin-top:36px;gap:14px}
+  .ap-hd2{margin-top:64px}.ap-hd2 h2{font-size:32px;line-height:38px}.ap-bx{max-width:360px;width:100%}
 }
 /* phones, How Autopilot works (4 Dec): the three cards read as one set in the brand blues. Each says which step it is;
    the middle card is a pale-blue card holding a white resume sheet. Colours and type only: every animation is as it was. */
@@ -3818,12 +3822,13 @@ window.TP_HL='b';
         </div>
       </div>
     </div>
+    <div class="ap-hd2"><h2>What we do about it</h2><p>Three reasons applications go unanswered, and the fix for each.</p></div>
     <ul class="ap-g">
-      <li><h3>1. A resume for each job</h3><p>One resume for every job gets screened out. We reword yours for each posting.</p><div class="ap-v ap-v1" aria-hidden="true"><img src="img/photos/apply-2.webp" alt="" width="720" height="540" loading="lazy" decoding="async"><span class="ap-chip a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg>Your resume</span><span class="ap-chip b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Reworded for this job</span><span class="ap-chip c">Data Analyst · Pegasystems</span></div></li>
-      <li><h3>2. Sent to fresh postings</h3><p>By day five a job can have hundreds of applicants. We send while it is new.</p><div class="ap-v ap-v2" aria-hidden="true"><div class="ap-jc a"><p class="ap-jh"><img src="img/co/pega.png" alt="" width="44" height="44" loading="lazy" decoding="async"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Posted today</em></p><small>Pegasystems · Hybrid</small><b>Data Analyst</b><p class="ap-jt"><i>Full-time</i><i>Posted today</i></p></div><div class="ap-jc b"><p class="ap-jh"><img src="img/co/workiva.png" alt="" width="44" height="44" loading="lazy" decoding="async"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Posted today</em></p><small>Workiva · Remote</small><b>Analytics Engineer</b><p class="ap-jt"><i>Full-time</i><i>Remote</i></p></div></div></li>
-      <li><h3>3. See every application</h3><p>No more guessing which ones were read. Your tracker shows the status of each.</p><div class="ap-v ap-v3" aria-hidden="true"><p class="ap-tabs"><i>Sent (16)</i><i class="on">Interviews (2)</i><i>Replies (5)</i></p><div class="ap-tc"><img src="img/co/pega.png" alt="" width="44" height="44" loading="lazy" decoding="async"><span><b>Data Analyst</b><small>Pegasystems · Hybrid</small></span><em class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Interview</em></div><div class="ap-tc"><img src="img/co/workiva.png" alt="" width="44" height="44" loading="lazy" decoding="async"><span><b>Analytics Engineer</b><small>Workiva · Remote</small></span><em class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Interview</em></div><div class="ap-tc"><img src="img/co/klaviyo.png" alt="" width="44" height="44" loading="lazy" decoding="async"><span><b>BI Analyst</b><small>Klaviyo · Boston</small></span><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sent</em></div></div></li>
+      <li><p class="ap-fx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Fix 1</p><h3>A resume for each job</h3><p>One resume for every job gets screened out by software that scores it against each posting. We reword yours for every job you apply to.</p><div class="ap-bx ap-b1" aria-hidden="true"><span class="ap-tl"><img src="img/co/pega.png" alt="" width="34" height="34" loading="lazy" decoding="async"><b>Pegasystems</b><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></span><span class="ap-tl"><img src="img/co/workiva.png" alt="" width="34" height="34" loading="lazy" decoding="async"><b>Workiva</b><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></span><span class="ap-tl"><img src="img/co/klaviyo.png" alt="" width="34" height="34" loading="lazy" decoding="async"><b>Klaviyo</b><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></span><span class="ap-tl"><img src="img/co/veeva.png" alt="" width="34" height="34" loading="lazy" decoding="async"><b>Veeva</b><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></span><span class="ap-tl"><img src="img/co/ramp.png" alt="" width="34" height="34" loading="lazy" decoding="async"><b>Ramp</b><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></span><span class="ap-tl"><img src="img/co/plaid.png" alt="" width="34" height="34" loading="lazy" decoding="async"><b>Plaid</b><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></span></div><p class="ap-cp">A reworded resume for every job.</p></li>
+      <li><p class="ap-fx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Fix 2</p><h3>Sent to fresh postings</h3><p>By day five a job can have hundreds of applicants. We send your application while the posting is still new, before the pile builds up.</p><div class="ap-bx ap-b2" aria-hidden="true"><svg class="ap-ch" viewBox="0 0 300 186" aria-hidden="true"><path class="ar" d="M26 150 C120 146 170 118 274 40 L274 150 Z"/><path class="ax" d="M26 150H274"/><path class="ln" d="M26 150 C120 146 170 118 274 40"/><circle class="d2" cx="274" cy="40" r="5"/><circle class="h1" cx="40" cy="149" r="13"/><circle class="d1" cx="40" cy="149" r="6"/><text class="t1" x="40" y="118">We send here</text><text class="t2" x="274" y="22" text-anchor="end">Hundreds of applicants</text><text class="t3" x="26" y="172">Posted</text><text class="t3" x="274" y="172" text-anchor="end">Day 5</text></svg></div><p class="ap-cp">Sent while the posting is new.</p></li>
+      <li><p class="ap-fx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Fix 3</p><h3>See every application</h3><p>On your own you never learn which applications were read. Your tracker shows each one you sent and where it stands today.</p><div class="ap-bx ap-b3" aria-hidden="true"><span class="ap-wb"><i></i><i></i><i></i><b>your TrulyPlaced tracker</b></span><span class="ap-rw"><img src="img/co/pega.png" alt="" width="32" height="32" loading="lazy" decoding="async"><span><b>Data Analyst</b><small>Pegasystems</small></span><em class="g">Interview</em></span><span class="ap-rw"><img src="img/co/workiva.png" alt="" width="32" height="32" loading="lazy" decoding="async"><span><b>Analytics Engineer</b><small>Workiva</small></span><em>Sent today</em></span><span class="ap-rw"><img src="img/co/klaviyo.png" alt="" width="32" height="32" loading="lazy" decoding="async"><span><b>BI Analyst</b><small>Klaviyo</small></span><em>Sent Tuesday</em></span></div><p class="ap-cp">Every application, with its status.</p></li>
     </ul>
-    <p class="ap-eg">The job cards and tracker above are examples.</p>
+    <p class="ap-eg">The companies, chart and tracker above are examples.</p>
   </div>
 </section>
 
