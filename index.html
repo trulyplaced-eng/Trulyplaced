@@ -3080,6 +3080,32 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
   .ap-ml strong{flex:1;min-width:0;font:500 15px/20px "Inter",system-ui,sans-serif;color:#0A0A0B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ap-ml em{flex:none;height:26px;padding:0 10px;border-radius:99px;display:grid;place-items:center;background:#EEF0F5;color:#5F6675;font:500 12px/1 "Inter",system-ui,sans-serif;font-style:normal}
   .ap-ml li.q strong{color:#8A8F9C}
+  /* the conversation panel (18 Dec): one ink panel; left the claim and three numbered notes, right the chat they refer to */
+  .tkx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:center;margin:112px 0 0;padding:64px 60px;border-radius:32px;background:#0B0D12;color:#fff}
+  .tkx h2{margin:0;font:500 38px/44px "Geist",system-ui,sans-serif;letter-spacing:-.038em;color:#fff;text-wrap:balance}
+  .tkx h2 span{display:block;color:#8FA6FF}
+  .tkx-p{margin:18px 0 0;font:400 18px/28px "Inter",system-ui,sans-serif;color:#A7ACBA}
+  .tkx-n{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:26px}
+  .tkx-n li{display:flex;gap:16px}
+  .tkx-n b,.tkx-t i{flex:none;width:26px;height:26px;border-radius:99px;display:grid;place-items:center;background:rgba(143,166,255,.16);color:#B4C3FF;font:600 13px/1 "Inter",system-ui,sans-serif;font-style:normal}
+  .tkx-n b{margin-top:1px}
+  .tkx-n h3{margin:0;font:500 20px/28px "Geist",system-ui,sans-serif;letter-spacing:-.02em;color:#fff}
+  .tkx-n p{margin:5px 0 0;font:400 15.5px/24px "Inter",system-ui,sans-serif;color:#A7ACBA}
+  .tkx-t{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+  .tkx-t li{display:flex;flex-direction:column;max-width:86%}
+  .tkx-t li.th{align-self:flex-start;align-items:flex-start}
+  .tkx-t li.us{align-self:flex-end;align-items:flex-end}
+  .tkx-t small{display:inline-flex;align-items:center;gap:7px;margin:0 4px 8px;font:500 12.5px/1 "Inter",system-ui,sans-serif;color:#8A90A0}
+  .tkx-t li.us+li.th,.tkx-t li.th+li.us{margin-top:6px}
+  .tkx-t small svg{width:18px;height:18px;flex:none;border-radius:5px}
+  .tkx-t li.th small svg{box-sizing:border-box;padding:2px;border-radius:99px;background:#1E222B;color:#A7ACBA}
+  .tkx-t p{position:relative;margin:0;padding:13px 18px;border-radius:20px;font:400 16px/24px "Inter",system-ui,sans-serif}
+  .tkx-t li.th p{background:#1A1D25;color:#E9EBF0;border-bottom-left-radius:6px}
+  .tkx-t li.us p{background:#2450F0;color:#fff;border-bottom-right-radius:6px}
+  .tkx-t i{position:absolute;left:-38px;top:50%;margin-top:-13px}
+  .tkx-fn{margin:22px 0 0;text-align:right;font:400 12.5px/18px "Inter",system-ui,sans-serif;color:#6F7586}
+  html[data-theme="dark"] .tkx{background:#14161C;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+  html[data-theme="dark"] .tkx-t li.th p{background:#22252E}
   /* the three cards: a centred heading, then per card a Fix pill, title, paragraph, one framed picture, a closing line */
   .ap-hd2{margin:96px auto 0;max-width:640px;text-align:center}
   .ap-hd2 h2{margin:0;font:500 40px/46px "Geist",system-ui,sans-serif;letter-spacing:-.036em;color:#0A0A0B}
@@ -3146,7 +3172,9 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
   html[data-theme="dark"] .ap-alt,html[data-theme="dark"] .ap-g li>b,html[data-theme="dark"] .ap-g li>svg,html[data-theme="dark"] .ap-nums p:last-child b{color:#8FA6FF}
   html[data-theme="dark"] .ap-nums p,html[data-theme="dark"] .ap-row{background:rgba(255,255,255,.06)}
 }
+@media(min-width:901px) and (max-width:1100px){.tkx{gap:40px;padding:48px 40px}.tkx h2{font-size:31px;line-height:37px}}
 @media(min-width:641px) and (max-width:900px){
+  .tkx{grid-template-columns:minmax(0,1fr);gap:44px;margin-top:72px;padding:44px 32px}.tkx h2{font-size:34px;line-height:40px}
   .ap{padding:80px 24px 0}
   .ap-top{grid-template-columns:minmax(0,1fr);gap:36px}
   .ap-h{font-size:36px;line-height:42px}
@@ -3588,6 +3616,10 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
   .cx .cx-btn{height:56px;padding:0 28px;border-radius:99px;font:600 17px/1 "Inter",system-ui,sans-serif;letter-spacing:-.012em}
   .cx .cx-btn.p{order:-1;border:0!important;background:#fff!important;color:#0A0A0B!important;box-shadow:0 16px 34px -16px rgba(0,30,100,.7)}
   .cx .cx-btn.s{border:1.5px solid rgba(255,255,255,.6)!important;background:rgba(255,255,255,.12)!important;color:#fff!important;text-shadow:none}
+  .cx .cx-btn.s::after{display:none!important;animation:none!important} /* no white sweep across white text (owner, 2026-12-18) */
+  .cx .cx-btn.s{transition:background-color .2s ease,border-color .2s ease,box-shadow .2s ease}
+  .cx .cx-btn.s:hover{border-color:#fff!important;background:rgba(9,56,213,.38)!important;box-shadow:0 14px 30px -16px rgba(0,30,100,.75)}
+  html[data-theme="dark"] .cx .cx-btn.s:hover{background:rgba(47,91,255,.32)!important}
   .cx .cx-fine{flex-basis:100%;margin:6px 0 0!important;text-align:center;font:400 14px/20px "Inter",system-ui,sans-serif;color:rgba(255,255,255,.9);text-shadow:none}
   .cx .hf{display:block;position:relative;height:clamp(196px,25vh,250px);margin-top:44px;text-align:left}
   .hf-c{position:absolute;left:50%;top:0;width:var(--hw);height:420px;margin-left:calc(var(--hw)/-2);border-radius:20px 20px 0 0;background:#fff;overflow:hidden;box-shadow:0 0 0 1px rgba(15,23,51,.06),0 -2px 50px -10px rgba(0,30,100,.55)}
@@ -3604,13 +3636,17 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
   .hf-p::after{content:"";position:absolute;top:0;bottom:0;right:0;width:16%;background:linear-gradient(90deg,rgba(255,255,255,0),#fff 82%)}
   .cx .tb{display:flex;align-items:center;gap:clamp(36px,4vw,64px);box-sizing:border-box;max-width:1520px;margin:0 auto;padding:26px calc(20px + clamp(24px,4.6vw,72px)) 0}
   .tb p{flex:none;margin:0;font:400 19px/26px "Inter",system-ui,sans-serif;letter-spacing:-.012em;color:#0A0A0B}
-  .tb ul{flex:1;display:flex;align-items:center;justify-content:space-between;gap:24px;list-style:none;margin:0;padding:0}
-  .tb li{display:flex;align-items:center;zoom:.86;white-space:nowrap}
+  .tb-m{flex:1;min-width:0;display:flex;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+  .tb ul{flex:none;display:flex;align-items:center;list-style:none;margin:0;padding:0;animation:tbRun 56s linear infinite;will-change:transform}
+  .tb-m:hover ul{animation-play-state:paused}
+  @keyframes tbRun{to{transform:translateX(-100%)}}
+  .tb li{display:flex;align-items:center;zoom:.86;white-space:nowrap;margin-right:clamp(56px,4.6vw,84px)}
+  .tb .wmt img.ti{border-radius:7px}
   .tb li img.wm{width:auto;max-width:170px;object-fit:contain}
   .cx .hf-n{display:block;box-sizing:border-box;max-width:1520px;margin:12px auto 0;padding:0 calc(20px + clamp(24px,4.6vw,72px));text-align:right;font:400 12.5px/18px "Inter",system-ui,sans-serif;color:#8A8F9C}
-  html[data-theme="dark"] .tb p{color:#F5F5F7}html[data-theme="dark"] .tb li{filter:grayscale(1) brightness(0) invert(1);opacity:.85}
+  html[data-theme="dark"] .tb p{color:#F5F5F7}html[data-theme="dark"] .tb li{filter:grayscale(1) brightness(0) invert(1);opacity:.85}html[data-theme="dark"] .tb li:has(.ti){filter:none;opacity:.95}
 }
-@media(min-width:1101px) and (max-width:1399px){.tb li:nth-child(n+7){display:none}}
+@media(prefers-reduced-motion:reduce){.tb ul{animation:none}.tb ul+ul{display:none}}
 </style>
 </head>
 <body>
@@ -3846,7 +3882,7 @@ window.TP_HL='b';
       </div>
     </div>
   </div>
-  <div class="tb"><p>Our users have interviewed at</p><ul><li><img class="wm" src="img/wm/stripe.svg" alt="Stripe" style="height:34px" loading="lazy"></li><li><img class="wm" src="img/wm/airbnb.svg" alt="Airbnb" style="height:30px" loading="lazy"></li><li><img class="wm" src="img/wm/databricks.svg" alt="Databricks" style="height:40px" loading="lazy"></li><li><span class="wmt" style="font-size:24px;font-weight:600"><img src="img/wm/figma-icon.svg" alt="" style="height:26px" loading="lazy">Figma</span></li><li><span class="wmt" style="font-size:21px;font-weight:500"><img src="img/wm/notion-icon.svg" alt="" style="height:28px" loading="lazy">Notion</span></li><li><img class="wm" src="img/wm/coinbase.svg" alt="Coinbase" style="height:23px" loading="lazy"></li><li><img class="wm" src="img/wm/plaid.svg" alt="Plaid" style="height:30px" loading="lazy"></li><li><span class="wmt" style="font-size:27px;font-weight:500;letter-spacing:-.04em">ramp<img class="keep" src="img/co/ramp.png" alt="" style="height:24px;margin-left:2px" loading="lazy"></span></li></ul></div>
+  <div class="tb"><p>Our users have interviewed at</p><div class="tb-m"><ul><li><img class="wm" src="img/wm/stripe.svg" alt="Stripe" style="height:34px" decoding="async"></li><li><span class="wmt" style="font-size:23px;font-weight:500"><img class="keep ti" src="img/co/google.png" alt="" style="height:28px" decoding="async">Google</span></li><li><img class="wm" src="img/wm/airbnb.svg" alt="Airbnb" style="height:30px" decoding="async"></li><li><span class="wmt" style="font-size:22px;font-weight:700"><img class="keep ti" src="img/co/nvidia.png" alt="" style="height:28px" decoding="async">NVIDIA</span></li><li><img class="wm" src="img/wm/databricks.svg" alt="Databricks" style="height:40px" decoding="async"></li><li><span class="wmt" style="font-size:22px;font-weight:600"><img class="keep ti" src="img/co/capitalone.png" alt="" style="height:28px" decoding="async">Capital One</span></li><li><span class="wmt" style="font-size:24px;font-weight:600"><img src="img/wm/figma-icon.svg" alt="" style="height:26px" decoding="async">Figma</span></li><li><img class="wm" src="img/wm/coinbase.svg" alt="Coinbase" style="height:23px" decoding="async"></li><li><span class="wmt" style="font-size:22px;font-weight:600"><img class="keep ti" src="img/co/betterment.png" alt="" style="height:28px" decoding="async">Betterment</span></li><li><span class="wmt" style="font-size:21px;font-weight:500"><img src="img/wm/notion-icon.svg" alt="" style="height:28px" decoding="async">Notion</span></li><li><img class="wm" src="img/wm/plaid.svg" alt="Plaid" style="height:30px" decoding="async"></li><li><span class="wmt" style="font-size:22px;font-weight:500"><img class="keep ti" src="img/co/bessemer.png" alt="" style="height:28px" decoding="async">Bessemer Trust</span></li><li><span class="wmt" style="font-size:22px;font-weight:500"><img class="keep ti" src="img/co/hunterdouglas.png" alt="" style="height:28px" decoding="async">Hunter Douglas</span></li></ul><ul aria-hidden="true"><li><img class="wm" src="img/wm/stripe.svg" alt="" style="height:34px" decoding="async"></li><li><span class="wmt" style="font-size:23px;font-weight:500"><img class="keep ti" src="img/co/google.png" alt="" style="height:28px" decoding="async">Google</span></li><li><img class="wm" src="img/wm/airbnb.svg" alt="" style="height:30px" decoding="async"></li><li><span class="wmt" style="font-size:22px;font-weight:700"><img class="keep ti" src="img/co/nvidia.png" alt="" style="height:28px" decoding="async">NVIDIA</span></li><li><img class="wm" src="img/wm/databricks.svg" alt="" style="height:40px" decoding="async"></li><li><span class="wmt" style="font-size:22px;font-weight:600"><img class="keep ti" src="img/co/capitalone.png" alt="" style="height:28px" decoding="async">Capital One</span></li><li><span class="wmt" style="font-size:24px;font-weight:600"><img src="img/wm/figma-icon.svg" alt="" style="height:26px" decoding="async">Figma</span></li><li><img class="wm" src="img/wm/coinbase.svg" alt="" style="height:23px" decoding="async"></li><li><span class="wmt" style="font-size:22px;font-weight:600"><img class="keep ti" src="img/co/betterment.png" alt="" style="height:28px" decoding="async">Betterment</span></li><li><span class="wmt" style="font-size:21px;font-weight:500"><img src="img/wm/notion-icon.svg" alt="" style="height:28px" decoding="async">Notion</span></li><li><img class="wm" src="img/wm/plaid.svg" alt="" style="height:30px" decoding="async"></li><li><span class="wmt" style="font-size:22px;font-weight:500"><img class="keep ti" src="img/co/bessemer.png" alt="" style="height:28px" decoding="async">Bessemer Trust</span></li><li><span class="wmt" style="font-size:22px;font-weight:500"><img class="keep ti" src="img/co/hunterdouglas.png" alt="" style="height:28px" decoding="async">Hunter Douglas</span></li></ul></div></div>
   <p class="hf-n">The emails above are real client emails. Names and details changed for privacy.</p>
 </section>
 <script>
@@ -3890,6 +3926,28 @@ window.TP_HL='b';
           <li class="q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><strong>No reply</strong><em>3 weeks</em></li>
           </ul>
         </div>
+      </div>
+    </div>
+    <div class="tkx" aria-labelledby="tkxTitle">
+      <div class="tkx-l">
+        <h2 id="tkxTitle">A bot would send 150 more. <span>We ask why.</span></h2>
+        <p class="tkx-p">Most people who write to us are in the same place. This is how the conversation usually goes.</p>
+        <ol class="tkx-n">
+          <li><b>1</b><div><h3>We ask before we suggest</h3><p>A bot’s answer to 150 quiet applications is 150 more. Ours is to find out why they went quiet.</p></div></li>
+          <li><b>2</b><div><h3>A person reads your resume</h3><p>On a free 30-minute call with someone from our team. You leave with three fixes, whether or not you ever pay us.</p></div></li>
+          <li><b>3</b><div><h3>We say what we can’t do</h3><p>No job guarantee. No sponsorship promise. And we’re not recruiters: companies don’t pay us, so we work for you.</p></div></li>
+        </ol>
+      </div>
+      <div class="tkx-r">
+        <ul class="tkx-t">
+          <li class="th"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 19.5c.8-3.6 3.6-5.2 7-5.2s6.2 1.6 7 5.2"/></svg>Job seeker</small><p>About 150 applications since August. 2 replies.</p></li>
+          <li class="us"><small><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="116" fill="#fff"/><path d="M256 410C168 314 138 278 138 206c0-64 53-112 118-112s118 48 118 112c0 72-30 108-118 204z" fill="#0938D5"/><path d="M205 200l37 36 76-88" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg>TrulyPlaced team</small><p><i>1</i>That’s common, and it’s usually the targeting or how the resume reads, not you. Which roles are you going for?</p></li>
+          <li class="th"><p>Data analyst roles. Same resume for all of them.</p></li>
+          <li class="us"><p><i>2</i>That’s likely the gap. Let’s look at it together on a free 30-minute call. You’ll leave with three things to change.</p></li>
+          <li class="th"><p>Can you guarantee interviews?</p></li>
+          <li class="us"><p><i>3</i>No, and nobody truthfully can. We can tailor each application, send it while the job is new, and show you every one.</p></li>
+        </ul>
+        <p class="tkx-fn">A typical conversation, put together from many real ones. Details changed.</p>
       </div>
     </div>
     <div class="ap-hd2"><h2>What we do about it</h2><p>Three reasons applications go unanswered, and the fix for each.</p></div>
