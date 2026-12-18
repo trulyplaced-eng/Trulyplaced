@@ -3564,6 +3564,53 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
   .cx .cx-ats-l{opacity:1}
   .cx .hm-note{color:rgba(255,255,255,.92);text-shadow:0 1px 8px rgba(0,58,140,.35)}
 }
+/* hero, computers wider than 1100px (owner, 2026-12-18): one clean rounded stage; see the markup comment. No text shadows. */
+.hpl,.hf,.hf-n,.tb,.cx .cx-h1 .cx-hd,.cx .cx-sd{display:none}
+@media(min-width:1101px){
+  .cx{--hw:clamp(400px,31vw,500px);padding-bottom:0!important;background:#fff}
+  html[data-theme="dark"] .cx{background:var(--bg)}
+  .cx .cx-sky,.cx .hm,.cx .cx-brand,.cx .cx-ai,.cx .cx-pl,.cx .cx-proof,.cx .cx-ats,.cx .cx-shot,.cx .xph,.cx .cx-free,.cx .cx-sub,.cx .cx-h1 .cx-l1,.cx .cx-h1 .cx-l2,.cos{display:none!important}
+  .cx .cx-in{box-sizing:border-box;max-width:none;margin:22px 24px 0;padding:56px 32px 0;border-radius:36px;overflow:hidden;text-align:center;background:radial-gradient(ellipse 58% 64% at 50% 36%,rgba(27,118,234,1) 0%,rgba(27,118,234,.94) 46%,rgba(27,118,234,0) 100%),#2E95F0 url("img/hero-sky-wide.webp") 50% 0/cover no-repeat}
+  html[data-theme="dark"] .cx .cx-in{background:radial-gradient(ellipse 58% 64% at 50% 36%,rgba(5,12,46,1) 0%,rgba(5,12,46,.9) 46%,rgba(5,12,46,0) 100%),#030a26 url("img/hero-sky-wide-night.webp") 50% 0/cover no-repeat}
+  .cx .cx-in>*{margin-left:auto!important;margin-right:auto!important}
+  .cx .hpl{display:inline-flex;align-items:center;gap:12px;height:44px;padding:0 18px 0 8px;border-radius:99px;background:#fff;color:#0A0A0B;font:500 15px/1 "Inter",system-ui,sans-serif;letter-spacing:-.01em;text-decoration:none;box-shadow:0 10px 30px -14px rgba(0,30,100,.55)}
+  .hpl-l{display:inline-flex}.hpl-l img{box-sizing:border-box;width:30px;height:30px;padding:5px;border-radius:99px;background:#fff;object-fit:contain;box-shadow:0 0 0 1px #E1E5EE}.hpl-l img+img{margin-left:-6px}
+  .hpl-t b{font-weight:700}
+  .hpl-m{display:inline-flex;align-items:center;gap:5px;padding-left:12px;border-left:1px solid #E1E5EE;color:#0938D5;font-weight:600}.hpl-m svg{width:15px;height:15px}
+  .cx .cx-h1{max-width:none;margin-top:28px!important;margin-bottom:0!important;font:600 clamp(56px,6vw,96px)/1.02 "Geist",system-ui,sans-serif;letter-spacing:-.045em;color:#fff;text-shadow:none}
+  .cx .cx-h1 .cx-hd{display:block}
+  .cx-hf,.cx-hr{display:block;white-space:nowrap}
+  .cx-hr{color:#BFE2FF;min-height:1.02em}
+  .cx .cx-h1 .hfc{display:inline-block!important;width:.78em;height:.78em;margin-left:.2em;vertical-align:-.08em;border-radius:99px;overflow:hidden;background:#DDF3D2;box-shadow:0 0 0 .045em #fff,0 .12em .3em -.08em rgba(0,30,100,.6)}
+  .hfc img{display:block;width:100%;height:100%;object-fit:cover}
+  .cx .cx-sd{display:block;max-width:900px;margin-top:22px;margin-bottom:0;font:400 20px/30px "Inter",system-ui,sans-serif;letter-spacing:-.012em;color:rgba(255,255,255,.94);text-shadow:none}
+  .cx .cx-cta{justify-content:center;gap:12px!important;margin-top:30px!important}
+  .cx .cx-btn{height:56px;padding:0 28px;border-radius:99px;font:600 17px/1 "Inter",system-ui,sans-serif;letter-spacing:-.012em}
+  .cx .cx-btn.p{order:-1;border:0!important;background:#fff!important;color:#0A0A0B!important;box-shadow:0 16px 34px -16px rgba(0,30,100,.7)}
+  .cx .cx-btn.s{border:1.5px solid rgba(255,255,255,.6)!important;background:rgba(255,255,255,.12)!important;color:#fff!important;text-shadow:none}
+  .cx .cx-fine{flex-basis:100%;margin:6px 0 0!important;text-align:center;font:400 14px/20px "Inter",system-ui,sans-serif;color:rgba(255,255,255,.9);text-shadow:none}
+  .cx .hf{display:block;position:relative;height:clamp(196px,25vh,250px);margin-top:44px;text-align:left}
+  .hf-c{position:absolute;left:50%;top:0;width:var(--hw);height:420px;margin-left:calc(var(--hw)/-2);border-radius:20px 20px 0 0;background:#fff;overflow:hidden;box-shadow:0 0 0 1px rgba(15,23,51,.06),0 -2px 50px -10px rgba(0,30,100,.55)}
+  .hf-c.c{z-index:2}
+  .hf-c.l,.hf-c.r{top:38px;width:calc(var(--hw)*.88);margin-left:calc(var(--hw)*-.44)}
+  .hf-c.l{transform:translateX(calc(var(--hw)*-.98)) rotate(-3deg);transform-origin:100% 0}
+  .hf-c.r{transform:translateX(calc(var(--hw)*.98)) rotate(3deg);transform-origin:0 0}
+  .hf-h{display:flex;align-items:center;gap:12px;height:66px;margin:0;padding:0 20px;border-bottom:1px solid #EEF0F5}
+  .hf-k{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;box-shadow:0 0 0 1px #E6EAF2}.hf-k img{width:22px;height:22px;object-fit:contain}
+  .hf-h b{display:block;font:600 15.5px/20px "Inter",system-ui,sans-serif;letter-spacing:-.012em;color:#0A0A0B}
+  .hf-h small{display:flex;align-items:center;gap:6px;font:400 13px/18px "Inter",system-ui,sans-serif;color:#52525B}.hf-h small i{width:7px;height:7px;border-radius:99px;background:#16A34A}
+  .hf-p{position:absolute;left:22px;right:0;top:84px;bottom:0;overflow:hidden}
+  .hf-p img{display:block;max-width:none;height:auto;transform-origin:0 0}
+  .hf-p::after{content:"";position:absolute;top:0;bottom:0;right:0;width:16%;background:linear-gradient(90deg,rgba(255,255,255,0),#fff 82%)}
+  .cx .tb{display:flex;align-items:center;gap:clamp(36px,4vw,64px);box-sizing:border-box;max-width:1520px;margin:0 auto;padding:26px calc(20px + clamp(24px,4.6vw,72px)) 0}
+  .tb p{flex:none;margin:0;font:400 19px/26px "Inter",system-ui,sans-serif;letter-spacing:-.012em;color:#0A0A0B}
+  .tb ul{flex:1;display:flex;align-items:center;justify-content:space-between;gap:24px;list-style:none;margin:0;padding:0}
+  .tb li{display:flex;align-items:center;zoom:.86;white-space:nowrap}
+  .tb li img.wm{width:auto;max-width:170px;object-fit:contain}
+  .cx .hf-n{display:block;box-sizing:border-box;max-width:1520px;margin:12px auto 0;padding:0 calc(20px + clamp(24px,4.6vw,72px));text-align:right;font:400 12.5px/18px "Inter",system-ui,sans-serif;color:#8A8F9C}
+  html[data-theme="dark"] .tb p{color:#F5F5F7}html[data-theme="dark"] .tb li{filter:grayscale(1) brightness(0) invert(1);opacity:.85}
+}
+@media(min-width:1101px) and (max-width:1399px){.tb li:nth-child(n+7){display:none}}
 </style>
 </head>
 <body>
@@ -3637,7 +3684,9 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
       <p class="hm-note">Client emails. Names and details changed for privacy.</p>
     </div>
     <div class="cx-brand"><span class="cx-face" id="cxFace" aria-hidden="true"><img class="on" src="img/photos/face-1.webp" alt="" width="144" height="144" loading="lazy" decoding="async"><img data-src="img/photos/face-2.webp" alt="" width="144" height="144" decoding="async"><img data-src="img/photos/face-3.webp" alt="" width="144" height="144" decoding="async"><img data-src="img/photos/face-4.webp" alt="" width="144" height="144" decoding="async"></span><p class="cx-word" aria-hidden="true">TrulyPlaced</p></div>
-    <h1 class="cx-h1 hl-b"><span class="cx-l1"><span class="wm"><span class="wi">Get&nbsp;</span></span><span class="wm"><span class="wi">interviews.&nbsp;</span></span><span class="wm"><span class="wi">We&nbsp;</span></span><span class="wm"><span class="wi">apply&nbsp;</span></span><span class="wm"><span class="wi">for&nbsp;</span></span><span class="wm"><span class="wi">you,</span></span></span><span class="cx-l2" id="cxScr" aria-live="off"><span class="wm"><span class="wi">every&nbsp;</span></span><span class="wm"><span class="wi">business&nbsp;</span></span><span class="wm"><span class="wi">day.</span></span></span></h1>
+    <a class="hpl" href="#success"><span class="hpl-l"><img src="img/co/google.png" alt="" width="26" height="26" decoding="async"><img src="img/co/nvidia.png" alt="" width="26" height="26" decoding="async"><img src="img/co/stripe.png" alt="" width="26" height="26" decoding="async"></span><span class="hpl-t"><b>1,200+</b> users have interviewed</span><span class="hpl-m">See the emails<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <h1 class="cx-h1 hl-b"><span class="cx-hd"><span class="cx-hf">Get interviews,<span class="hfc" aria-hidden="true"><img src="img/photos/face-1.webp" alt="" width="144" height="144" decoding="async"></span></span><span class="cx-hr" id="cxHr">not auto-replies.</span></span><span class="cx-l1"><span class="wm"><span class="wi">Get&nbsp;</span></span><span class="wm"><span class="wi">interviews.&nbsp;</span></span><span class="wm"><span class="wi">We&nbsp;</span></span><span class="wm"><span class="wi">apply&nbsp;</span></span><span class="wm"><span class="wi">for&nbsp;</span></span><span class="wm"><span class="wi">you,</span></span></span><span class="cx-l2" id="cxScr" aria-live="off"><span class="wm"><span class="wi">every&nbsp;</span></span><span class="wm"><span class="wi">business&nbsp;</span></span><span class="wm"><span class="wi">day.</span></span></span></h1>
+    <p class="cx-sd">Real specialists tailor your resume and apply to fresh jobs for you, every business day.</p>
 <script>
 /* The headline is "Get interviews. We apply for you," for everyone (owner, 2026-12-11). It was variant B of the
    split-run test "headline-1" (4 to 11 Dec 2026); the test is over and nothing is counted any more. Its results stay
@@ -3658,6 +3707,7 @@ window.TP_HL='b';
       <p class="cx-ats-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>We apply on the platforms employers already use</span><span class="sr-only">, including Greenhouse, Workday, Ashby, Workable, Rippling, BambooHR, Breezy, Gem, JazzHR, Dover, Jobvite</span></p>
       <div class="cx-ats-s"><div class="cx-ats-m" aria-hidden="true"><div class="cx-ats-t"><span class="cx-ats-i"><img src="img/ats/greenhouse.png" alt="" width="20" height="20" loading="lazy">Greenhouse</span><span class="cx-ats-i"><img src="img/ats/workday.png" alt="" width="20" height="20" loading="lazy">Workday</span><span class="cx-ats-i"><img src="img/ats/ashby.png" alt="" width="20" height="20" loading="lazy">Ashby</span><span class="cx-ats-i"><img src="img/ats/workable.png" alt="" width="20" height="20" loading="lazy">Workable</span><span class="cx-ats-i"><img src="img/ats/rippling.png" alt="" width="20" height="20" loading="lazy">Rippling</span><span class="cx-ats-i"><img src="img/ats/bamboohr.png" alt="" width="20" height="20" loading="lazy">BambooHR</span><span class="cx-ats-i"><img src="img/ats/breezy.png" alt="" width="20" height="20" loading="lazy">Breezy</span><span class="cx-ats-i"><img src="img/ats/gem.png" alt="" width="20" height="20" loading="lazy">Gem</span><span class="cx-ats-i"><img src="img/ats/jazzhr.jpg" alt="" width="20" height="20" loading="lazy">JazzHR</span><span class="cx-ats-i"><img src="img/ats/dover.png" alt="" width="20" height="20" loading="lazy">Dover</span><span class="cx-ats-i"><img src="img/ats/jobvite.png" alt="" width="20" height="20" loading="lazy">Jobvite</span><span class="cx-ats-i"><img src="img/ats/greenhouse.png" alt="" width="20" height="20" loading="lazy">Greenhouse</span><span class="cx-ats-i"><img src="img/ats/workday.png" alt="" width="20" height="20" loading="lazy">Workday</span><span class="cx-ats-i"><img src="img/ats/ashby.png" alt="" width="20" height="20" loading="lazy">Ashby</span><span class="cx-ats-i"><img src="img/ats/workable.png" alt="" width="20" height="20" loading="lazy">Workable</span><span class="cx-ats-i"><img src="img/ats/rippling.png" alt="" width="20" height="20" loading="lazy">Rippling</span><span class="cx-ats-i"><img src="img/ats/bamboohr.png" alt="" width="20" height="20" loading="lazy">BambooHR</span><span class="cx-ats-i"><img src="img/ats/breezy.png" alt="" width="20" height="20" loading="lazy">Breezy</span><span class="cx-ats-i"><img src="img/ats/gem.png" alt="" width="20" height="20" loading="lazy">Gem</span><span class="cx-ats-i"><img src="img/ats/jazzhr.jpg" alt="" width="20" height="20" loading="lazy">JazzHR</span><span class="cx-ats-i"><img src="img/ats/dover.png" alt="" width="20" height="20" loading="lazy">Dover</span><span class="cx-ats-i"><img src="img/ats/jobvite.png" alt="" width="20" height="20" loading="lazy">Jobvite</span></div></div></div>
     </div>
+    <div class="hf"><div class="hf-c l"><p class="hf-h"><span class="hf-k"><img src="img/co/nvidia.png" alt="" width="26" height="26" decoding="async"></span><span><b>NVIDIA</b><small><i></i>Interview confirmed</small></span></p><div class="hf-p"><img src="img/interviews/mail-15.webp" alt="NVIDIA interview email" width="1100" height="811" style="width:138%" decoding="async"></div></div><div class="hf-c c"><p class="hf-h"><span class="hf-k"><img src="img/co/google.png" alt="" width="26" height="26" decoding="async"></span><span><b>Google</b><small><i></i>Interview invitation</small></span></p><div class="hf-p"><img src="img/interviews/mail-09.webp" alt="Google interview email" width="1100" height="811" style="width:164.18%;transform:translate(-4.55%,0)" decoding="async"></div></div><div class="hf-c r"><p class="hf-h"><span class="hf-k"><img src="img/co/stripe.png" alt="" width="26" height="26" decoding="async"></span><span><b>Stripe</b><small><i></i>Interview scheduled</small></span></p><div class="hf-p"><img src="img/interviews/mail-20.webp" alt="Stripe interview email" width="1100" height="811" style="width:174.6%;transform:translate(-.91%,-1.23%)" decoding="async"></div></div></div>
     <div class="xph"><div class="hph"><i class="hph-btns" aria-hidden="true"></i><div class="hph-scr" id="hphDemo"><img src="img/hero-phone.webp?v=3" width="393" height="852" alt="The TrulyPlaced app on a phone: Home, with your best matches each morning and one tap to apply" fetchpriority="high" decoding="async">
       <div class="dm" aria-hidden="true">
         <span class="dm-ap"><b>Apply</b><b class="dm-sent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sent</b></span>
@@ -3796,7 +3846,27 @@ window.TP_HL='b';
       </div>
     </div>
   </div>
+  <div class="tb"><p>Our users have interviewed at</p><ul><li><img class="wm" src="img/wm/stripe.svg" alt="Stripe" style="height:34px" loading="lazy"></li><li><img class="wm" src="img/wm/airbnb.svg" alt="Airbnb" style="height:30px" loading="lazy"></li><li><img class="wm" src="img/wm/databricks.svg" alt="Databricks" style="height:40px" loading="lazy"></li><li><span class="wmt" style="font-size:24px;font-weight:600"><img src="img/wm/figma-icon.svg" alt="" style="height:26px" loading="lazy">Figma</span></li><li><span class="wmt" style="font-size:21px;font-weight:500"><img src="img/wm/notion-icon.svg" alt="" style="height:28px" loading="lazy">Notion</span></li><li><img class="wm" src="img/wm/coinbase.svg" alt="Coinbase" style="height:23px" loading="lazy"></li><li><img class="wm" src="img/wm/plaid.svg" alt="Plaid" style="height:30px" loading="lazy"></li><li><span class="wmt" style="font-size:27px;font-weight:500;letter-spacing:-.04em">ramp<img class="keep" src="img/co/ramp.png" alt="" style="height:24px;margin-left:2px" loading="lazy"></span></li></ul></div>
+  <p class="hf-n">The emails above are real client emails. Names and details changed for privacy.</p>
 </section>
+<script>
+/* hero, computers: the second headline line changes every 4s with the same letter swap the old headline's ending used. */
+(function(){
+  var el=document.getElementById('cxHr');if(!el||!matchMedia('(min-width:1101px)').matches)return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var PH=['not auto-replies.','not silence.','not guesswork.'],POOL='abcdefghijklmnopqrstuvwxyz',idx=0,timer=0;
+  function swap(to){var from=el.textContent,n=Math.max(from.length,to.length),q=[],step=0;clearInterval(timer);
+    var rate=Math.min(.6,10/Math.max(1,to.length));
+    for(var i=0;i<n;i++){var end=3+Math.round(i*rate);if(i>=to.length)end=1+((Math.random()*2)|0);
+      q.push({from:from[i]||'',to:to[i]||'',start:Math.floor(Math.random()*end*.85),end:end,ch:''})}
+    function tick(){var out='',done=0;for(var i=0;i<q.length;i++){var c=q[i];
+      if(step>=c.end){done++;out+=c.to}else if(step>=c.start){if(!c.ch||Math.random()<.6)c.ch=POOL[(Math.random()*26)|0];out+=c.ch}else out+=c.from}
+      el.textContent=out;step++;if(done===q.length){clearInterval(timer);el.textContent=to}}
+    tick();timer=setInterval(tick,22)}
+  var vis=true;if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting},{threshold:0}).observe(el);
+  setInterval(function(){if(document.hidden||!vis)return;idx=(idx+1)%PH.length;swap(PH[idx])},4000);
+})();
+</script>
 
 
 
