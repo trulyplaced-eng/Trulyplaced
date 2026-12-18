@@ -3080,32 +3080,57 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
   .ap-ml strong{flex:1;min-width:0;font:500 15px/20px "Inter",system-ui,sans-serif;color:#0A0A0B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ap-ml em{flex:none;height:26px;padding:0 10px;border-radius:99px;display:grid;place-items:center;background:#EEF0F5;color:#5F6675;font:500 12px/1 "Inter",system-ui,sans-serif;font-style:normal}
   .ap-ml li.q strong{color:#8A8F9C}
-  /* the conversation panel (18 Dec): one ink panel; left the claim and three numbered notes, right the chat they refer to */
-  .tkx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:center;margin:112px 0 0;padding:64px 60px;border-radius:32px;background:#0B0D12;color:#fff}
-  .tkx h2{margin:0;font:500 38px/44px "Geist",system-ui,sans-serif;letter-spacing:-.038em;color:#fff;text-wrap:balance}
-  .tkx h2 span{display:block;color:#8FA6FF}
-  .tkx-p{margin:18px 0 0;font:400 18px/28px "Inter",system-ui,sans-serif;color:#A7ACBA}
-  .tkx-n{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:26px}
-  .tkx-n li{display:flex;gap:16px}
-  .tkx-n b,.tkx-t i{flex:none;width:26px;height:26px;border-radius:99px;display:grid;place-items:center;background:rgba(143,166,255,.16);color:#B4C3FF;font:600 13px/1 "Inter",system-ui,sans-serif;font-style:normal}
-  .tkx-n b{margin-top:1px}
-  .tkx-n h3{margin:0;font:500 20px/28px "Geist",system-ui,sans-serif;letter-spacing:-.02em;color:#fff}
-  .tkx-n p{margin:5px 0 0;font:400 15.5px/24px "Inter",system-ui,sans-serif;color:#A7ACBA}
-  .tkx-t{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
-  .tkx-t li{display:flex;flex-direction:column;max-width:86%}
-  .tkx-t li.th{align-self:flex-start;align-items:flex-start}
-  .tkx-t li.us{align-self:flex-end;align-items:flex-end}
-  .tkx-t small{display:inline-flex;align-items:center;gap:7px;margin:0 4px 8px;font:500 12.5px/1 "Inter",system-ui,sans-serif;color:#8A90A0}
-  .tkx-t li.us+li.th,.tkx-t li.th+li.us{margin-top:6px}
-  .tkx-t small svg{width:18px;height:18px;flex:none;border-radius:5px}
-  .tkx-t li.th small svg{box-sizing:border-box;padding:2px;border-radius:99px;background:#1E222B;color:#A7ACBA}
-  .tkx-t p{position:relative;margin:0;padding:13px 18px;border-radius:20px;font:400 16px/24px "Inter",system-ui,sans-serif}
-  .tkx-t li.th p{background:#1A1D25;color:#E9EBF0;border-bottom-left-radius:6px}
-  .tkx-t li.us p{background:#2450F0;color:#fff;border-bottom-right-radius:6px}
-  .tkx-t i{position:absolute;left:-38px;top:50%;margin-top:-13px}
-  .tkx-fn{margin:22px 0 0;text-align:right;font:400 12.5px/18px "Inter",system-ui,sans-serif;color:#6F7586}
-  html[data-theme="dark"] .tkx{background:#14161C;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
-  html[data-theme="dark"] .tkx-t li.th p{background:#22252E}
+  /* why a person, not a bot (18 Dec, v3): one tall card with a bot's run log, two side cards; red marks the problem, the blue line is our answer */
+  .bnt{margin:112px 0 0}
+  .bnt-hd{max-width:760px;margin:0 auto;text-align:center}
+  .bnt-hd h2{margin:0;font:500 40px/46px "Geist",system-ui,sans-serif;letter-spacing:-.036em;color:#0A0A0B;text-wrap:balance}
+  .bnt-hd p{margin:14px 0 0;font:400 18px/28px "Inter",system-ui,sans-serif;color:#52525B}
+  .bnt-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;gap:20px;margin:44px 0 0}
+  .bnt-c{display:flex;padding:32px;border-radius:28px;background:#F4F5F9}
+  .bnt-c.a{grid-row:1 / span 2;flex-direction:column}
+  .bnt-c.b,.bnt-c.c{align-items:stretch;gap:22px}
+  .bnt-tx{flex:1;min-width:0;display:flex;flex-direction:column}
+  .bnt-c h3{margin:0;font:500 25px/31px "Geist",system-ui,sans-serif;letter-spacing:-.03em;color:#0A0A0B;text-wrap:balance}
+  .bnt-c.a h3{font-size:30px;line-height:36px}
+  .bnt-c h3+p{margin:12px 0 0;font:400 16px/25px "Inter",system-ui,sans-serif;color:#52525B}
+  .bnt-us{display:flex;align-items:flex-start;gap:10px;margin:auto 0 0;padding:20px 0 0;font:400 15.5px/22px "Inter",system-ui,sans-serif;color:#0A0A0B}
+  .bnt-us svg{flex:none;width:22px;height:22px;box-sizing:border-box;padding:4px;border-radius:99px;background:#0938D5;color:#fff}
+  .bnt-us b{font-weight:600;color:#0938D5}
+  .bnt-log,.bnt-pic.p3{display:flex;flex-direction:column;border-radius:18px;background:#fff;box-shadow:0 0 0 1px #E4E7EF,0 18px 36px -24px rgba(15,23,51,.25);overflow:hidden}
+  .bnt-log{flex:1;margin:26px 0 0}.bnt-log .bnt-rw{flex:1;height:auto;min-height:50px}
+  .bnt-lh{display:flex;align-items:center;justify-content:space-between;height:46px;padding:0 18px;border-bottom:1px solid #EEF0F5}
+  .bnt-lh b{font:600 13.5px/1 "Inter",system-ui,sans-serif;color:#0A0A0B}
+  .bnt-lh small{font:500 12px/1 "Inter",system-ui,sans-serif;color:#8A8F9C}
+  .bnt-rw{display:flex;align-items:center;gap:12px;height:50px;padding:0 18px;border-bottom:1px solid #F1F3F7}
+  .bnt-rw:last-child{border-bottom:0}
+  .bnt-rw b{flex:none;width:112px;font:600 15px/1 "Inter",system-ui,sans-serif;color:#0A0A0B}
+  .bnt-rw small{flex:1;min-width:0;font:400 14px/1 "Inter",system-ui,sans-serif;color:#6B7180;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bnt-rw em,.bnt-td em,.bnt-pic.p2 em{flex:none;height:25px;padding:0 10px;border-radius:99px;display:grid;place-items:center;background:rgba(229,72,77,.1);color:#C0322F;font:600 12px/1 "Inter",system-ui,sans-serif;font-style:normal}
+  .bnt-rw.s b,.bnt-rw.s small{color:#8A8F9C}
+  .bnt-rw.s em{background:#EEF0F5;color:#5F6675}
+  .bnt-pic{flex:none;width:228px}
+  .bnt-pic.p2{box-sizing:border-box;padding:22px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px #E4E7EF,0 18px 36px -24px rgba(15,23,51,.25)}
+  .bnt-pic.p2 svg{width:88px;height:96px}
+  .bnt-pic .s1,.bnt-pic .s2,.bnt-pic .s3{fill:#fff;stroke:#D5DAE4;stroke-width:1.5}
+  .bnt-pic .ln{stroke:#C9CEDA;stroke-width:3.5;stroke-linecap:round}
+  .bnt-pic.p2>b{white-space:nowrap;font:500 30px/1 "Geist",system-ui,sans-serif;letter-spacing:-.03em;color:#0A0A0B}
+  .bnt-pic.p3{align-self:center}
+  .bnt-pic.p3 .bnt-lh{height:42px;padding:0 14px}
+  .bnt-td{display:flex;align-items:center;gap:8px;height:46px;padding:0 14px;border-bottom:1px solid #F1F3F7}
+  .bnt-td:last-child{border-bottom:0}
+  .bnt-td svg{flex:none;width:18px;height:18px;color:#B5BAC6}
+  .bnt-td b{flex:1;min-width:0;font:500 13.5px/1 "Inter",system-ui,sans-serif;color:#0A0A0B;white-space:nowrap}
+  .bnt-td em{height:22px;padding:0 8px;font-size:11.5px}
+  .bnt-fn{margin:14px 0 0;text-align:center;font:400 12.5px/18px "Inter",system-ui,sans-serif;color:#8A8F9C}
+  html[data-theme="dark"] .bnt-hd h2,html[data-theme="dark"] .bnt-c h3,html[data-theme="dark"] .bnt-us,html[data-theme="dark"] .bnt-lh b,html[data-theme="dark"] .bnt-rw b,html[data-theme="dark"] .bnt-td b,html[data-theme="dark"] .bnt-pic.p2>b{color:#F5F5F7}
+  html[data-theme="dark"] .bnt-hd p,html[data-theme="dark"] .bnt-c h3+p,html[data-theme="dark"] .bnt-rw small{color:#A1A1AA}
+  html[data-theme="dark"] .bnt-c{background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+  html[data-theme="dark"] .bnt-log,html[data-theme="dark"] .bnt-pic.p2,html[data-theme="dark"] .bnt-pic.p3{background:#1B1C20;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+  html[data-theme="dark"] .bnt-lh,html[data-theme="dark"] .bnt-rw,html[data-theme="dark"] .bnt-td{border-color:rgba(255,255,255,.08)}
+  html[data-theme="dark"] .bnt-rw em,html[data-theme="dark"] .bnt-td em,html[data-theme="dark"] .bnt-pic.p2 em{background:rgba(255,107,107,.16);color:#FF8A8A}
+  html[data-theme="dark"] .bnt-rw.s b,html[data-theme="dark"] .bnt-rw.s small{color:#8A8F9C}html[data-theme="dark"] .bnt-rw.s em{background:rgba(255,255,255,.1);color:#C4C7D0}
+  html[data-theme="dark"] .bnt-us b{color:#8FA6FF}html[data-theme="dark"] .bnt-us svg{background:#2F5BFF}
+  html[data-theme="dark"] .bnt-pic .s1,html[data-theme="dark"] .bnt-pic .s2,html[data-theme="dark"] .bnt-pic .s3{fill:#23252B;stroke:rgba(255,255,255,.16)}html[data-theme="dark"] .bnt-pic .ln{stroke:rgba(255,255,255,.22)}
   /* the three cards: a centred heading, then per card a Fix pill, title, paragraph, one framed picture, a closing line */
   .ap-hd2{margin:96px auto 0;max-width:640px;text-align:center}
   .ap-hd2 h2{margin:0;font:500 40px/46px "Geist",system-ui,sans-serif;letter-spacing:-.036em;color:#0A0A0B}
@@ -3172,9 +3197,9 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
   html[data-theme="dark"] .ap-alt,html[data-theme="dark"] .ap-g li>b,html[data-theme="dark"] .ap-g li>svg,html[data-theme="dark"] .ap-nums p:last-child b{color:#8FA6FF}
   html[data-theme="dark"] .ap-nums p,html[data-theme="dark"] .ap-row{background:rgba(255,255,255,.06)}
 }
-@media(min-width:901px) and (max-width:1100px){.tkx{gap:40px;padding:48px 40px}.tkx h2{font-size:31px;line-height:37px}}
+@media(min-width:901px) and (max-width:1100px){.bnt-c{padding:26px}.bnt-c.b,.bnt-c.c{flex-direction:column}.bnt-pic{width:100%;max-width:300px}.bnt-pic.p2{flex-direction:row;height:112px;padding:0;gap:14px}.bnt-pic.p2 svg{width:60px;height:66px}.bnt-pic.p2>b{font-size:24px}.bnt-pic.p3{align-self:flex-start}.bnt-rw b{width:96px}}
 @media(min-width:641px) and (max-width:900px){
-  .tkx{grid-template-columns:minmax(0,1fr);gap:44px;margin-top:72px;padding:44px 32px}.tkx h2{font-size:34px;line-height:40px}
+  .bnt{margin-top:72px}.bnt-hd h2{font-size:32px;line-height:38px}.bnt-g{grid-template-columns:minmax(0,1fr);margin-top:36px;gap:14px}.bnt-c.a{grid-row:auto}
   .ap{padding:80px 24px 0}
   .ap-top{grid-template-columns:minmax(0,1fr);gap:36px}
   .ap-h{font-size:36px;line-height:42px}
@@ -3928,27 +3953,28 @@ window.TP_HL='b';
         </div>
       </div>
     </div>
-    <div class="tkx" aria-labelledby="tkxTitle">
-      <div class="tkx-l">
-        <h2 id="tkxTitle">A bot would send 150 more. <span>We ask why.</span></h2>
-        <p class="tkx-p">Most people who write to us are in the same place. This is how the conversation usually goes.</p>
-        <ol class="tkx-n">
-          <li><b>1</b><div><h3>We ask before we suggest</h3><p>A bot’s answer to 150 quiet applications is 150 more. Ours is to find out why they went quiet.</p></div></li>
-          <li><b>2</b><div><h3>A person reads your resume</h3><p>On a free 30-minute call with someone from our team. You leave with three fixes, whether or not you ever pay us.</p></div></li>
-          <li><b>3</b><div><h3>We say what we can’t do</h3><p>No job guarantee. No sponsorship promise. And we’re not recruiters: companies don’t pay us, so we work for you.</p></div></li>
-        </ol>
+    <div class="bnt" aria-labelledby="bntTitle">
+      <div class="bnt-hd"><h2 id="bntTitle">Why a person sends your applications, not a bot</h2><p>Auto-apply bots promise volume. Here is what they leave out.</p></div>
+      <div class="bnt-g">
+        <article class="bnt-c a">
+          <h3>They skip the employers you want most</h3>
+          <p>Apple, Amazon, Google and many other large employers take applications on their own career sites, behind a sign-in. Most bots pass them by and never tell you.</p>
+          <div class="bnt-log" aria-hidden="true">
+            <span class="bnt-lh"><b>A bot’s run, last night</b><small>Example</small></span>
+            <span class="bnt-rw s"><b>Startup job</b><small>Quick-apply form</small><em>Sent</em></span><span class="bnt-rw"><b>Apple</b><small>Own career site · sign-in</small><em>Skipped</em></span><span class="bnt-rw"><b>Amazon</b><small>Own career site · account</small><em>Skipped</em></span><span class="bnt-rw"><b>Google</b><small>Own career site · sign-in</small><em>Skipped</em></span><span class="bnt-rw"><b>NVIDIA</b><small>Workday · new account</small><em>Skipped</em></span><span class="bnt-rw"><b>Capital One</b><small>Workday · new account</small><em>Skipped</em></span>
+          </div>
+          <p class="bnt-us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2 8.8-8.9"/></svg><span><b>With us:</b> your specialist applies there by hand.</span></p>
+        </article>
+        <article class="bnt-c b">
+          <div class="bnt-tx"><h3>One resume, sent a thousand times</h3><p>Each job screens for its own words. A resume that isn’t reworded scores low against the posting.</p><p class="bnt-us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2 8.8-8.9"/></svg><span><b>With us:</b> reworded for every job.</span></p></div>
+          <div class="bnt-pic p2" aria-hidden="true"><svg viewBox="0 0 96 104" fill="none"><rect class="s3" x="26" y="3" width="62" height="78" rx="9"/><rect class="s2" x="17" y="12" width="62" height="78" rx="9"/><rect class="s1" x="8" y="21" width="62" height="78" rx="9"/><path class="ln" d="M20 39h22M20 52h38M20 63h38M20 74h26"/></svg><b>× 1,000</b><em>Low match</em></div>
+        </article>
+        <article class="bnt-c c">
+          <div class="bnt-tx"><h3>You end up working for the bot</h3><p>You check the queue, fix the forms that broke and answer what it couldn’t.</p><p class="bnt-us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2 8.8-8.9"/></svg><span><b>With us:</b> one person to message, every application in your tracker.</span></p></div>
+          <div class="bnt-pic p3" aria-hidden="true"><span class="bnt-lh"><b>Your to-do list</b></span><span class="bnt-td"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="15" rx="4"/></svg><b>Review the queue</b><em>You</em></span><span class="bnt-td"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="15" rx="4"/></svg><b>Fix broken forms</b><em>You</em></span><span class="bnt-td"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="15" rx="4"/></svg><b>Answer questions</b><em>You</em></span></div>
+        </article>
       </div>
-      <div class="tkx-r">
-        <ul class="tkx-t">
-          <li class="th"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 19.5c.8-3.6 3.6-5.2 7-5.2s6.2 1.6 7 5.2"/></svg>Job seeker</small><p>About 150 applications since August. 2 replies.</p></li>
-          <li class="us"><small><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="116" fill="#fff"/><path d="M256 410C168 314 138 278 138 206c0-64 53-112 118-112s118 48 118 112c0 72-30 108-118 204z" fill="#0938D5"/><path d="M205 200l37 36 76-88" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg>TrulyPlaced team</small><p><i>1</i>That’s common, and it’s usually the targeting or how the resume reads, not you. Which roles are you going for?</p></li>
-          <li class="th"><p>Data analyst roles. Same resume for all of them.</p></li>
-          <li class="us"><p><i>2</i>That’s likely the gap. Let’s look at it together on a free 30-minute call. You’ll leave with three things to change.</p></li>
-          <li class="th"><p>Can you guarantee interviews?</p></li>
-          <li class="us"><p><i>3</i>No, and nobody truthfully can. We can tailor each application, send it while the job is new, and show you every one.</p></li>
-        </ul>
-        <p class="tkx-fn">A typical conversation, put together from many real ones. Details changed.</p>
-      </div>
+      <p class="bnt-fn">The bot run, match label and to-do list are examples.</p>
     </div>
     <div class="ap-hd2"><h2>What we do about it</h2><p>Three reasons applications go unanswered, and the fix for each.</p></div>
     <ul class="ap-g">
