@@ -3750,6 +3750,16 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
    It stays still on hover (only the arrow nudges). Phones show the call as a text link, so the logo sits in a white circle there. */
 .cx-cta .cx-btn.p svg.meet{width:22px;height:18px;flex:none;transform:none!important}
 @media(max-width:640px){.cx-cta .cx-btn.p svg.meet{box-sizing:content-box;width:16px;height:16px;padding:5px;margin-right:2px;border-radius:99px;background:#fff;box-shadow:0 2px 8px rgba(10,30,70,.18)}}
+/* computers: the whole hero fits one screen (owner, 2026-12-19, "just like scale.jobs"). The blue card is the window's
+   height less the header and a small gap, so its rounded bottom edge always shows; the headline and gaps ease down on
+   short windows, and the email cards fill what is left (the card clips them). Capped so tall screens keep a short peek. */
+@media(min-width:1101px){
+  .cx .cx-in{height:clamp(560px,calc(100vh - 100px),860px);height:clamp(560px,calc(100svh - 100px),860px);padding-top:clamp(28px,5.2vh,56px)}
+  .cx .cx-in .cx-h1{margin-top:clamp(16px,3vh,28px)!important;font-size:clamp(56px,min(6vw,11.5vh),96px)}
+  .cx .cx-in .cx-sd{margin-top:clamp(12px,2.4vh,22px)}
+  .cx .cx-in .cx-cta{margin-top:clamp(18px,3.4vh,30px)!important}
+  .cx .cx-in .hf{height:460px;margin-top:clamp(24px,4.4vh,44px)}
+}
 </style>
 </head>
 <body>
