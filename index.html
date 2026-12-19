@@ -3991,6 +3991,9 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
 html[data-theme="dark"] .nyc .nyc-rf h2{color:#F5F5F7}
 html[data-theme="dark"] .nyc .nyc-rf h2 span{color:#8FA6FF}
 html[data-theme="dark"] .nyc .nyc-rf .nyc-why{color:#C4C4CC}
+/* honest line above the 70% (19 Dec): smaller and quieter than the statement it sits over */
+.nyc .nyc-rf .nyc-hon{margin:0 auto 20px;font:400 18px/28px "Inter",system-ui,sans-serif;letter-spacing:-.01em;color:#71717A}
+html[data-theme="dark"] .nyc .nyc-rf .nyc-hon{color:#A1A1AA}
 @media(min-width:641px) and (max-width:1100px){.nyc .nyc-rf h2{font-size:58px}.nyc .nyc-rf .nyc-why{font-size:20px;line-height:31px}}
 @media(max-width:640px){.nyc .nyc-rf h2{font-size:40px;line-height:1.08}.nyc .nyc-rf .nyc-why{margin-top:16px;font-size:17px;line-height:26px}}
 </style>
@@ -4497,6 +4500,7 @@ var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.
 <section class="nyc" aria-labelledby="nycTitle">
   <div class="nyc-in">
     <div class="nyc-rf">
+      <p class="nyc-hon">Nobody can honestly guarantee you a job offer, and we won’t.</p>
       <h2 id="nycTitle"><span>70%</span> of our customers receive a refund.</h2>
       <p class="nyc-why">Because they land their dream job before their credits run out. And we celebrate by refunding the credits they didn’t use.</p>
       <p class="nyc-fn"><a href="refunds.html">How refunds work</a></p>
