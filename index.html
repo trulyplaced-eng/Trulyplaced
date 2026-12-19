@@ -3745,6 +3745,12 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
 @media(min-width:641px) and (hover:hover){.emq-hint{display:block;margin:0;text-align:center;font:400 13px/20px "Inter",ui-sans-serif,system-ui,sans-serif;color:#8A90A2}html[data-theme="dark"] .emq-hint{color:#8A8F9E}}
 @media(min-width:641px) and (prefers-reduced-motion:reduce){.emq{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.emq-track{animation:none}.emq-c[aria-hidden]{display:none}.emq-hint{display:none}}
 </style>
+<style>
+/* hero strategy-call button: Google Meet logo before the words, since the call runs on Google Meet (owner, 2026-12-19).
+   It stays still on hover (only the arrow nudges). Phones show the call as a text link, so the logo sits in a white circle there. */
+.cx-cta .cx-btn.p svg.meet{width:22px;height:18px;flex:none;transform:none!important}
+@media(max-width:640px){.cx-cta .cx-btn.p svg.meet{box-sizing:content-box;width:16px;height:16px;padding:5px;margin-right:2px;border-radius:99px;background:#fff;box-shadow:0 2px 8px rgba(10,30,70,.18)}}
+</style>
 </head>
 <body>
 <!-- ================= NAV ================= -->
@@ -3775,7 +3781,7 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
     <a class="mn-row" href="#faq"><span>FAQ</span><svg class="mn-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
     <p class="mn-lab">Talk to us</p>
     <div class="mn-duo">
-      <a class="mn-tile" href="https://calendly.com/hello-trulyplaced/career-hunt-2026" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span><b>Free call</b><i>Book 30 minutes</i></span></a>
+      <a class="mn-tile" href="https://calendly.com/hello-trulyplaced/resume-review-30-min" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span><b>Free call</b><i>Book 30 minutes</i></span></a>
       <a class="mn-tile mn-wa" href="https://wa.me/918142442139?text=Hi%20TrulyPlaced%2C%20I%27d%20like%20to%20know%20more" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.15-1.35A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.06.8.82-2.98-.2-.31a8.2 8.2 0 1 1 6.92 3.81zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.12.16 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.6.19 1.14.16 1.57.1.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.29z"/></svg><span><b>WhatsApp</b><i>Chat with us</i></span></a>
     </div>
     <div class="mobnav-theme" role="group" aria-label="Colour theme"><span>Appearance</span><button type="button" data-set-theme="light" aria-pressed="true">Light</button><button type="button" data-set-theme="dark" aria-pressed="false">Dark</button></div>
@@ -3829,7 +3835,7 @@ window.TP_HL='b';
     <p class="cx-sub">Applying everywhere and hearing nothing back? Upload your resume and see the jobs that fit you.</p>
     <div class="cx-cta">
       <a class="cx-btn s cta-shine" href="https://app.trulyplaced.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg><span class="lb-d">Start free in the app</span><span class="lb-m">Start free in the app<svg class="lb-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-      <a class="cx-btn p cta-lift" href="https://calendly.com/hello-trulyplaced/career-hunt-2026" target="_blank" rel="noopener">Book my free strategy call<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="cx-btn p cta-lift" href="https://calendly.com/hello-trulyplaced/resume-review-30-min" target="_blank" rel="noopener"><svg class="meet" viewBox="0 0 87.5 72" aria-hidden="true"><path fill="#00832d" d="M49.5 36l8.53 9.75 11.47 7.33 2-17.02-2-16.64-11.69 6.44z"/><path fill="#0066da" d="M0 51.5V66c0 3.315 2.685 6 6 6h14.5l3-10.96-3-9.54-9.95-3z"/><path fill="#e94235" d="M20.5 0L0 20.5l10.55 3 9.95-3 2.95-9.41z"/><path fill="#2684fc" d="M20.5 20.5H0v31h20.5z"/><path fill="#00ac47" d="M82.6 8.68L69.5 19.42v33.66l13.16 10.79c1.97 1.54 4.85.135 4.85-2.37V11c0-2.535-2.945-3.925-4.91-2.32zM49.5 36v15.5h-29V72h43c3.315 0 6-2.685 6-6V53.08z"/><path fill="#ffba00" d="M63.5 0h-43v20.5h29V36l20-16.57V6c0-3.315-2.685-6-6-6z"/></svg>Book my free strategy call<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <span class="cx-fine">Free to start · App from $19.99/month · Team from $399 · Free 30-minute call</span>
       <span class="cx-free">App from $19.99/month · Team from $399</span>
       <a class="cx-ai" href="/connector.html"><span class="cx-ai-i" aria-hidden="true"><i><svg class="claude"><use href="#i-claude"/></svg></i><i><svg><use href="#i-openai"/></svg></i><i><svg><use href="#i-codex"/></svg></i></span><span class="cx-ai-t">Now in Claude, ChatGPT and Codex</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -4010,7 +4016,7 @@ window.TP_HL='b';
       <div class="ap-l">
         <h2 class="ap-h" id="apTitle">Applying a lot and hearing nothing?</h2>
         <p class="ap-p">Many people who message us have sent 100 to 300 applications. What comes back is automated.</p>
-        <p class="ap-a"><a class="ap-btn" href="https://calendly.com/hello-trulyplaced/career-hunt-2026" target="_blank" rel="noopener">Book my free strategy call</a><a class="ap-alt" href="https://app.trulyplaced.com">or try the app free</a></p>
+        <p class="ap-a"><a class="ap-btn" href="https://calendly.com/hello-trulyplaced/resume-review-30-min" target="_blank" rel="noopener">Book my free strategy call</a><a class="ap-alt" href="https://app.trulyplaced.com">or try the app free</a></p>
       </div>
       <div class="ap-stage">
         <p class="ap-sum"><span><b>250</b>applications sent</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span><b>0</b>interviews</span></p>
@@ -4422,7 +4428,7 @@ var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.
         <p class="ft3-about">Job applications, done for you by a real specialist. Every resume tailored to the role, every application tracked in your portal, every business day.</p>
         <div class="ft3-cta">
           <a class="cx-btn p emx-btn cta-shine ft3-btn" href="https://app.trulyplaced.com"><span class="lb-d">Join free</span><span class="lb-m">Try it free</span></a>
-          <a class="ft3-ghost" href="https://calendly.com/hello-trulyplaced/career-hunt-2026" target="_blank" rel="noopener">or book a free strategy call</a>
+          <a class="ft3-ghost" href="https://calendly.com/hello-trulyplaced/resume-review-30-min" target="_blank" rel="noopener">or book a free strategy call</a>
         </div>
         <!-- illustration only (2026-12-11): stock photos of people at work. Never caption them as clients or team. -->
         <div class="ft3-ph" aria-hidden="true"><img src="img/photos/work-1.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img src="img/photos/work-2.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img src="img/photos/work-3.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></div>
@@ -4440,7 +4446,7 @@ var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.
           <a href="https://app.trulyplaced.com">Open the app</a>
           <a href="https://app.trulyplaced.com/jobs">Browse open jobs</a>
           <a href="/connector.html">Use in Claude</a>
-          <a href="https://calendly.com/hello-trulyplaced/career-hunt-2026" target="_blank" rel="noopener">Strategy call<svg class="ft3-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a href="https://calendly.com/hello-trulyplaced/resume-review-30-min" target="_blank" rel="noopener">Strategy call<svg class="ft3-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
           <a href="./login.html">Client login</a>
         </nav>
         <nav class="ft3-col" aria-label="Compare">
@@ -4756,7 +4762,7 @@ var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.
     {g:'Pages', t:'Open jobs', k:'jobs roles openings browse', h:'https://app.trulyplaced.com/jobs', i:'page'},
     {g:'Pages', t:'Autopilot app', k:'app autopilot apply yourself', h:'https://app.trulyplaced.com', i:'app'},
     {g:'Pages', t:'Sign in to your portal', k:'login sign in portal tracker account', h:'./login.html', i:'user'},
-    {g:'Talk to us', t:'Book a free strategy call', k:'call book calendly meeting demo', h:'https://calendly.com/hello-trulyplaced/career-hunt-2026', i:'cal', x:1, s:'30 min'},
+    {g:'Talk to us', t:'Book a free strategy call', k:'call book calendly meeting demo', h:'https://calendly.com/hello-trulyplaced/resume-review-30-min', i:'cal', x:1, s:'30 min'},
     {g:'Talk to us', t:'Chat on WhatsApp', k:'whatsapp chat message contact', h:'https://wa.me/918142442139?text=Hi%20TrulyPlaced%2C%20I%27d%20like%20to%20know%20more', i:'chat', x:1}
   ];
   var shown = [], sel = 0, last = null;
