@@ -3761,6 +3761,10 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
   .cx .cx-in .cx-cta{margin-top:clamp(16px,2.8vh,30px)!important}
   .cx .cx-in .hf{height:460px;margin-top:clamp(20px,3.6vh,44px)}
   .cx .tb{padding-top:24px}
+  /* the strip's label is a caption, not body text: the headline face at a smaller size in grey, so the logos lead
+     (it was Inter 400 19px near-black, the same size as the wordmarks; owner: "this font style is off") */
+  .cx .tb p{font:500 17px/24px "Geist",system-ui,sans-serif;letter-spacing:-.01em;color:#52525B}
+  html[data-theme="dark"] .cx .tb p{color:#A1A1AA}
   .cx .hf-n{display:none}
   /* laptops: the email screenshots get more room (smaller headline and gaps) and are drawn at 82%, so each shows its
      subject, sender and first lines instead of half a subject line (owner, 2026-12-19) */
