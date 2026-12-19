@@ -55,7 +55,7 @@
   "@type": "FAQPage",
   "mainEntity": [
     {"@type": "Question", "name": "Does TrulyPlaced apply without asking me?", "acceptedAnswer": {"@type": "Answer", "text": "Only within what you approve. You first sign off on your rebuilt resume and the roles, locations, salary and companies you want; after that, your specialist applies on your behalf every business day. Every application shows up in your tracker with the exact resume and cover letter that was sent."}},
-    {"@type": "Question", "name": "Where do the jobs come from?", "acceptedAnswer": {"@type": "Answer", "text": "Straight from employers' own hiring pages on platforms like Greenhouse, Lever, Ashby and Workable, so we usually apply within 1–4 days of a role being posted. Each posting is checked for scams, seniority and sponsorship before anything is sent."}},
+    {"@type": "Question", "name": "Where do the jobs come from?", "acceptedAnswer": {"@type": "Answer", "text": "Straight from employers' own hiring pages on platforms like Greenhouse, Lever, Ashby and Workable, so we apply the same day a role is posted. Each posting is checked for scams, seniority and sponsorship before anything is sent."}},
     {"@type": "Question", "name": "Will my resume still sound like me?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Your specialist rewrites the wording to match each job, never the facts: your roles, dates, numbers and skills stay exactly as you gave them. You review and approve the rebuilt resume before a single application goes out."}},
     {"@type": "Question", "name": "What happens after I apply?", "acceptedAnswer": {"@type": "Answer", "text": "Every application lands in your tracker with its status. Employer replies and interview invites arrive in your TrulyPlaced inbox and you get an alert. Your specialist watches where the callbacks come from and adjusts the next batch."}}
   ]
@@ -3051,6 +3051,34 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
   html[data-theme="dark"] .hx-pane{background:linear-gradient(180deg,#2A2C33 0%,#202228 100%)}
 }
 @media(max-width:380px){.hx-job{gap:10px;padding:13px 12px}.hx-job img{width:38px;height:38px}.hx-job b{font-size:14.5px}.hx-job em{padding:0 8px;font-size:13px}}
+/* numbers you can check (19 Dec): three big-number cards above the real interview emails; computers and tablets only. No motion. */
+.nyc{display:none}
+@media(min-width:641px){
+  .nyc{display:block;background:#fff;padding:104px 32px 0}
+  .nyc-in{max-width:1120px;margin:0 auto}
+  .nyc-hd{max-width:760px;margin:0 auto;text-align:center}
+  .nyc-hd h2{margin:0;font:500 40px/46px "Geist",system-ui,sans-serif;letter-spacing:-.036em;color:#0A0A0B}
+  .nyc-hd p{margin:14px 0 0;font:400 18px/28px "Inter",system-ui,sans-serif;color:#52525B;text-wrap:balance}
+  .nyc-g{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:44px 0 0;padding:0}
+  .nyc-g li{display:flex;flex-direction:column;align-items:center;padding:44px 30px 40px;border-radius:28px;background:linear-gradient(180deg,#F3F4F7 0%,#F8F9FB 100%);text-align:center}
+  .nyc-n{display:flex;align-items:baseline;gap:10px;margin:0;font:500 84px/80px "Geist",system-ui,sans-serif;letter-spacing:-.05em;color:#0A0A0B;white-space:nowrap}
+  .nyc-n.w{font-size:62px;letter-spacing:-.045em}
+  .nyc-g li.a{background:linear-gradient(180deg,#E6EDFF 0%,#F2F5FF 100%)}
+  .nyc-g li.a .nyc-n{color:#0938D5}
+  .nyc-g h3{margin:20px 0 0;max-width:280px;font:500 22px/28px "Geist",system-ui,sans-serif;letter-spacing:-.025em;color:#0A0A0B;text-wrap:balance}
+  .nyc-d{margin:12px 0 0;max-width:290px;font:400 15.5px/24px "Inter",system-ui,sans-serif;color:#6B7180;text-wrap:balance}
+  .nyc-fn{margin:18px 0 0;text-align:center;font:400 14px/20px "Inter",system-ui,sans-serif;color:#8A8F9C}
+  .nyc-fn a{color:#0938D5;text-decoration:underline;text-decoration-color:rgba(9,56,213,.35);text-underline-offset:3px}
+  .nyc-fn a:hover{text-decoration-color:#0938D5}
+  html[data-theme="dark"] .nyc{background:var(--bg)}
+  html[data-theme="dark"] .nyc-hd h2,html[data-theme="dark"] .nyc-n,html[data-theme="dark"] .nyc-g h3{color:#F5F5F7}
+  html[data-theme="dark"] .nyc-hd p,html[data-theme="dark"] .nyc-d{color:#A1A1AA}
+  html[data-theme="dark"] .nyc-g li{background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+  html[data-theme="dark"] .nyc-g li.a{background:rgba(111,140,255,.13);box-shadow:inset 0 0 0 1px rgba(111,140,255,.3)}
+  html[data-theme="dark"] .nyc-g li.a .nyc-n,html[data-theme="dark"] .nyc-fn a{color:#8FA6FF}
+}
+@media(min-width:641px) and (max-width:1100px){.nyc-g{gap:14px}.nyc-g li{padding:34px 20px 32px}.nyc-n{font-size:64px;line-height:62px}.nyc-n.w{font-size:47px}.nyc-g h3{font-size:20px;line-height:26px}.nyc-d{font-size:14.5px;line-height:22px}}
+@media(min-width:641px) and (max-width:900px){.nyc{padding:80px 24px 0}.nyc-hd h2{font-size:32px;line-height:38px}.nyc-g{margin-top:36px;gap:10px}.nyc-g li{padding:28px 14px 26px}.nyc-n{font-size:50px;line-height:50px}.nyc-n.w{font-size:37px}.nyc-g h3{font-size:18px;line-height:24px}}
 /* Applying a lot, hearing nothing (4 Dec): computers and tablets only; phones carry the same message in the .pn card. No motion. */
 .ap{display:none}
 @media(min-width:641px){
@@ -4144,6 +4172,18 @@ var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.
   </div>
 </section>
 
+<section class="nyc" aria-labelledby="nycTitle">
+  <div class="nyc-in">
+    <div class="nyc-hd"><h2 id="nycTitle">Numbers you can check</h2><p>No averages and no estimates. Every number here is on this page or in your portal.</p></div>
+    <ul class="nyc-g">
+      <li class="a"><p class="nyc-n">24</p><h3>Real interview emails from our clients</h3><p class="nyc-d">From NVIDIA, Google, Stripe, Capital One and more. Some of them are just below.</p></li>
+      <li><p class="nyc-n">5–30</p><h3>Tailored applications every business day</h3><p class="nyc-d">Each with a resume written for that role, and every one visible in your portal.</p></li>
+      <li><p class="nyc-n w">Same day</p><h3>How new the job is when we apply</h3><p class="nyc-d">We apply the day a job is posted, not after it has been open for weeks.</p></li>
+    </ul>
+    <p class="nyc-fn">Check them: <a href="#success">the emails are below</a>, and the rest is in <a href="done-for-you.html">our plans</a>.</p>
+  </div>
+</section>
+
 <!-- ================= TESTIMONIALS =================
      NOTE: the conversations below are SAMPLES written for layout.
      Do not publish this section until every chat is a real member's, used with permission. -->
@@ -4186,7 +4226,7 @@ var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.
       <div class="spx-m" id="spxM"></div>
       <ol class="spx-steps" aria-label="Stages of the sprint">
         <li><button type="button" class="spx-step on" data-i="0" aria-pressed="true"><span class="spx-k">Step 1</span><b>Your resume gets rebuilt.</b><span class="spx-p"><span>A career specialist rewrites it as a one-page document that reads well to a human and parses cleanly for the software that screens it first.</span></span><i class="spx-bar"></i></button></li>
-        <li><button type="button" class="spx-step" data-i="1" aria-pressed="false"><span class="spx-k">Step 2</span><b>The right roles appear.</b><span class="spx-p"><span>Openings posted in the last few days, filtered to your salary, location and visa needs. Your resume is tailored to each one before it goes out.</span></span><i class="spx-bar"></i></button></li>
+        <li><button type="button" class="spx-step" data-i="1" aria-pressed="false"><span class="spx-k">Step 2</span><b>The right roles appear.</b><span class="spx-p"><span>Openings posted that same day, filtered to your salary, location and visa needs. Your resume is tailored to each one before it goes out.</span></span><i class="spx-bar"></i></button></li>
         <li><button type="button" class="spx-step" data-i="2" aria-pressed="false"><span class="spx-k">Step 3</span><b>Every field completed. Then the confirmation arrives.</b><span class="spx-p"><span>5 to 30 applications a business day, sent while you sleep. Every one appears in your portal with its status, so you can see the work as it happens.</span></span><i class="spx-bar"></i></button></li>
         <li><button type="button" class="spx-step" data-i="3" aria-pressed="false"><span class="spx-k">Step 4</span><b>Callbacks tell us what works.</b><span class="spx-p"><span>Where the callbacks come from tells us what is working. We rewrite, re-target, and go again at the next set of companies.</span></span><i class="spx-bar"></i></button></li>
       </ol>
@@ -4209,13 +4249,13 @@ var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.
           </article>
 
           <article class="sp-card" data-i="1">
-            <div class="sp-copy"><span class="sp-k">Step 2 · We find the roles and apply</span><h3>The right roles <b>appear.</b></h3><p>Openings posted in the last few days, filtered to your salary, location and visa needs. Your resume is tailored to each one before it goes out.</p></div>
+            <div class="sp-copy"><span class="sp-k">Step 2 · We find the roles and apply</span><h3>The right roles <b>appear.</b></h3><p>Openings posted that same day, filtered to your salary, location and visa needs. Your resume is tailored to each one before it goes out.</p></div>
             <div class="sp-demo sd-jobs">
               <div class="sd-top"><span class="sd-live"><i></i>Scanning live</span><small>Greenhouse · Lever · Ashby · Workable</small></div>
               <div class="sd-job" style="--d:0"><span class="ap-logo sm" data-domain="pega.com">Pg</span><span class="sd-jt"><small>Pegasystems · <em>Top match</em></small><b>Senior Data Analyst</b><span class="sd-facts"><i>Cambridge, MA</i><i>$115k–$140k</i><i>Hybrid</i><i>3–6 yrs</i></span></span><span class="ap-fit" style="--s:92"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><circle class="v" cx="20" cy="20" r="17"/></svg><b>92</b></span><span class="sd-apply">Apply</span></div>
               <div class="sd-job" style="--d:1"><span class="ap-logo sm" data-domain="workiva.com">Wk</span><span class="sd-jt"><small>Workiva</small><b>Analytics Engineer</b><span class="sd-facts"><i>Remote</i><i>$120k–$150k</i><i>Remote</i><i>4–8 yrs</i></span></span><span class="ap-fit" style="--s:88"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><circle class="v" cx="20" cy="20" r="17"/></svg><b>88</b></span><span class="sd-apply">Apply</span></div>
               <div class="sd-job" style="--d:2"><span class="ap-logo sm" data-domain="klaviyo.com">Kl</span><span class="sd-jt"><small>Klaviyo</small><b>BI Analyst</b><span class="sd-facts"><i>Boston, MA</i><i>$95k–$120k</i><i>On-site</i><i>2–5 yrs</i></span></span><span class="ap-fit" style="--s:81"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><circle class="v" cx="20" cy="20" r="17"/></svg><b>81</b></span><span class="sd-apply">Apply</span></div>
-              <div class="sd-foot" style="--d:3">Posted in the last 1–4 days · checked for sponsorship and seniority</div>
+              <div class="sd-foot" style="--d:3">Posted today · checked for sponsorship and seniority</div>
             </div>
           </article>
 
@@ -4312,7 +4352,7 @@ var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.
       </details>
       <details class="faq-item">
         <summary class="faq-q">Where do the jobs come from?<span class="ic">+</span></summary>
-        <div class="faq-a">Straight from employers' own hiring pages on platforms like Greenhouse, Lever, Ashby and Workable, so we usually apply within 1–4 days of a role being posted. Each posting is checked for scams, seniority and sponsorship before anything is sent.</div>
+        <div class="faq-a">Straight from employers' own hiring pages on platforms like Greenhouse, Lever, Ashby and Workable, so we apply the same day a role is posted. Each posting is checked for scams, seniority and sponsorship before anything is sent.</div>
       </details>
       <details class="faq-item">
         <summary class="faq-q">Will my resume still sound like me?<span class="ic">+</span></summary>
