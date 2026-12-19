@@ -2208,6 +2208,11 @@ html[data-theme="dark"] .spx .sp-demo{background:rgba(15,20,38,.86)!important;bo
 .faq-item.faq-dk{display:none}@media(min-width:641px){.faq-item.faq-dk{display:block}}
 /* one message (19 Dec): .tp-d = computers + tablets, .tp-m = phones (today’s wording kept) */
 @media(max-width:640px){.tp-d{display:none!important}}@media(min-width:641px){.tp-m{display:none!important}}
+/* founder card: "Read my full story" sits on the signature row, so the card does not grow (19 Dec) */
+.ppl-f figcaption{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.ppl-rd{display:inline-flex;align-items:center;gap:6px;margin-bottom:8px;font:500 15px/20px "Inter",system-ui,sans-serif;color:#0938D5;text-decoration:none;white-space:nowrap}
+.ppl-rd svg{width:15px;height:15px;transition:transform .2s ease}.ppl-rd:hover svg{transform:translateX(3px)}
+html[data-theme="dark"] .ppl-rd{color:#8FA6FF}
 @media(max-width:640px){
   .lb-d{display:none}.lb-m{display:inline}
   main#top{display:flex;flex-direction:column}
@@ -4534,14 +4539,14 @@ var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.
   </div>
 </section>
 
-<section class="ppl" aria-labelledby="pplTitle">
+<section class="ppl" id="team-people" aria-labelledby="pplTitle">
   <div class="ppl-in">
     <div class="ppl-hd"><h2 id="pplTitle">The people behind your applications</h2><p>A person on our team prepares every application, and you know who it is.</p></div>
     <div class="ppl-g">
       <figure class="ppl-f">
         <div class="ppl-who"><img src="img/team/founder.webp" alt="Rakesh Kottha" width="64" height="64" loading="lazy" decoding="async"><span><b>Rakesh Kottha</b><small>Founder, TrulyPlaced</small></span></div>
         <blockquote><p>I’ve watched so many international students take a loan to study abroad, then reach graduation with a visa to worry about and an old resume. Most consultancies just start sending that resume out.</p><p>So my team handles the applications and the strategy. When an assessment or interview is coming, we tell you ahead of time, along with the skills that job asks for, so you can focus on cracking it.</p></blockquote>
-        <figcaption><img class="ppl-sig" src="img/team/signature.png" alt="Signed, Rakesh Kottha" width="208" height="56" loading="lazy" decoding="async"><img class="ppl-sig d" src="img/team/signature-dark.png" alt="" width="208" height="56" loading="lazy" decoding="async"></figcaption>
+        <figcaption><img class="ppl-sig" src="img/team/signature.png" alt="Signed, Rakesh Kottha" width="208" height="56" loading="lazy" decoding="async"><img class="ppl-sig d" src="img/team/signature-dark.png" alt="" width="208" height="56" loading="lazy" decoding="async"><a class="ppl-rd" href="/our-story.html">Read my full story<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></figcaption>
       </figure>
       <div class="ppl-t">
         <div class="ppl-th"><b>Your team</b><span>Based in Telangana, India</span></div>
