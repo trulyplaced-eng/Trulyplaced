@@ -3199,15 +3199,15 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
   .ppl-in-l svg{width:13px;height:13px;color:#0A66C2}
   .ppl-in-l:hover{box-shadow:0 0 0 1px rgba(10,102,194,.45);color:#0A66C2}
   /* six people: two columns; the sub-line is the role, or a LinkedIn link */
-  .ppl-t ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}
-  .ppl-t li{padding:12px 0;gap:12px}
-  .ppl-t li img,.ppl-t .ppl-ini{width:46px;height:46px}
+  .ppl-t ul{display:grid;grid-template-columns:minmax(0,1fr)}
+  .ppl-t li{padding:5px 0;gap:12px}
+  .ppl-t li img,.ppl-t .ppl-ini{width:40px;height:40px}
   .ppl-t li b{font-size:15.5px}
   .ppl-t li small{display:flex;align-items:center;gap:8px;font-size:13.5px}
   .ppl-t li small .ppl-in-l{height:auto;padding:0;border-radius:0;background:none;box-shadow:none;gap:5px;font:500 13.5px/18px "Inter",system-ui,sans-serif;color:#0A66C2}
   .ppl-t li small .ppl-in-l:hover{text-decoration:underline;text-underline-offset:3px}
-  .ppl-more{display:flex;align-items:center;gap:12px;margin:0;padding:12px 0 6px;border-top:1px solid rgba(10,10,11,.07);font:400 14px/20px "Inter",system-ui,sans-serif;color:#6B7180}
-  .ppl-more i{flex:none;display:grid;place-items:center;width:46px;height:30px;border-radius:99px;background:#ECEDF1;color:#6B7180;font:500 18px/1 "Inter",system-ui,sans-serif;font-style:normal}
+  .ppl-more{display:flex;align-items:center;gap:12px;margin:0;padding:10px 0 4px;border-top:1px solid rgba(10,10,11,.07);font:400 14px/20px "Inter",system-ui,sans-serif;color:#6B7180}
+  .ppl-more i{flex:none;display:grid;place-items:center;width:40px;height:28px;border-radius:99px;background:#ECEDF1;color:#6B7180;font:500 18px/1 "Inter",system-ui,sans-serif;font-style:normal}
   .ppl-fn{margin:18px 0 0;text-align:center;font:400 14px/20px "Inter",system-ui,sans-serif;color:#8A8F9C}
   .ppl-fn a{color:#0938D5;text-decoration:underline;text-decoration-color:rgba(9,56,213,.35);text-underline-offset:3px}
   html[data-theme="dark"] .ppl{background:var(--bg)}
@@ -3229,7 +3229,7 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
   html[data-theme="dark"] .ppl-more i{background:rgba(255,255,255,.08);color:#A1A1AA}
 }
 @media(min-width:1101px){main#top .ppl{padding-top:var(--sg,120px)}}
-@media(min-width:641px) and (max-width:1100px){.ppl-hd h2{font-size:36px;line-height:42px}.ppl-f{padding:26px 26px 20px}.ppl-f blockquote p{font-size:15.5px;line-height:25px}.ppl-t{padding:22px 22px 10px}.ppl-t li{padding:9px 0}.ppl-t li img,.ppl-ini{width:42px;height:42px}}
+@media(min-width:641px) and (max-width:1100px){.ppl-hd h2{font-size:36px;line-height:42px}.ppl-f{padding:26px 26px 20px}.ppl-f blockquote p{font-size:15.5px;line-height:25px}.ppl-t{padding:22px 22px 10px}.ppl-t li{padding:4px 0}.ppl-t li img,.ppl-ini{width:42px;height:42px}}
 @media(min-width:641px) and (max-width:900px){.ppl{padding:80px 24px 0}.ppl-hd h2{font-size:32px;line-height:38px}.ppl-g{grid-template-columns:minmax(0,1fr)}}
 /* Applying a lot, hearing nothing (4 Dec): computers and tablets only; phones carry the same message in the .pn card. No motion. */
 .ap{display:none}
