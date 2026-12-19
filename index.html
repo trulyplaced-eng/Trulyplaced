@@ -3979,6 +3979,19 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
   .ft3 .ft-in{max-width:1184px}
 }
 </style>
+<style>
+/* "70% receive a refund" (owner, 2026-12-19): the three number cards replaced by one statement in big type */
+.nyc .nyc-rf{max-width:1120px;margin:0 auto;text-align:center}
+.nyc .nyc-rf h2{margin:0;font:600 76px/1.04 "Geist",system-ui,sans-serif;letter-spacing:-.045em;color:#0A0A0B;text-wrap:balance}
+.nyc .nyc-rf h2 span{color:#0938D5}
+.nyc .nyc-rf .nyc-why{max-width:780px;margin:26px auto 0;font:400 22px/34px "Inter",system-ui,sans-serif;color:#3F3F46;text-wrap:balance}
+.nyc .nyc-rf .nyc-fn{margin-top:22px}
+html[data-theme="dark"] .nyc .nyc-rf h2{color:#F5F5F7}
+html[data-theme="dark"] .nyc .nyc-rf h2 span{color:#8FA6FF}
+html[data-theme="dark"] .nyc .nyc-rf .nyc-why{color:#C4C4CC}
+@media(min-width:641px) and (max-width:1100px){.nyc .nyc-rf h2{font-size:58px}.nyc .nyc-rf .nyc-why{font-size:20px;line-height:31px}}
+@media(max-width:640px){.nyc .nyc-rf h2{font-size:40px;line-height:1.08}.nyc .nyc-rf .nyc-why{margin-top:16px;font-size:17px;line-height:26px}}
+</style>
 </head>
 <body>
 <!-- ================= NAV ================= -->
@@ -4481,13 +4494,11 @@ var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.
 
 <section class="nyc" aria-labelledby="nycTitle">
   <div class="nyc-in">
-    <div class="nyc-hd"><h2 id="nycTitle">Numbers you can check</h2><p>No averages and no estimates. Every number here is on this page or in your portal.</p></div>
-    <ul class="nyc-g">
-      <li class="a"><p class="nyc-n">24</p><h3>Real interview emails from our clients</h3><p class="nyc-d">From NVIDIA, Google, Stripe, Capital One and more. Some of them are just above.</p></li>
-      <li><p class="nyc-n">5–30</p><h3>Tailored applications every business day</h3><p class="nyc-d">Each with a resume written for that role, and every one visible in your portal.</p></li>
-      <li><p class="nyc-n w">Same day</p><h3>How new the job is when we apply</h3><p class="nyc-d">We apply the day a job is posted, not after it has been open for weeks.</p></li>
-    </ul>
-    <p class="nyc-fn">Check them: <a href="#success">the emails are above</a>, and the rest is in <a href="done-for-you.html">our plans</a>.</p>
+    <div class="nyc-rf">
+      <h2 id="nycTitle"><span>70%</span> of our customers receive a refund.</h2>
+      <p class="nyc-why">Because they land their dream job before their credits run out. And we celebrate by refunding the credits they didn’t use.</p>
+      <p class="nyc-fn"><a href="refunds.html">How refunds work</a></p>
+    </div>
   </div>
 </section>
 
