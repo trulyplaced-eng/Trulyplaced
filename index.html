@@ -54,10 +54,15 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    {"@type": "Question", "name": "Can I hire someone to apply to jobs for me?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On a team plan, a real career specialist rewrites your resume and applies to 5 to 30 matched roles for you every business day, with a resume and cover letter written for each job. You approve your resume and the roles you want before anything is sent."}},
     {"@type": "Question", "name": "Does TrulyPlaced apply without asking me?", "acceptedAnswer": {"@type": "Answer", "text": "Only within what you approve. You first sign off on your rebuilt resume and the roles, locations, salary and companies you want; after that, your specialist applies on your behalf every business day. Every application shows up in your tracker with the exact resume and cover letter that was sent."}},
+    {"@type": "Question", "name": "Isn’t this just mass applying?", "acceptedAnswer": {"@type": "Answer", "text": "No. A person reads each job before it’s chosen for you, your resume is tailored to that role, and a person checks every answer before it’s sent. We send 5 to 30 each business day, and each one is prepared as if it were the only one."}},
+    {"@type": "Question", "name": "Is a real person applying for me, or a bot?", "acceptedAnswer": {"@type": "Answer", "text": "On a team plan, a real person. Your specialist reads every job, tailors your resume to it and checks every answer before it goes out. Our team is listed at the bottom of this page, and every application shows up in your tracker with the exact resume and cover letter that was sent."}},
     {"@type": "Question", "name": "Where do the jobs come from?", "acceptedAnswer": {"@type": "Answer", "text": "Straight from employers' own hiring pages on platforms like Greenhouse, Lever, Ashby and Workable, so we apply the same day a role is posted. Each posting is checked for scams, seniority and sponsorship before anything is sent."}},
     {"@type": "Question", "name": "Will my resume still sound like me?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Your specialist rewrites the wording to match each job, never the facts: your roles, dates, numbers and skills stay exactly as you gave them. You review and approve the rebuilt resume before a single application goes out."}},
-    {"@type": "Question", "name": "What happens after I apply?", "acceptedAnswer": {"@type": "Answer", "text": "Every application lands in your tracker with its status. Employer replies and interview invites arrive in your TrulyPlaced inbox and you get an alert. Your specialist watches where the callbacks come from and adjusts the next batch."}}
+    {"@type": "Question", "name": "What happens after I apply?", "acceptedAnswer": {"@type": "Answer", "text": "Every application lands in your tracker with its status. Employer replies and interview invites arrive in your TrulyPlaced inbox and you get an alert. Your specialist watches where the callbacks come from and adjusts the next batch."}},
+    {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Team plans start at $399, paid once, with no subscription. The app starts at $19.99 a month. The first call is free and takes 30 minutes, so you can ask anything before you pay."}},
+    {"@type": "Question", "name": "What if I don’t get interviews?", "acceptedAnswer": {"@type": "Answer", "text": "Nobody can honestly promise interviews, and we won’t. Your specialist watches where the callbacks come from and adjusts the next batch. There’s no subscription, and if you stop early, the applications we haven’t sent are refunded."}}
   ]
 }
 </script>
@@ -2199,6 +2204,8 @@ html[data-theme="dark"] .spx .sp-demo{background:rgba(15,20,38,.86)!important;bo
    The team section and the sprint demo stay on computers. ===== */
 .lb-m,.cx-sub,.cx-free,.pn,.st,.mcta,.ft3-more,.ft3-m{display:none}
 .faq-item:has(.faq-skip),.ta-left{display:none!important}
+/* FAQ doubts answered up front (19 Dec): computers + tablets only */
+.faq-item.faq-dk{display:none}@media(min-width:641px){.faq-item.faq-dk{display:block}}
 @media(max-width:640px){
   .lb-d{display:none}.lb-m{display:inline}
   main#top{display:flex;flex-direction:column}
@@ -4689,9 +4696,21 @@ var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.
       <div class="fqh-cta"><a class="fqh-btn p cta-shine" href="https://app.trulyplaced.com">Try it free</a><a href="https://wa.me/918142442139?text=Hi%20TrulyPlaced%2C%20I%27d%20like%20to%20know%20more" target="_blank" rel="noopener" class="fqh-btn s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Chat with us</a></div>
     </div>
     <div class="faq-list">
+      <details class="faq-item faq-dk">
+        <summary class="faq-q">Can I hire someone to apply to jobs for me?<span class="ic">+</span></summary>
+        <div class="faq-a">Yes. On a team plan, a real career specialist rewrites your resume and applies to 5 to 30 matched roles for you every business day, with a resume and cover letter written for each job. You approve your resume and the roles you want before anything is sent.</div>
+      </details>
       <details class="faq-item">
         <summary class="faq-q">Does TrulyPlaced apply without asking me?<span class="ic">+</span></summary>
         <div class="faq-a">Only within what you approve. You first sign off on your rebuilt resume and the roles, locations, salary and companies you want; after that, your specialist applies on your behalf every business day. Every application shows up in your tracker with the exact resume and cover letter that was sent.</div>
+      </details>
+      <details class="faq-item faq-dk">
+        <summary class="faq-q">Isn’t this just mass applying?<span class="ic">+</span></summary>
+        <div class="faq-a">No. A person reads each job before it’s chosen for you, your resume is tailored to that role, and a person checks every answer before it’s sent. We send 5 to 30 each business day, and each one is prepared as if it were the only one.</div>
+      </details>
+      <details class="faq-item faq-dk">
+        <summary class="faq-q">Is a real person applying for me, or a bot?<span class="ic">+</span></summary>
+        <div class="faq-a">On a team plan, a real person. Your specialist reads every job, tailors your resume to it and checks every answer before it goes out. Our team is listed at the bottom of this page, and every application shows up in your tracker with the exact resume and cover letter that was sent.</div>
       </details>
       <details class="faq-item">
         <summary class="faq-q">Where do the jobs come from?<span class="ic">+</span></summary>
@@ -4704,6 +4723,14 @@ var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.
       <details class="faq-item">
         <summary class="faq-q">What happens after I apply?<span class="ic">+</span></summary>
         <div class="faq-a">Every application lands in your tracker with its status. Employer replies and interview invites arrive in your TrulyPlaced inbox and you get an alert. Your specialist watches where the callbacks come from and adjusts the next batch.</div>
+      </details>
+      <details class="faq-item faq-dk">
+        <summary class="faq-q">How much does it cost?<span class="ic">+</span></summary>
+        <div class="faq-a">Team plans start at $399, paid once, with no subscription. The app starts at $19.99 a month. The first call is free and takes 30 minutes, so you can ask anything before you pay.</div>
+      </details>
+      <details class="faq-item faq-dk">
+        <summary class="faq-q">What if I don’t get interviews?<span class="ic">+</span></summary>
+        <div class="faq-a">Nobody can honestly promise interviews, and we won’t. Your specialist watches where the callbacks come from and adjusts the next batch. There’s no subscription, and if you stop early, the applications we haven’t sent are refunded. <a href="./refunds.html">How refunds work</a></div>
       </details>
       <details class="faq-item">
         <summary class="faq-q faq-skip">Can I cancel any time?<span class="ic">+</span></summary>
