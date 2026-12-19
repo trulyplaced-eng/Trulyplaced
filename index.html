@@ -3642,7 +3642,8 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
   .cx .cx-btn.p{order:-1;border:0!important;background:#fff!important;color:#0A0A0B!important;box-shadow:0 16px 34px -16px rgba(0,30,100,.7)}
   .cx .cx-btn.s{border:1.5px solid rgba(255,255,255,.6)!important;background:rgba(255,255,255,.12)!important;color:#fff!important;text-shadow:none}
   .cx .cx-btn.s::after{display:none!important;animation:none!important} /* no white sweep across white text (owner, 2026-12-18) */
-  .cx .cx-btn.s{transition:background-color .2s ease,border-color .2s ease,box-shadow .2s ease}
+  .cx .cx-btn.s{transition:background-color .2s ease,border-color .2s ease,box-shadow .2s ease,transform .18s cubic-bezier(.2,.7,.2,1)}
+  .cx .cx-btn.s:active{transform:scale(.985);background:rgba(9,56,213,.48)!important;box-shadow:0 8px 20px -14px rgba(0,30,100,.7);transition-duration:.08s}
   .cx .cx-btn.s:hover{border-color:#fff!important;background:rgba(9,56,213,.38)!important;box-shadow:0 14px 30px -16px rgba(0,30,100,.75)}
   html[data-theme="dark"] .cx .cx-btn.s:hover{background:rgba(47,91,255,.32)!important}
   .cx .cx-fine{flex-basis:100%;margin:6px 0 0!important;text-align:center;font:400 14px/20px "Inter",system-ui,sans-serif;color:rgba(255,255,255,.9);text-shadow:none}
@@ -5044,7 +5045,7 @@ var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.
    ripples read as liquid swirls and the button is plain at rest. Runs only while ripples are alive. */
 (function(){
   if(window.matchMedia&&(matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(hover: hover) and (pointer: fine)').matches))return;
-  var sel='#tpBar .cb-login, #tpBar .cb-app, .cx-btn.p:not(.cx-cta .cx-btn), .cx-cta .cx-btn.s';
+  var sel='#tpBar .cb-login, #tpBar .cb-app, .cx-btn.p:not(.cx-cta .cx-btn)';   // not the hero's glass button: its see-through background read as solid white, so each press flashed white swirls (owner, 2026-12-19)
   function hash(x,y){var n=Math.sin(x*127.1+y*311.7)*43758.5453;return n-Math.floor(n)}
   function vnoise(x,y){var xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
     var a=hash(xi,yi),b=hash(xi+1,yi),c=hash(xi,yi+1),d=hash(xi+1,yi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
