@@ -3719,8 +3719,8 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
   html[data-theme="dark"] .tb p{color:#F5F5F7}html[data-theme="dark"] .tb li{filter:grayscale(1) brightness(0) invert(1);opacity:.85}html[data-theme="dark"] .tb li:has(.ti){filter:none;opacity:.95}
 }
 @media(prefers-reduced-motion:reduce){.tb ul{animation:none}.tb ul+ul{display:none}}
-/* sections off on computers (19 Dec, owner): "How Autopilot works", "One prompt. Your whole job search." and "Ada has joined your search." Phones keep all three. Links that pointed at them are hidden at the same widths. */
-@media(min-width:641px){section.hw,section.aiq,section.tm,#mobnav .mn-row[href="#how"],a[href="#team-live"]{display:none}}
+/* sections off on computers (19 Dec, owner): "How Autopilot works", "One prompt. Your whole job search.", "Ada has joined your search." and "What a full sprint looks like". Phones keep the first two; the last two were already off on phones, so their links are removed from the page. */
+@media(min-width:641px){section.hw,section.aiq,section.tm,section.spx-sec,#mobnav .mn-row[href="#how"]{display:none}}
 </style>
 </head>
 <body>
@@ -4387,9 +4387,7 @@ var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.
       <div class="ft3-cols">
         <nav class="ft3-col" aria-label="Service">
           <h4>Service</h4>
-          <a href="#process">How a sprint works</a>
           <a href="/done-for-you.html">Plans &amp; prices</a>
-          <a href="#team-live">Your specialist</a>
           <a href="#success">Interview emails</a>
           <a href="#faq">FAQ</a>
         </nav>
@@ -4706,7 +4704,6 @@ var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.
     app:'<rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/>', user:'<circle cx="12" cy="8" r="3.6"/><path d="M5 20c1-3.5 3.8-5.4 7-5.4s6 1.9 7 5.4"/>'
   };
   var ITEMS = [
-    {g:'On this page', t:'What a full sprint looks like', k:'process timeline weeks steps resume apply', h:'#process', i:'sec'},
     {g:'On this page', t:'Interview emails from clients', k:'success results testimonials reviews interviews', h:'#success', i:'sec'},
     {g:'On this page', t:'Questions and answers', k:'faq help questions refund', h:'#faq', i:'sec'},
     {g:'Pages', t:'Use TrulyPlaced in Claude, ChatGPT or Codex', k:'claude chatgpt codex ai assistant agent connector mcp chat prompt', h:'/connector.html', i:'page'},
