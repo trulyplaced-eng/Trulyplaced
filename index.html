@@ -3760,6 +3760,34 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
   .cx .cx-in .cx-cta{margin-top:clamp(18px,3.4vh,30px)!important}
   .cx .cx-in .hf{height:460px;margin-top:clamp(24px,4.4vh,44px)}
 }
+/* computers: one type and spacing scale for the whole homepage (owner, 2026-12-19). Before this the section headings
+   were 44, 40, 32 and 40px in three weights, the content had four different widths and the gaps between sections ran
+   from 88 to 192px.
+   Headings: Geist 600, 44/50. Leads under a heading: Inter 18/28. Card titles: Geist 600. Body: 16.
+   Content: 1120px wide in every section and in the footer. Sections: one gap, 120px (a little less on short screens). */
+@media(min-width:1101px){
+  .ap .ap-h,.qly .qly-hd h2,.emx .emx-h,.nyc .nyc-hd h2,.fqh .fqh-h{font:600 44px/50px "Geist",system-ui,sans-serif!important;letter-spacing:-.035em!important}
+  .emx .emx-p,.fqh .fqh-p{font:400 18px/28px "Inter",system-ui,sans-serif!important;color:#52525B!important}
+  .emx .emx-p{max-width:760px!important;margin-top:14px!important;text-wrap:balance}
+  .fqh .fqh-p{margin-top:14px}
+  html[data-theme="dark"] .emx .emx-p,html[data-theme="dark"] .fqh .fqh-p{color:#A1A1AA!important}
+  .nyc .nyc-g h3,.qly .qly-end b{font-weight:600}
+  .nyc .nyc-n,.nyc .nyc-n.w{font:600 60px/64px "Geist",system-ui,sans-serif;letter-spacing:-.045em}
+  .ap .ap-sum b,.qly .qly-t b{font-weight:600}
+  .nyc .nyc-d{font-size:16px}
+  .fqh .faq-a{font-size:16px}
+  .fqh .fqh-pill{height:auto;padding:0;border:0;border-radius:0;background:none;font:500 15px/1 "Inter",system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#8A8F9C}
+  .fqh .fqh-h{margin-top:16px}
+  .emx .emx-cta{max-width:1120px;box-sizing:border-box}
+  .fqh .fqh-in{max-width:1184px}
+  main#top{--sg:clamp(96px,13vh,120px)}
+  .ap{padding-top:var(--sg)}
+  .qly{margin-top:var(--sg)}
+  .emx{padding-top:var(--sg)!important}
+  .nyc{padding-top:var(--sg)}
+  .fqh{padding:var(--sg) 0 calc(var(--sg) - 72px)!important}
+  .ft3 .ft-in{max-width:1184px}
+}
 </style>
 </head>
 <body>
