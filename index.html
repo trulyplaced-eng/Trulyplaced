@@ -3719,6 +3719,8 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
   html[data-theme="dark"] .tb p{color:#F5F5F7}html[data-theme="dark"] .tb li{filter:grayscale(1) brightness(0) invert(1);opacity:.85}html[data-theme="dark"] .tb li:has(.ti){filter:none;opacity:.95}
 }
 @media(prefers-reduced-motion:reduce){.tb ul{animation:none}.tb ul+ul{display:none}}
+/* two sections off on computers (19 Dec, owner): "How Autopilot works" and "One prompt. Your whole job search." Phones keep both. */
+@media(min-width:641px){section.hw,section.aiq,#mobnav .mn-row[href="#how"]{display:none}}
 </style>
 </head>
 <body>
