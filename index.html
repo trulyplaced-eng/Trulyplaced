@@ -3721,6 +3721,29 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
 @media(prefers-reduced-motion:reduce){.tb ul{animation:none}.tb ul+ul{display:none}}
 /* sections off on computers (19 Dec, owner): "How Autopilot works", "One prompt. Your whole job search.", "Ada has joined your search." and "What a full sprint looks like". Phones keep the first two; the last two were already off on phones, so their links are removed from the page. */
 @media(min-width:641px){section.hw,section.aiq,section.tm,section.spx-sec,#mobnav .mn-row[href="#how"]{display:none}}
+/* interview emails as a moving row of real screenshots, on computers and tablets (19 Dec, owner). It pauses on hover. Phones keep their own layout. */
+.emq,.emq-hint{display:none}
+@media(min-width:641px){
+  .emx{padding-top:88px!important}
+  .emx .emx-wide{display:none!important}
+  .emq{display:block;margin-top:36px;padding:8px 0 22px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+  .emq-track{display:flex;width:max-content;margin:0;padding:0;list-style:none;animation:emq 84s linear infinite;will-change:transform}
+  .emq:hover .emq-track{animation-play-state:paused}
+  @keyframes emq{to{transform:translateX(-50%)}}
+  .emq-c{flex:none;display:flex;flex-direction:column;width:440px;height:400px;margin-right:20px;border-radius:18px;background:#fff;overflow:hidden;box-shadow:0 0 0 1px rgba(10,10,11,.08),0 18px 30px -24px rgba(18,26,51,.42)}
+  .emq-hd{flex:none;display:flex;align-items:center;gap:12px;height:62px;padding:0 18px;border-bottom:1px solid rgba(10,10,11,.07);background:#FAFAFA}
+  .emq-shot{position:relative;flex:1;min-height:0;overflow:hidden;background:#fff}
+  .emq-shot img{display:block;width:720px;max-width:none;height:auto;margin:14px 0 0 16px}
+  .emq-shot::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(rgba(255,255,255,0),#fff);pointer-events:none}
+  .emx .emx-cta{margin-top:14px}
+  html[data-theme="dark"] .emq-c{background:#141416;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 18px 30px -24px rgba(0,0,0,.8)}
+  html[data-theme="dark"] .emq-hd{background:#141416;border-color:rgba(255,255,255,.08)}
+  html[data-theme="dark"] .emq-shot{filter:brightness(.93)}
+}
+@media(min-width:641px) and (max-width:1110px){.emx .emx-cta{margin-left:24px;margin-right:24px}}
+@media(min-width:641px) and (max-height:800px){.emx{padding-top:64px!important}.emq{margin-top:28px}.emq-c{height:330px}}
+@media(min-width:641px) and (hover:hover){.emq-hint{display:block;margin:0;text-align:center;font:400 13px/20px "Inter",ui-sans-serif,system-ui,sans-serif;color:#8A90A2}html[data-theme="dark"] .emq-hint{color:#8A8F9E}}
+@media(min-width:641px) and (prefers-reduced-motion:reduce){.emq{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.emq-track{animation:none}.emq-c[aria-hidden]{display:none}.emq-hint{display:none}}
 </style>
 </head>
 <body>
@@ -4025,6 +4048,51 @@ window.TP_HL='b';
     </div>
   </div>
 </section>
+<section class="emx" id="success" aria-labelledby="emxTitle">
+  <div class="emx-in">
+    <h2 class="emx-h" id="emxTitle">Real interview emails.<br class="m-br"> Real inboxes.</h2>
+    <p class="emx-p">What lands in our clients’ inboxes once their applications start going out: phone screens, assessments, final rounds.</p>
+    <p class="emx-verified"><svg class="emx-tick" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1D9BF0" d="M12 1.6l2.25 1.65 2.77-.35 1.08 2.58 2.58 1.08-.35 2.77L22 11.58l-1.67 2.25.35 2.77-2.58 1.08-1.08 2.58-2.77-.35L12 21.56l-2.25-1.65-2.77.35-1.08-2.58-2.58-1.08.35-2.77L2 11.58l1.67-2.25-.35-2.77 2.58-1.08 1.08-2.58 2.77.35z"/><path d="M8.1 11.9l2.6 2.6 5.2-5.3" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Verified</b> · straight from our clients’ inboxes</span></p>
+  </div>
+  <div class="emq" id="emq" role="region" aria-label="Interview emails our clients received">
+    <ul class="emq-track">
+      <li class="emq-c"><div class="emq-hd"><span class="ib-lg"><img src="img/co/google.png" alt="" width="28" height="28" loading="lazy"></span><span class="ib-tx"><b>Google</b><span>Next step: <mark>Interview</mark> for Google</span></span></div><div class="emq-shot"><img src="img/interviews/mail-09.webp" alt="Google interview email" width="1100" height="811" loading="lazy" decoding="async"></div></li>
+      <li class="emq-c"><div class="emq-hd"><span class="ib-lg"><img src="img/co/nvidia.png" alt="" width="28" height="28" loading="lazy"></span><span class="ib-tx"><b>NVIDIA</b><span>Your confirmed <mark>interview</mark> with NVIDIA</span></span></div><div class="emq-shot"><img src="img/interviews/mail-15.webp" alt="NVIDIA interview email" width="1100" height="811" loading="lazy" decoding="async"></div></li>
+      <li class="emq-c"><div class="emq-hd"><span class="ib-lg"><img src="img/co/stripe.png" alt="" width="28" height="28" loading="lazy"></span><span class="ib-tx"><b>Stripe</b><span>Zoom <mark>interview</mark> with Stripe · Full Stack Engineer</span></span></div><div class="emq-shot"><img src="img/interviews/mail-20.webp" alt="Stripe interview email" width="1100" height="811" loading="lazy" decoding="async"></div></li>
+      <li class="emq-c"><div class="emq-hd"><span class="ib-lg"><img src="img/co/capitalone.png" alt="" width="28" height="28" loading="lazy"></span><span class="ib-tx"><b>Capital One</b><span>Capital One <mark>interview</mark>: date confirmation</span></span></div><div class="emq-shot"><img src="img/interviews/mail-02.webp" alt="Capital One interview email" width="1100" height="811" loading="lazy" decoding="async"></div></li>
+      <li class="emq-c"><div class="emq-hd"><span class="ib-lg"><img src="img/co/betterment.png" alt="" width="28" height="28" loading="lazy"></span><span class="ib-tx"><b>Betterment</b><span><mark>Interview</mark> reminder: Manager, B2B Marketing</span></span></div><div class="emq-shot"><img src="img/interviews/mail-12.webp" alt="Betterment interview email" width="1100" height="811" loading="lazy" decoding="async"></div></li>
+      <li class="emq-c"><div class="emq-hd"><span class="ib-lg t" style="background:#E1001A">T</span><span class="ib-tx"><b>Thermo Fisher</b><span><mark>Interview</mark> confirmation · Global Marketing Specialist</span></span></div><div class="emq-shot"><img src="img/interviews/mail-18.webp" alt="Thermo Fisher interview email" width="1100" height="811" loading="lazy" decoding="async"></div></li>
+      <li class="emq-c"><div class="emq-hd"><span class="ib-lg"><img src="img/co/bessemer.png" alt="" width="28" height="28" loading="lazy"></span><span class="ib-tx"><b>Bessemer Trust</b><span><mark>Interview</mark> confirmed · Digital QA Engineer</span></span></div><div class="emq-shot"><img src="img/interviews/mail-04.webp" alt="Bessemer Trust interview email" width="1100" height="811" loading="lazy" decoding="async"></div></li>
+      <li class="emq-c"><div class="emq-hd"><span class="ib-lg"><img src="img/co/hunterdouglas.png" alt="" width="28" height="28" loading="lazy"></span><span class="ib-tx"><b>Hunter Douglas</b><span>Phone <mark>interview</mark> confirmation</span></span></div><div class="emq-shot"><img src="img/interviews/mail-10.webp" alt="Hunter Douglas interview email" width="1100" height="811" loading="lazy" decoding="async"></div></li>
+      <li class="emq-c" aria-hidden="true"><div class="emq-hd"><span class="ib-lg"><img src="img/co/google.png" alt="" width="28" height="28" loading="lazy"></span><span class="ib-tx"><b>Google</b><span>Next step: <mark>Interview</mark> for Google</span></span></div><div class="emq-shot"><img src="img/interviews/mail-09.webp" alt="" width="1100" height="811" loading="lazy" decoding="async"></div></li>
+      <li class="emq-c" aria-hidden="true"><div class="emq-hd"><span class="ib-lg"><img src="img/co/nvidia.png" alt="" width="28" height="28" loading="lazy"></span><span class="ib-tx"><b>NVIDIA</b><span>Your confirmed <mark>interview</mark> with NVIDIA</span></span></div><div class="emq-shot"><img src="img/interviews/mail-15.webp" alt="" width="1100" height="811" loading="lazy" decoding="async"></div></li>
+      <li class="emq-c" aria-hidden="true"><div class="emq-hd"><span class="ib-lg"><img src="img/co/stripe.png" alt="" width="28" height="28" loading="lazy"></span><span class="ib-tx"><b>Stripe</b><span>Zoom <mark>interview</mark> with Stripe · Full Stack Engineer</span></span></div><div class="emq-shot"><img src="img/interviews/mail-20.webp" alt="" width="1100" height="811" loading="lazy" decoding="async"></div></li>
+      <li class="emq-c" aria-hidden="true"><div class="emq-hd"><span class="ib-lg"><img src="img/co/capitalone.png" alt="" width="28" height="28" loading="lazy"></span><span class="ib-tx"><b>Capital One</b><span>Capital One <mark>interview</mark>: date confirmation</span></span></div><div class="emq-shot"><img src="img/interviews/mail-02.webp" alt="" width="1100" height="811" loading="lazy" decoding="async"></div></li>
+      <li class="emq-c" aria-hidden="true"><div class="emq-hd"><span class="ib-lg"><img src="img/co/betterment.png" alt="" width="28" height="28" loading="lazy"></span><span class="ib-tx"><b>Betterment</b><span><mark>Interview</mark> reminder: Manager, B2B Marketing</span></span></div><div class="emq-shot"><img src="img/interviews/mail-12.webp" alt="" width="1100" height="811" loading="lazy" decoding="async"></div></li>
+      <li class="emq-c" aria-hidden="true"><div class="emq-hd"><span class="ib-lg t" style="background:#E1001A">T</span><span class="ib-tx"><b>Thermo Fisher</b><span><mark>Interview</mark> confirmation · Global Marketing Specialist</span></span></div><div class="emq-shot"><img src="img/interviews/mail-18.webp" alt="" width="1100" height="811" loading="lazy" decoding="async"></div></li>
+      <li class="emq-c" aria-hidden="true"><div class="emq-hd"><span class="ib-lg"><img src="img/co/bessemer.png" alt="" width="28" height="28" loading="lazy"></span><span class="ib-tx"><b>Bessemer Trust</b><span><mark>Interview</mark> confirmed · Digital QA Engineer</span></span></div><div class="emq-shot"><img src="img/interviews/mail-04.webp" alt="" width="1100" height="811" loading="lazy" decoding="async"></div></li>
+      <li class="emq-c" aria-hidden="true"><div class="emq-hd"><span class="ib-lg"><img src="img/co/hunterdouglas.png" alt="" width="28" height="28" loading="lazy"></span><span class="ib-tx"><b>Hunter Douglas</b><span>Phone <mark>interview</mark> confirmation</span></span></div><div class="emq-shot"><img src="img/interviews/mail-10.webp" alt="" width="1100" height="811" loading="lazy" decoding="async"></div></li>
+    </ul>
+  </div>
+  <p class="emq-hint">Hover over an email to pause.</p>
+  <div class="emx-in emx-wide">
+    <div class="ib" id="ibox">
+      <ul class="ib-list" aria-label="Interview emails">
+        <li><button type="button" class="ib-row on" data-i="0" aria-pressed="true"><span class="ib-lg"><img src="img/co/google.png" alt="" width="28" height="28" loading="lazy"></span><span class="ib-tx"><b>Google</b><span>Next step: <mark>Interview</mark> for Google</span></span><time>Aug 21</time></button></li>
+        <li><button type="button" class="ib-row" data-i="1" aria-pressed="false"><span class="ib-lg"><img src="img/co/nvidia.png" alt="" width="28" height="28" loading="lazy"></span><span class="ib-tx"><b>NVIDIA</b><span>Your confirmed <mark>interview</mark> with NVIDIA</span></span><time>Today</time></button></li>
+        <li><button type="button" class="ib-row" data-i="2" aria-pressed="false"><span class="ib-lg"><img src="img/co/stripe.png" alt="" width="28" height="28" loading="lazy"></span><span class="ib-tx"><b>Stripe</b><span>Zoom <mark>interview</mark> with Stripe · Full Stack Engineer</span></span><time>Oct 26</time></button></li>
+        <li><button type="button" class="ib-row" data-i="3" aria-pressed="false"><span class="ib-lg"><img src="img/co/capitalone.png" alt="" width="28" height="28" loading="lazy"></span><span class="ib-tx"><b>Capital One</b><span>Capital One <mark>interview</mark>: date confirmation</span></span><time>Oct 22</time></button></li>
+        <li><button type="button" class="ib-row" data-i="4" aria-pressed="false"><span class="ib-lg"><img src="img/co/betterment.png" alt="" width="28" height="28" loading="lazy"></span><span class="ib-tx"><b>Betterment</b><span><mark>Interview</mark> reminder: Manager, B2B Marketing</span></span><time>Oct 6</time></button></li>
+        <li><button type="button" class="ib-row" data-i="5" aria-pressed="false"><span class="ib-lg t" style="background:#E1001A">T</span><span class="ib-tx"><b>Thermo Fisher</b><span><mark>Interview</mark> confirmation · Global Marketing Specialist</span></span><time>Oct 27</time></button></li>
+        <li><button type="button" class="ib-row" data-i="6" aria-pressed="false"><span class="ib-lg"><img src="img/co/bessemer.png" alt="" width="28" height="28" loading="lazy"></span><span class="ib-tx"><b>Bessemer Trust</b><span><mark>Interview</mark> confirmed · Digital QA Engineer</span></span><time>Oct 12</time></button></li>
+        <li><button type="button" class="ib-row" data-i="7" aria-pressed="false"><span class="ib-lg"><img src="img/co/hunterdouglas.png" alt="" width="28" height="28" loading="lazy"></span><span class="ib-tx"><b>Hunter Douglas</b><span>Phone <mark>interview</mark> confirmation</span></span><time>Tomorrow</time></button></li>
+      </ul>
+      <div class="ib-view" aria-live="polite"><img class="ib-shot on" src="img/interviews/mail-09.webp" alt="Google interview email" loading="lazy" decoding="async"><img class="ib-shot" data-src="img/interviews/mail-15.webp" alt="NVIDIA interview email" loading="lazy" decoding="async"><img class="ib-shot" data-src="img/interviews/mail-20.webp" alt="Stripe interview email" loading="lazy" decoding="async"><img class="ib-shot" data-src="img/interviews/mail-02.webp" alt="Capital One interview email" loading="lazy" decoding="async"><img class="ib-shot" data-src="img/interviews/mail-12.webp" alt="Betterment interview email" loading="lazy" decoding="async"><img class="ib-shot" data-src="img/interviews/mail-18.webp" alt="Thermo Fisher interview email" loading="lazy" decoding="async"><img class="ib-shot" data-src="img/interviews/mail-04.webp" alt="Bessemer Trust interview email" loading="lazy" decoding="async"><img class="ib-shot" data-src="img/interviews/mail-10.webp" alt="Hunter Douglas interview email" loading="lazy" decoding="async"></div>
+    </div>
+  </div>
+  <div class="emx-in"><div class="ibm" id="ibm" data-list aria-label="Interview emails" role="region"></div></div>
+  <div class="emx-in emx-cta"><p class="emx-next"><b>Your inbox could be next.</b> Start free, and we apply while you sleep.</p><a href="https://app.trulyplaced.com" class="cx-btn p emx-btn cta-shine"><span class="lb-d">Get started free</span><span class="lb-m">Try it free</span></a></div>
+</section>
 
 <!-- ================= THE PAIN, ANSWERED (phones) ================= -->
 <section class="pn" aria-labelledby="pnTitle">
@@ -4175,37 +4243,13 @@ var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.
       <li><p class="nyc-n">5–30</p><h3>Tailored applications every business day</h3><p class="nyc-d">Each with a resume written for that role, and every one visible in your portal.</p></li>
       <li><p class="nyc-n w">Same day</p><h3>How new the job is when we apply</h3><p class="nyc-d">We apply the day a job is posted, not after it has been open for weeks.</p></li>
     </ul>
-    <p class="nyc-fn">Check them: <a href="#success">the emails are below</a>, and the rest is in <a href="done-for-you.html">our plans</a>.</p>
+    <p class="nyc-fn">Check them: <a href="#success">the emails are above</a>, and the rest is in <a href="done-for-you.html">our plans</a>.</p>
   </div>
 </section>
 
 <!-- ================= TESTIMONIALS =================
      NOTE: the conversations below are SAMPLES written for layout.
      Do not publish this section until every chat is a real member's, used with permission. -->
-<section class="emx" id="success" aria-labelledby="emxTitle">
-  <div class="emx-in">
-    <h2 class="emx-h" id="emxTitle">Real interview emails.<br class="m-br"> Real inboxes.</h2>
-    <p class="emx-p">What lands in our clients’ inboxes once their applications start going out: phone screens, assessments, final rounds.</p>
-    <p class="emx-verified"><svg class="emx-tick" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1D9BF0" d="M12 1.6l2.25 1.65 2.77-.35 1.08 2.58 2.58 1.08-.35 2.77L22 11.58l-1.67 2.25.35 2.77-2.58 1.08-1.08 2.58-2.77-.35L12 21.56l-2.25-1.65-2.77.35-1.08-2.58-2.58-1.08.35-2.77L2 11.58l1.67-2.25-.35-2.77 2.58-1.08 1.08-2.58 2.77.35z"/><path d="M8.1 11.9l2.6 2.6 5.2-5.3" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Verified</b> · straight from our clients’ inboxes</span></p>
-  </div>
-  <div class="emx-in emx-wide">
-    <div class="ib" id="ibox">
-      <ul class="ib-list" aria-label="Interview emails">
-        <li><button type="button" class="ib-row on" data-i="0" aria-pressed="true"><span class="ib-lg"><img src="img/co/google.png" alt="" width="28" height="28" loading="lazy"></span><span class="ib-tx"><b>Google</b><span>Next step: <mark>Interview</mark> for Google</span></span><time>Aug 21</time></button></li>
-        <li><button type="button" class="ib-row" data-i="1" aria-pressed="false"><span class="ib-lg"><img src="img/co/nvidia.png" alt="" width="28" height="28" loading="lazy"></span><span class="ib-tx"><b>NVIDIA</b><span>Your confirmed <mark>interview</mark> with NVIDIA</span></span><time>Today</time></button></li>
-        <li><button type="button" class="ib-row" data-i="2" aria-pressed="false"><span class="ib-lg"><img src="img/co/stripe.png" alt="" width="28" height="28" loading="lazy"></span><span class="ib-tx"><b>Stripe</b><span>Zoom <mark>interview</mark> with Stripe · Full Stack Engineer</span></span><time>Oct 26</time></button></li>
-        <li><button type="button" class="ib-row" data-i="3" aria-pressed="false"><span class="ib-lg"><img src="img/co/capitalone.png" alt="" width="28" height="28" loading="lazy"></span><span class="ib-tx"><b>Capital One</b><span>Capital One <mark>interview</mark>: date confirmation</span></span><time>Oct 22</time></button></li>
-        <li><button type="button" class="ib-row" data-i="4" aria-pressed="false"><span class="ib-lg"><img src="img/co/betterment.png" alt="" width="28" height="28" loading="lazy"></span><span class="ib-tx"><b>Betterment</b><span><mark>Interview</mark> reminder: Manager, B2B Marketing</span></span><time>Oct 6</time></button></li>
-        <li><button type="button" class="ib-row" data-i="5" aria-pressed="false"><span class="ib-lg t" style="background:#E1001A">T</span><span class="ib-tx"><b>Thermo Fisher</b><span><mark>Interview</mark> confirmation · Global Marketing Specialist</span></span><time>Oct 27</time></button></li>
-        <li><button type="button" class="ib-row" data-i="6" aria-pressed="false"><span class="ib-lg"><img src="img/co/bessemer.png" alt="" width="28" height="28" loading="lazy"></span><span class="ib-tx"><b>Bessemer Trust</b><span><mark>Interview</mark> confirmed · Digital QA Engineer</span></span><time>Oct 12</time></button></li>
-        <li><button type="button" class="ib-row" data-i="7" aria-pressed="false"><span class="ib-lg"><img src="img/co/hunterdouglas.png" alt="" width="28" height="28" loading="lazy"></span><span class="ib-tx"><b>Hunter Douglas</b><span>Phone <mark>interview</mark> confirmation</span></span><time>Tomorrow</time></button></li>
-      </ul>
-      <div class="ib-view" aria-live="polite"><img class="ib-shot on" src="img/interviews/mail-09.webp" alt="Google interview email" loading="lazy" decoding="async"><img class="ib-shot" data-src="img/interviews/mail-15.webp" alt="NVIDIA interview email" loading="lazy" decoding="async"><img class="ib-shot" data-src="img/interviews/mail-20.webp" alt="Stripe interview email" loading="lazy" decoding="async"><img class="ib-shot" data-src="img/interviews/mail-02.webp" alt="Capital One interview email" loading="lazy" decoding="async"><img class="ib-shot" data-src="img/interviews/mail-12.webp" alt="Betterment interview email" loading="lazy" decoding="async"><img class="ib-shot" data-src="img/interviews/mail-18.webp" alt="Thermo Fisher interview email" loading="lazy" decoding="async"><img class="ib-shot" data-src="img/interviews/mail-04.webp" alt="Bessemer Trust interview email" loading="lazy" decoding="async"><img class="ib-shot" data-src="img/interviews/mail-10.webp" alt="Hunter Douglas interview email" loading="lazy" decoding="async"></div>
-    </div>
-  </div>
-  <div class="emx-in"><div class="ibm" id="ibm" data-list aria-label="Interview emails" role="region"></div></div>
-  <div class="emx-in emx-cta"><p class="emx-next"><b>Your inbox could be next.</b> Start free, and we apply while you sleep.</p><a href="https://app.trulyplaced.com" class="cx-btn p emx-btn cta-shine"><span class="lb-d">Get started free</span><span class="lb-m">Try it free</span></a></div>
-</section>
 
 
 
