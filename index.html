@@ -3762,6 +3762,12 @@ html[data-theme="dark"] .hb-t span{color:#98989D}
   .cx .cx-in .hf{height:460px;margin-top:clamp(20px,3.6vh,44px)}
   .cx .tb{padding-top:24px}
   .cx .hf-n{display:none}
+  /* laptops: the email screenshots get more room (smaller headline and gaps) and are drawn at 82%, so each shows its
+     subject, sender and first lines instead of half a subject line (owner, 2026-12-19) */
+}
+@media(min-width:1101px) and (max-height:860px){
+  .cx .cx-in .cx-h1{font-size:clamp(56px,min(6vw,9vh),96px)}
+  .cx .cx-in .hf{margin-top:clamp(16px,2.4vh,44px);zoom:.82}
 }
 /* computers: one type and spacing scale for the whole homepage (owner, 2026-12-19). Before this the section headings
    were 44, 40, 32 and 40px in three weights, the content had four different widths and the gaps between sections ran
